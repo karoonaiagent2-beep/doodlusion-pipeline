@@ -63,6 +63,39 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
     open(path, "w", encoding="utf-8").write(head + "\n".join(lines) + "\n")
 
 
+def snap_captions(captions, raw, total):
+    """Align captions to the renderer's stage times (<raw>.stages.json) when present.
+    Order convention: [hook, step..., reveal-hook, follow]."""
+    cands = [raw + ".stages.json", os.path.splitext(raw)[0] + ".stages.json"]
+    sp = next((c for c in cands if os.path.exists(c)), None)
+    if not sp or len(captions) < 3:
+        return captions
+    st = json.load(open(sp)).get("stages", [])
+    draw = [x for x in st if x["name"] != "reveal"]
+    reveal = next((x["start"] for x in st if x["name"] == "reveal"), total - 12)
+    caps = [dict(c) for c in captions]
+    hook, steps, end = caps[0], caps[1:-2], caps[-2:]
+    hook.update(start=0, end=min(3.5, draw[1]["start"] if len(draw) > 1 else 3.5))
+    bounds = [x["start"] for x in draw] + [reveal]
+    if steps:
+        slots = []
+        if len(steps) <= len(draw):
+            for i in range(len(steps)):
+                slots.append((bounds[i], bounds[i + 1]))
+        else:  # more steps than stages: split drawing time evenly
+            a, b = bounds[0], reveal
+            w = (b - a) / len(steps)
+            slots = [(a + i * w, a + (i + 1) * w) for i in range(len(steps))]
+        for c, (a, b) in zip(steps, slots):
+            a = max(a, hook["end"] + 0.3)
+            c.update(start=round(a + 0.4, 2), end=round(min(b - 0.2, a + 6.5), 2))
+    rv, fol = end
+    rv.update(start=round(reveal + 0.5, 2), end=round(max(reveal + 3, total - 6), 2))
+    fol.update(start=round(total - 5.5, 2), end=round(total, 2))
+    print("captions snapped to stages:", [(round(x["start"], 1), x["name"]) for x in st])
+    return [hook] + steps + end
+
+
 def run_renderer(spec, raw):
     env = dict(os.environ)
     env.setdefault("DOODLE_ASSETS", os.path.join(ROOT, "renderer"))
@@ -95,7 +128,7 @@ def main():
     print(f"raw {d:.1f}s, target {target:.0f}s, hold {hold:.1f}s")
 
     ass = os.path.join(tmp, "cap.ass")
-    write_ass(spec.get("captions", []), ass)
+    write_ass(snap_captions(spec.get("captions", []), raw, d + hold), ass)
     # hold last frame, slow push-in during the hold, then burn captions
     vf = (f"tpad=stop_mode=clone:stop_duration={hold:.2f},"
           f"zoompan=z='if(lte(it,{d:.2f}),1,1+0.08*min(1,(it-{d:.2f})/{max(hold,0.1):.2f}))'"

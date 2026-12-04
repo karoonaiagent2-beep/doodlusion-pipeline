@@ -115,7 +115,7 @@ _src=[(0,0),(W,0),(W,H),(0,H)]; PCO=_coeffs(_src,[fwd(*p) for p in _src])
 proc=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','slow','-crf','27','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
 grains=[rng.normal(0,2.6,(H,W,1)).astype(np.float32) for _ in range(4)]
 fno=[0]; GR=np.array([52,52,58],np.float32)
-STYLE=str(RP.get('style','handdrawn')); STOP=STYLE=='stopmotion'
+STYLE=str(RP.get('style','stopmotion')); STOP=STYLE=='stopmotion'
 HOLDN=int(RP.get('hold_frames',3)); LAST=[None]; ZOOM=[float(RP.get('zoom',1.32)) if STOP else 1.0]; SMOOTH=[False]; JIT=[0.0,0.0,0.0]
 def emit(extra,tip,extraF=None):
     i=fno[0]; fno[0]+=1
@@ -350,6 +350,7 @@ def pat_cubes(P):
     return st,D,bands(D,10),'rows'
 
 
+STG=[]
 def pat_stringfan(P):
     nc=int(P.get('cols',rng.choice([4,4,5]))); N=int(P.get('lines',rng.integers(11,16)))
     wg=float(P.get('grid_width',2.6)); wf=float(P.get('fan_width',1.35))
@@ -363,6 +364,7 @@ def pat_stringfan(P):
         y=y0+j*gy
         if m+1<y<PH-m-1:
             pts=[(x,y) for x in np.linspace(m,PW-m,30)]; st.append((tremor(pts if j%2 else pts[::-1],0.3),wg))
+    STG.append(('diagonals',len(st)))
     # long diagonals through the grid (both directions) -> an X in every square
     for sgn in (1,-1):
         for k in range(-nr-1,nc+nr+2):
@@ -371,6 +373,7 @@ def pat_stringfan(P):
                 x=m+(k+t)*gx if sgn==1 else m+(k-t)*gx; y=y0+t*gy
                 if m-0.01<=x<=PW-m+0.01 and y0<=y<=y0+nr*gy: pts.append((x,y))
             if len(pts)>2: st.append((tremor(pts,0.25),wg*0.9))
+    STG.append(('fans',len(st)))
     # fans inside every triangle (string-art)
     order=[(i,j) for j in range(nr) for i in (range(nc) if j%2==0 else range(nc-1,-1,-1))]
     for i,j in order:
@@ -470,12 +473,17 @@ if STOP:
         img=wv.transform((W,H),Image.AFFINE,(a,b,c,d,e,f_),Image.BICUBIC)
         fr_=np.asarray(img,np.float32)*light+grains[fno[0]%4]
         return np.clip(fr_,0,255).astype(np.uint8).tobytes()
+    TH0=math.radians(float(RP.get('tilt',rw.choice([-1,1])*rw.uniform(6,14))))
+    Z0=float(RP.get('zoom',0.9)); C0=(bx+PW/2-8,by+PH/2)
+    HANDBLK=[-1,False]
     def emit(extra,tip,extraF=None):
         i=fno[0]
         if i>=CUT[0] or LAST[0] is None:
-            CUT[0]=i+int(rw.integers(6,14)); CUT[2]=(tip is not None and rw.random()<0.3); CUT[1]=cam_for(tip)
-            if CUT[2]: CUT[1]=(CUT[1][0],min(CUT[1][1],rw.uniform(1.15,1.45)),CUT[1][2])
-            LAST[0]=render_view(CUT[1],tip,CUT[2],extra,extraF)
+            CUT[0]=i+HOLDN
+            blk=i//45
+            if blk!=HANDBLK[0]: HANDBLK[:]=[blk,(tip is not None and rw.random()<0.3)]
+            jit=((C0[0]+rw.normal(0,0.6),C0[1]+rw.normal(0,0.6)),Z0*(1+rw.normal(0,0.002)),TH0+math.radians(rw.normal(0,0.08)))
+            LAST[0]=render_view(jit,tip,HANDBLK[1] and tip is not None,extra,extraF)
         fno[0]+=1; proc.stdin.write(LAST[0])
     def emit_cam(cam,blank=False):
         fno[0]+=1; b_=render_view(cam,None,False,blank=blank); LAST[0]=b_; proc.stdin.write(b_)
@@ -489,13 +497,20 @@ def marker(dr,pts,w):
         dr.line(pts,fill=255,width=int(w*S),joint='curve')
         for p in (pts[0],pts[-1]): r=w*S/2; dr.ellipse([p[0]-r,p[1]-r,p[0]+r,p[1]+r],fill=255)
 def plen(p): return sum(math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]) for i in range(len(p)-1))
-TOTAL=int(DUR*FPS); HOLD=int(FPS*(6.0 if STOP else 3.5))
+TOTAL=int(DUR*FPS); HOLD=int(FPS*(5.0 if STOP else 3.5))
 border=[(m,m),(PW-m,m),(PW-m,PH-m),(m,PH-m),(m,m)]
 strokes=[(border,MW)]+strokes
+STAGE_AT={k+1:n for n,k in STG}; STAGES=[{'name':'grid' if KIND=='stringfan' else 'outline','start':0.0}]
 Ls=[plen(p) for p,_ in strokes]; work=TOTAL-HOLD
 share=0.42 if regions else 0.97
 v=max(14.0,sum(Ls)/(share*work)) if not STOP else sum(Ls)/(share*work)
 lf=[max(2,int(round(l/v))) for l in Ls] if not STOP else [l/v for l in Ls]
+if STG:
+    marks=[0]+[k+1 for _,k in STG]+[len(lf)]; WT={'grid':0.2,'diagonals':0.17,'fans':0.63}
+    names=['grid']+[n for n,_ in STG]; tot=sum(lf)
+    for gi in range(len(marks)-1):
+        a_,b_=marks[gi],marks[gi+1]; cur=sum(lf[a_:b_]) or 1; want=tot*WT.get(names[gi],1/len(names))
+        for t in range(a_,b_): lf[t]=lf[t]*want/cur
 shade_frames=max(60,work-int(sum(lf)))
 area=np.array([r.sum() for r in regions],np.float64)+1
 rf=np.maximum(12,(area/area.sum()*shade_frames).astype(int)) if regions else np.array([],int)
@@ -513,7 +528,8 @@ def stop_stroke(p,w,nf):
     marker(idr,p,w); ACC[0]+=nf
     while ACC[0]>=1:
         emit(None,p[-1]); ACC[0]-=1
-for (p,w),nf in zip(strokes,lf):
+for si,((p,w),nf) in enumerate(zip(strokes,lf)):
+    if si in STAGE_AT: STAGES.append({'name':STAGE_AT[si],'start':round(fno[0]/FPS,2)})
     if STOP: stop_stroke(p,w,nf); continue
     # densify so the tip moves smoothly
     q=[p[0]]
@@ -536,6 +552,7 @@ def hatch_path(reg,nf):
             path+=seg[::-1] if d else seg; d^=1
         y+=HS
     return path,HS
+if len(regions): STAGES.append({'name':'shading','start':round(fno[0]/FPS,2)})
 for reg,nf in zip(regions,rf):
     if not reg.any(): continue
     hp=hatch_path(reg,nf)
@@ -554,19 +571,13 @@ for reg,nf in zip(regions,rf):
     F=1-(1-F)*(1-SHADE*col)
     sm=np.asarray(Image.fromarray((SHADE*col*255).astype(np.uint8)).resize((PW,PH),Image.BILINEAR).filter(ImageFilter.GaussianBlur(12)),np.float32)/255
     SM=np.minimum(SM+np.roll(np.roll(sm,10,1),14,0)*0.03,0.08)
+STAGES.append({'name':'reveal','start':round(fno[0]/FPS,2)})
 if STOP:
-    rest=TOTAL-fno[0]; nb=8; nfin=max(30,rest-nb-3*22)
-    for k in range(3):
-        th0=math.radians(rw.choice([-35,-20,20,35])+rw.normal(0,5)); z0=rw.uniform(1.0,1.25)
-        c0=(bx+PW/2+rw.normal(0,40),by+PH/2+rw.normal(0,60))
-        for f in range(22):
-            if fno[0]>=TOTAL-nb: break
-            emit_cam((c0,z0*(1-0.10*f/22),th0))
-    th0=math.radians(rw.uniform(-22,-8)); c0=(bx+PW/2-15,by+PH/2)
-    for f in range(nfin):
-        if fno[0]>=TOTAL-nb: break
-        t=min(1,f/(nfin*0.7)); e_=t*t*(3-2*t)
-        emit_cam((c0,0.95+(0.66-0.95)*e_,th0*(1-0.4*e_)))
-    for f in range(TOTAL-fno[0]): emit_cam((c0,0.66,th0*0.6),blank=True)
+    rest=TOTAL-fno[0]; pre=min(rest,int(FPS*0.8)); zf=max(1,rest-pre-int(FPS*1.2))
+    for f in range(pre): emit_cam((C0,Z0,TH0))
+    for f in range(zf):
+        t=(f+1)/zf; e_=t*t*(3-2*t); emit_cam((C0,Z0+(0.74-Z0)*e_,TH0))
+    while fno[0]<TOTAL: emit_cam((C0,0.74,TH0))
 while fno[0]<TOTAL: emit(None,None)
 proc.stdin.close(); proc.wait(); print('frames',fno[0],'sec',round(fno[0]/FPS,1))
+json.dump({'stages':STAGES,'duration':round(fno[0]/FPS,2),'illusion_type':KIND,'style':STYLE},open(out+'.stages.json','w'),indent=1)
