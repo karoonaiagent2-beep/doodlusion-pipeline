@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       idea_id: {description: "Idea id whose release should be posted", required: true}
+      meta_json: {description: "Optional JSON overriding post text (youtube_title, description, facebook_caption, hashtags)", required: false, default: ""}
 permissions:
   contents: write
 jobs:
@@ -19,11 +20,14 @@ jobs:
           ID: "${{ inputs.idea_id }}"
           HOOK: "${{ secrets.MAKE_WEBHOOK_URL }}"
           KEY:  "${{ secrets.MAKE_WEBHOOK_KEY }}"
+          META: "${{ inputs.meta_json }}"
         run: |
           test -n "$HOOK" || { echo "MAKE_WEBHOOK_URL secret missing"; exit 1; }
           python3 - <<'PY'
           import json, os
           s = json.load(open(f"out/{os.environ['ID']}.json"))
+          if os.environ.get("META", "").strip():
+              s.update(json.loads(os.environ["META"]))
           tags = " ".join("#" + t for t in s.get("hashtags", []))
           open("out/yt_title.txt", "w").write(s.get("youtube_title", s["title"])[:95].replace("<", "").replace(">", ""))
           open("out/yt_desc.txt", "w").write((s.get("description", "") + "\n\n" + tags).replace("<", "").replace(">", "")[:4900])
