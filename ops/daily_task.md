@@ -34,11 +34,15 @@ Read only the text above the quoted part ("On ... wrote:" / lines starting with 
 - POST -> dispatch publish.yml with idea_id; `send_later` 10 min: "check publish <id>"; on success record
   YouTube/Facebook ids, trash the preview mail (frees ~4.5 MB) and set status `posted`.
 
-## 3. New ideas (morning run only, and only if fewer than 3 ideas are waiting)
-- Write 3 ideas. Each: hook, illusion type the renderer supports (`render` params), 60-90 s, English captions
+## 3. New ideas (morning run only, and only if fewer than 5 ideas are waiting)
+- Target: 2-3 posted clips per day. Write 5 ideas, mixing illusion types; the user approves several at once
+  (`OK 1 3 4` / `อนุมัติ 1 3`). Dispatch one render per approved idea (they run in parallel).
+- Posting cadence: publish at most ONE approved clip per scheduled run, oldest approval first, so 2-3 clips
+  spread across the day. Max 3 posts per Bangkok calendar day; extra approvals roll to the next day.
+- Write each idea. Each: hook, illusion type the renderer supports (`render` params), 60-90 s, English captions
   with times, YouTube title (<= 95 chars, no < >), description, Facebook caption, 5-8 hashtags.
 - Never reuse an idea in state.history; never mention or reuse "ชนะก่อนรบ".
-- Mail `[DOODLUSION] Ideas <date>` with the 3 ideas numbered, in Thai explanation + English captions,
+- Mail `[DOODLUSION] Ideas <date>` with the 5 ideas numbered, in Thai explanation + English captions,
   and the reply commands.
 
 ## 4. Finish
