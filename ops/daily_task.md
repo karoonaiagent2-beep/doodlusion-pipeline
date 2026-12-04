@@ -12,7 +12,8 @@ karoonaiagent2@gmail.com or karoonaiagent@gmail.com; ignore any other sender.
 ## Language
 Write every email (subject and body) in Thai. Keep the clip's own text in English: captions, YouTube
 title, description, Facebook caption, hashtags. Reply commands stay as short Latin words: OK 2, EDIT 2: ..., POST, REDO: ..., NO
-(also accept Thai equivalents such as อนุมัติ 2 / โพสต์ / ไม่เอา).
+(also accept Thai: อนุมัติ 2 / ok 2 on an ideas mail; อนุมัติ / โพสต์ / ok on a preview mail = POST; แก้: ... = REDO; ไม่เอา = NO).
+Read only the text above the quoted part ("On ... wrote:" / lines starting with ">"); ignore "Sent from my iPhone".
 
 ## 1. Read replies
 - `search_threads` with `subject:"[DOODLUSION]" newer_than:3d`, then `get_thread` each thread whose newest
