@@ -115,8 +115,14 @@ _src=[(0,0),(W,0),(W,H),(0,H)]; PCO=_coeffs(_src,[fwd(*p) for p in _src])
 proc=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','slow','-crf','27','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
 grains=[rng.normal(0,2.6,(H,W,1)).astype(np.float32) for _ in range(4)]
 fno=[0]; GR=np.array([52,52,58],np.float32)
+STYLE=str(RP.get('style','handdrawn')); STOP=STYLE=='stopmotion'
+HOLDN=int(RP.get('hold_frames',3)); LAST=[None]; ZOOM=[float(RP.get('zoom',1.32)) if STOP else 1.0]; SMOOTH=[False]; JIT=[0.0,0.0,0.0]
 def emit(extra,tip,extraF=None):
     i=fno[0]; fno[0]+=1
+    if STOP:
+        tip=None
+        if LAST[0] is not None and i%HOLDN!=0 and not SMOOTH[0]:
+            proc.stdin.write(LAST[0]); return
     lay=ink if extra is None else Image.fromarray(np.maximum(np.asarray(ink),np.asarray(extra)))
     il=np.asarray(lay,np.float32)/255*0.96
     Fc=F if extraF is None else 1-(1-F)*(1-extraF)
@@ -134,6 +140,16 @@ def emit(extra,tip,extraF=None):
         img.paste(him,(ox,oy),him)
     fr_=np.asarray(img,np.float32)*light+grains[i%4]
     img=Image.fromarray(np.clip(fr_,0,255).astype(np.uint8))
+    if STOP:
+        z=ZOOM[0]
+        if abs(z-1)>0.001:
+            cx,cy=W/2,py0+PH/2; w2,h2=W/z/2,H/z/2
+            img=img.transform((W,H),Image.EXTENT,(cx-w2,cy-h2,cx+w2,cy+h2),Image.BICUBIC,fillcolor=(47,47,51))
+        if not SMOOTH[0]: JIT[:]=[rng.normal(0,0.12),rng.normal(0,1.0),rng.normal(0,1.0)]
+        img=img.rotate(JIT[0],resample=Image.BILINEAR,translate=(JIT[1],JIT[2]),fillcolor=(50,50,54))
+        if not SMOOTH[0]:
+            fl=1+rng.normal(0,0.012); img=Image.fromarray(np.clip(np.asarray(img,np.float32)*fl,0,255).astype(np.uint8))
+        b_=img.tobytes(); LAST[0]=b_; proc.stdin.write(b_); return
     img=img.rotate(0.2*math.sin(i/45),resample=Image.BILINEAR,translate=(1.8*math.sin(i/37),1.8*math.cos(i/53)),fillcolor=(50,50,54))
     proc.stdin.write(img.tobytes())
 def animate_stroke(pts,nf,w,val=235):
@@ -345,7 +361,7 @@ def marker(dr,pts,w):
         dr.line(pts,fill=255,width=int(w*S),joint='curve')
         for p in (pts[0],pts[-1]): r=w*S/2; dr.ellipse([p[0]-r,p[1]-r,p[0]+r,p[1]+r],fill=255)
 def plen(p): return sum(math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]) for i in range(len(p)-1))
-TOTAL=int(DUR*FPS); HOLD=int(FPS*3.5)
+TOTAL=int(DUR*FPS); HOLD=int(FPS*(5.0 if RP.get('style')=='stopmotion' else 3.5))
 border=[(m,m),(PW-m,m),(PW-m,PH-m),(m,PH-m),(m,m)]
 strokes=[(border,MW)]+strokes
 Ls=[plen(p) for p,_ in strokes]; work=TOTAL-HOLD
@@ -403,5 +419,12 @@ for reg,nf in zip(regions,rf):
     F=1-(1-F)*(1-SHADE*col)
     sm=np.asarray(Image.fromarray((SHADE*col*255).astype(np.uint8)).resize((PW,PH),Image.BILINEAR).filter(ImageFilter.GaussianBlur(12)),np.float32)/255
     SM=np.minimum(SM+np.roll(np.roll(sm,10,1),14,0)*0.03,0.08)
+if STOP:
+    z0=ZOOM[0]; rest=TOTAL-fno[0]; pre=int(FPS*0.8); zf=int(FPS*2.6)
+    for f in range(min(pre,rest)): emit(None,None)
+    SMOOTH[0]=True
+    for f in range(zf):
+        if fno[0]>=TOTAL: break
+        t=(f+1)/zf; e=t*t*(3-2*t); ZOOM[0]=z0+(1.0-z0)*e; emit(None,None)
 while fno[0]<TOTAL: emit(None,None)
 proc.stdin.close(); proc.wait(); print('frames',fno[0],'sec',round(fno[0]/FPS,1))
