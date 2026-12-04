@@ -1,7 +1,10 @@
 # DOODLUSION daily run (Claude scheduled task)
 
 Runs in the Claude cloud, twice a day (08:40 and 19:40 Asia/Bangkok). Needs no computer.
-State: /mnt/project-files/doodle-auto/pipeline/state.json   Repo: <OWNER>/doodlusion-pipeline
+State: /mnt/project-files/doodle-auto/pipeline/state.json   Repo: karoonaiagent2-beep/doodlusion-pipeline
+Repo is karoonaiagent2-beep/doodlusion-pipeline (private). Download release assets with
+`gh api -H 'Accept: application/octet-stream' repos/<repo>/releases/assets/<id>` (gh release download is blocked).
+Gmail attachments must be under /home/user (not /mnt/project-files): use /home/user/previews/.
 Mailbox: karoonaiagent@gmail.com (Gmail connector) sends to itself; the user replies from the Gmail app.
 
 ## 1. Read replies
@@ -13,7 +16,7 @@ Mailbox: karoonaiagent@gmail.com (Gmail connector) sends to itself; the user rep
 - Anything else: ignore, leave for the user.
 
 ## 2. Act
-- Approved idea -> `gh api -X POST repos/<OWNER>/doodlusion-pipeline/actions/workflows/render.yml/dispatches
+- Approved idea -> `gh api -X POST repos/karoonaiagent2-beep/doodlusion-pipeline/actions/workflows/render.yml/dispatches
   -f ref=main -f inputs[idea_id]=<id> -f inputs[spec_json]=<compact spec>`; set status `rendering`;
   `send_later` 30 min: "check render <id>".
 - Check render: release `clip-<id>` exists -> download mp4 + jpg, send preview mail (reply in the ideas
