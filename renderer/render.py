@@ -349,8 +349,136 @@ def pat_cubes(P):
                 for r_ in clip_runs(path): st.append((tremor(r_,0.25),MW*0.9))
     return st,D,bands(D,10),'rows'
 
-PATTERNS={'tubes':pat_tubes,'bulge':pat_bulge,'tunnel':pat_tunnel,'ripple':pat_ripple,'cubes':pat_cubes}
 
+def pat_stringfan(P):
+    nc=int(P.get('cols',rng.choice([4,4,5]))); N=int(P.get('lines',rng.integers(11,16)))
+    wg=float(P.get('grid_width',2.6)); wf=float(P.get('fan_width',1.35))
+    gx=(PW-2*m)/nc; nr=max(2,int(round((PH-2*m)/gx))); gy=(PH-2*m)/nr; y0=m
+    variant=int(P.get('variant',rng.integers(0,3)))
+    st=[]
+    for i in range(1,nc):
+        x=m+i*gx; pts=[(x,y) for y in np.linspace(m,PH-m,40)]
+        st.append((tremor(pts if i%2 else pts[::-1],0.3),wg))
+    for j in range(nr+1):
+        y=y0+j*gy
+        if m+1<y<PH-m-1:
+            pts=[(x,y) for x in np.linspace(m,PW-m,30)]; st.append((tremor(pts if j%2 else pts[::-1],0.3),wg))
+    # long diagonals through the grid (both directions) -> an X in every square
+    for sgn in (1,-1):
+        for k in range(-nr-1,nc+nr+2):
+            pts=[]
+            for t in np.linspace(-1,nc+nr+1,400):
+                x=m+(k+t)*gx if sgn==1 else m+(k-t)*gx; y=y0+t*gy
+                if m-0.01<=x<=PW-m+0.01 and y0<=y<=y0+nr*gy: pts.append((x,y))
+            if len(pts)>2: st.append((tremor(pts,0.25),wg*0.9))
+    # fans inside every triangle (string-art)
+    order=[(i,j) for j in range(nr) for i in (range(nc) if j%2==0 else range(nc-1,-1,-1))]
+    for i,j in order:
+        x0=m+i*gx; yy0=y0+j*gy; C=(x0+gx/2,yy0+gy/2)
+        TL,TR,BR,BL=(x0,yy0),(x0+gx,yy0),(x0+gx,yy0+gy),(x0,yy0+gy)
+        tris=[(TL,TR),(TR,BR),(BR,BL),(BL,TL)]
+        for t,(A,B) in enumerate(tris):
+            if variant==0: pick_a=(t%2==0)
+            elif variant==1: pick_a=((i+j+t)%2==0)
+            else: pick_a=((i+t)%2==0)
+            V,O=(A,B) if pick_a else (B,A)
+            for k in range(1,N):
+                q=(O[0]+(C[0]-O[0])*k/N, O[1]+(C[1]-O[1])*k/N)
+                pts=[(V[0]+(q[0]-V[0])*u, V[1]+(q[1]-V[1])*u) for u in np.linspace(0,1,8)]
+                st.append((tremor(pts if k%2 else pts[::-1],0.15),wf))
+    D=np.zeros((PH*S,PW*S),np.float32)
+    return st,D,[],'none'
+
+PATTERNS={'stringfan':pat_stringfan,'tubes':pat_tubes,'bulge':pat_bulge,'tunnel':pat_tunnel,'ripple':pat_ripple,'cubes':pat_cubes}
+
+
+# ======================= stop-motion v2 (sketchbook, rotating camera, jump cuts) =======================
+if STOP:
+    MG=np.array([560,680])                                  # world margin around the paper (paper units)
+    WU=(PW+2*MG[0],PH+2*MG[1]); WS=(WU[0]*S,WU[1]*S)
+    bx,by=MG
+    rw=np.random.default_rng(SEED+99)
+    def _wood(h,w):
+        n=rw.normal(0,1,(h//90+2,w//4+2)).astype(np.float32)
+        im=Image.fromarray(((n-n.min())/(np.ptp(n)+1e-6)*255).astype(np.uint8)).resize((w,h),Image.BICUBIC)
+        a=np.asarray(im,np.float32)/255
+        g=np.sin(np.arange(h)[:,None]/h*rw.uniform(9,15)*np.pi+a*3.5)*0.5+0.5
+        base=np.array([62,44,32],np.float32)
+        return base*(0.78+0.3*g[...,None])*(0.9+0.2*a[...,None])
+    wood=_wood(WS[1]//2,WS[0]//2)
+    world=Image.fromarray(np.clip(wood,0,255).astype(np.uint8)).resize(WS,Image.BILINEAR)
+    wd=ImageDraw.Draw(world)
+    def R_(x0,y0,x1,y1): return [x0*S,y0*S,x1*S,y1*S]
+    # soft shadow under the book
+    shd=Image.new('L',WS,0); ImageDraw.Draw(shd).rectangle(R_(bx-20+14,by-16+20,bx+PW+18+14,by+PH+16+20),fill=170)
+    shd=shd.filter(ImageFilter.GaussianBlur(22*S)); wa=np.asarray(world,np.float32)*(1-0.6*np.asarray(shd,np.float32)[...,None]/255)
+    world=Image.fromarray(wa.astype(np.uint8)); wd=ImageDraw.Draw(world)
+    wd.rectangle(R_(bx-6,by-12,bx+PW+16,by+PH+14),fill=(30,30,33))                 # back cover
+    for k,c in ((6,(205,203,198)),(4,(220,218,213)),(2,(232,230,226))):              # page stack
+        wd.rectangle(R_(bx+k*0.6,by+k,bx+PW+k,by+PH+k),fill=c)
+    # paper at S res
+    PAPER_S=np.asarray(Image.fromarray(np.clip(paper,0,255).astype(np.uint8)).resize((PW*S,PH*S),Image.BILINEAR),np.float32)
+    PAPER_S+=rw.normal(0,1.6,(PH*S,PW*S,1)).astype(np.float32)
+    HOLES=[(bx+13,y) for y in np.arange(by+22,by+PH-14,23.5)]
+    def punch(arr):
+        im=Image.fromarray(np.clip(arr,0,255).astype(np.uint8)); d=ImageDraw.Draw(im)
+        for x,y in HOLES:
+            x-=bx; y-=by; d.ellipse([(x-4.2)*S,(y-4.2)*S,(x+4.2)*S,(y+4.2)*S],fill=(30,30,32))
+        return im
+    def coils(img):
+        d=ImageDraw.Draw(img)
+        for x,y in HOLES:
+            box=[(x-40)*S,(y-10)*S,(x+1)*S,(y+10)*S]
+            d.arc(box,92,268,fill=(22,22,25),width=int(4.6*S))
+            d.arc([box[0]+1.4*S,box[1]+1.4*S,box[2]-1.4*S,box[3]-1.4*S],140,220,fill=(150,150,158),width=int(1.3*S))
+    BLANK=punch(PAPER_S)
+    HC={}
+    def hand_world(j):
+        if j not in HC:
+            if len(HC)>6: HC.clear()
+            im,sh=load(j); HC[j]=(im.resize((im.width*S,im.height*S),Image.BILINEAR),sh.resize((sh.width*S,sh.height*S),Image.BILINEAR))
+        return HC[j]
+    INKC=np.array([10,10,13],np.float32)
+    CUT=[0,None,None]       # end frame, camera, show hand
+    def cam_for(tip,wide=False):
+        if wide or tip is None or rw.random()<0.18:
+            z=rw.uniform(0.80,1.05); c=(bx+PW/2+rw.normal(0,25),by+PH/2+rw.normal(0,30))
+        else:
+            z=rw.uniform(1.45,2.3); c=(bx+tip[0]+rw.normal(0,40),by+tip[1]+rw.normal(0,60))
+        th=math.radians(rw.choice([-38,-26,-14,-6,0,8,18,30,42])+rw.normal(0,4))
+        return (c,z,th)
+    def render_view(cam,tip,hand,extra=None,extraF=None,blank=False):
+        (cx,cy),z,th=cam
+        if blank: pim=BLANK
+        else:
+            lay=np.asarray(ink,np.float32) if extra is None else np.maximum(np.asarray(ink,np.float32),np.asarray(extra,np.float32))
+            Fc=F if extraF is None else 1-(1-F)*(1-extraF)
+            ag=np.clip(Fc+np.asarray(Image.fromarray((SM*255).astype(np.uint8)).resize((PW*S,PH*S)),np.float32)/255,0,0.95)[...,None]
+            am=np.clip(lay/255*0.97,0,1)[...,None]
+            P=PAPER_S*(1-ag)+GR*ag; P=P*(1-am)+INKC*am
+            pim=punch(P)
+        wv=world.copy(); wv.paste(pim,(bx*S,by*S)); coils(wv)
+        if hand and tip is not None and len(HANDS):
+            j=pick(px0+tip[0],py0+tip[1]); him,hsh=hand_world(j); htx,hty=HANDS[j][1]
+            ox=int(round((bx+tip[0]-htx)*S)); oy=int(round((by+tip[1]-hty)*S))
+            sm_=Image.new('L',WS,0); sm_.paste(hsh,(ox+18*S,oy+26*S))
+            wa=np.asarray(wv,np.float32)*(1-0.42*np.asarray(sm_,np.float32)[...,None]/255)
+            wv=Image.fromarray(wa.astype(np.uint8)); wv.paste(him,(ox,oy),him)
+        k=1/z; ct,st_=math.cos(th),math.sin(th)
+        a=k*ct*S; b=k*st_*S; d=-k*st_*S; e=k*ct*S
+        c=cx*S-a*W/2-b*H/2; f_=cy*S-d*W/2-e*H/2
+        img=wv.transform((W,H),Image.AFFINE,(a,b,c,d,e,f_),Image.BICUBIC)
+        fr_=np.asarray(img,np.float32)*light+grains[fno[0]%4]
+        return np.clip(fr_,0,255).astype(np.uint8).tobytes()
+    def emit(extra,tip,extraF=None):
+        i=fno[0]
+        if i>=CUT[0] or LAST[0] is None:
+            CUT[0]=i+int(rw.integers(6,14)); CUT[2]=(tip is not None and rw.random()<0.3); CUT[1]=cam_for(tip)
+            if CUT[2]: CUT[1]=(CUT[1][0],min(CUT[1][1],rw.uniform(1.15,1.45)),CUT[1][2])
+            LAST[0]=render_view(CUT[1],tip,CUT[2],extra,extraF)
+        fno[0]+=1; proc.stdin.write(LAST[0])
+    def emit_cam(cam,blank=False):
+        fno[0]+=1; b_=render_view(cam,None,False,blank=blank); LAST[0]=b_; proc.stdin.write(b_)
 # ======================= driver =======================
 strokes,D,regions,mode=PATTERNS[KIND](RP)
 TEXN=np.clip(TEXA/TEXA.mean(),0.35,1.7)
@@ -361,15 +489,16 @@ def marker(dr,pts,w):
         dr.line(pts,fill=255,width=int(w*S),joint='curve')
         for p in (pts[0],pts[-1]): r=w*S/2; dr.ellipse([p[0]-r,p[1]-r,p[0]+r,p[1]+r],fill=255)
 def plen(p): return sum(math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]) for i in range(len(p)-1))
-TOTAL=int(DUR*FPS); HOLD=int(FPS*(5.0 if RP.get('style')=='stopmotion' else 3.5))
+TOTAL=int(DUR*FPS); HOLD=int(FPS*(6.0 if STOP else 3.5))
 border=[(m,m),(PW-m,m),(PW-m,PH-m),(m,PH-m),(m,m)]
 strokes=[(border,MW)]+strokes
 Ls=[plen(p) for p,_ in strokes]; work=TOTAL-HOLD
-v=max(14.0,sum(Ls)/(0.42*work))                       # marker speed px/frame
-lf=[max(2,int(round(l/v))) for l in Ls]
-shade_frames=max(60*len(regions)//len(regions),work-sum(lf))
+share=0.42 if regions else 0.97
+v=max(14.0,sum(Ls)/(share*work)) if not STOP else sum(Ls)/(share*work)
+lf=[max(2,int(round(l/v))) for l in Ls] if not STOP else [l/v for l in Ls]
+shade_frames=max(60,work-int(sum(lf)))
 area=np.array([r.sum() for r in regions],np.float64)+1
-rf=np.maximum(12,(area/area.sum()*shade_frames).astype(int))
+rf=np.maximum(12,(area/area.sum()*shade_frames).astype(int)) if regions else np.array([],int)
 if os.environ.get('PREVIEW'):
     for p,w in strokes: marker(idr,p,w)
     F=SHADE; emit(None,None); proc.stdin.close(); proc.wait(); sys.exit(0)
@@ -379,7 +508,13 @@ def anim_marker(pts,nf,w):
     for f in range(1,nf+1):
         k=max(2,int(len(pts)*f/nf)); tmp=Image.new('L',ink.size,0); marker(ImageDraw.Draw(tmp),pts[:k],w); emit(tmp,pts[k-1])
     marker(idr,pts,w)
+ACC=[0.0]
+def stop_stroke(p,w,nf):
+    marker(idr,p,w); ACC[0]+=nf
+    while ACC[0]>=1:
+        emit(None,p[-1]); ACC[0]-=1
 for (p,w),nf in zip(strokes,lf):
+    if STOP: stop_stroke(p,w,nf); continue
     # densify so the tip moves smoothly
     q=[p[0]]
     for a_,b_ in zip(p[:-1],p[1:]):
@@ -420,11 +555,18 @@ for reg,nf in zip(regions,rf):
     sm=np.asarray(Image.fromarray((SHADE*col*255).astype(np.uint8)).resize((PW,PH),Image.BILINEAR).filter(ImageFilter.GaussianBlur(12)),np.float32)/255
     SM=np.minimum(SM+np.roll(np.roll(sm,10,1),14,0)*0.03,0.08)
 if STOP:
-    z0=ZOOM[0]; rest=TOTAL-fno[0]; pre=int(FPS*0.8); zf=int(FPS*2.6)
-    for f in range(min(pre,rest)): emit(None,None)
-    SMOOTH[0]=True
-    for f in range(zf):
-        if fno[0]>=TOTAL: break
-        t=(f+1)/zf; e=t*t*(3-2*t); ZOOM[0]=z0+(1.0-z0)*e; emit(None,None)
+    rest=TOTAL-fno[0]; nb=8; nfin=max(30,rest-nb-3*22)
+    for k in range(3):
+        th0=math.radians(rw.choice([-35,-20,20,35])+rw.normal(0,5)); z0=rw.uniform(1.0,1.25)
+        c0=(bx+PW/2+rw.normal(0,40),by+PH/2+rw.normal(0,60))
+        for f in range(22):
+            if fno[0]>=TOTAL-nb: break
+            emit_cam((c0,z0*(1-0.10*f/22),th0))
+    th0=math.radians(rw.uniform(-22,-8)); c0=(bx+PW/2-15,by+PH/2)
+    for f in range(nfin):
+        if fno[0]>=TOTAL-nb: break
+        t=min(1,f/(nfin*0.7)); e_=t*t*(3-2*t)
+        emit_cam((c0,0.95+(0.66-0.95)*e_,th0*(1-0.4*e_)))
+    for f in range(TOTAL-fno[0]): emit_cam((c0,0.66,th0*0.6),blank=True)
 while fno[0]<TOTAL: emit(None,None)
 proc.stdin.close(); proc.wait(); print('frames',fno[0],'sec',round(fno[0]/FPS,1))
