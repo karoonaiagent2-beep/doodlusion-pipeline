@@ -138,6 +138,14 @@ def main():
     print(f"final {a.out}: {size/1e6:.2f} MB, {duration(a.out):.1f}s")
     if size > 5_000_000:
         sys.exit("clip is over 5 MB, Make free plan would reject it")
+    # small preview for the daily email (Gmail limit 25 MB for all clips together)
+    pv = os.path.splitext(a.out)[0] + "_preview.mp4"
+    dur = duration(a.out)
+    pv_kbps = int(1_900_000 * 8 / dur / 1000) - 48
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-i", a.out, "-vf", "scale=432:768", "-c:v", "libx264",
+        "-preset", "slow", "-b:v", f"{pv_kbps}k", "-maxrate", f"{int(pv_kbps*1.4)}k", "-bufsize", f"{pv_kbps*2}k",
+        "-c:a", "aac", "-b:a", "48k", "-movflags", "+faststart", pv])
+    print(f"preview {pv}: {os.path.getsize(pv)/1e6:.2f} MB")
     # poster frame for the preview email
     sh(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-1", "-i", a.out, "-frames:v", "1",
         "-vf", "scale=360:-1", os.path.splitext(a.out)[0] + ".jpg"])
