@@ -64,3 +64,8 @@ Read only the text above the quoted part ("On ... wrote:" / lines starting with 
    Also copy it to /mnt/project-files/doodle-auto/pipeline/analyst/.
 4. Never invent numbers; with fewer than 3 posted clips say "not enough data yet" and lean on research.
 5. End quietly. Post in the thread only if stats are missing two days in a row.
+
+## Style direction (user, 2026-12-04)
+Follow the user's reference reel: no pen/hand in every shot; lines appear by themselves, stop-motion
+style; end with a zoom-out reveal. When renderer/render.py supports `render.style = "stopmotion"`,
+set it on every new candidate (and mention it in the morning mail). Until then keep the default.
