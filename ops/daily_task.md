@@ -16,7 +16,7 @@ title, description, Facebook caption, hashtags. Reply commands stay as short Lat
 Read only the text above the quoted part ("On ... wrote:" / lines starting with ">"); ignore "Sent from my iPhone".
 
 ## Daily flow (one email, one approval)
-- 19:40 run (evening): write 4 new ideas for TOMORROW (mix illusion types, 60-90 s, never repeat
+- 19:40 run (evening): read `analyst/brief-<today>.md` (git pull) and follow it; write 4 new ideas for TOMORROW (mix illusion types, 60-90 s, never repeat
   state.history, never related to ชนะก่อนรบ) and dispatch render.yml for all 4 right away (they run in
   parallel, ~8 min each, done overnight). Status `candidate`.
 - 08:40 run (morning): for each candidate with a finished release, download `<id>_preview.mp4`
@@ -38,3 +38,29 @@ Read only the text above the quoted part ("On ... wrote:" / lines starting with 
 ## Finish
 - Save state.json (`last_check`, ideas with status). Post in the project thread only when something needs
   the user (a failure) or a clip went live; otherwise end quietly.
+
+## Roles
+| Role | When (Bangkok) | Duty |
+|---|---|---|
+| Stats collector (GitHub Actions `collect-stats`) | 18:00 | Calls the Make "DOODLUSION stats" webhook; saves `stats/<date>.json` + `stats/latest.json`. |
+| **Analyst** (Claude scheduled task) | 18:40 | See below. Writes `analyst/brief-<date>.md`. |
+| Idea + Producer (Claude scheduled task, 19:40 run) | 19:40 | Reads today's brief first, then writes 4 candidates and dispatches renders. |
+| Publisher (Claude runs 08:40/11:40/13:40/19:40 + `publish-clip`) | | Reads replies, posts one approved clip per run. |
+
+## Analyst duties (18:40)
+1. Performance: read `stats/latest.json`. For every DOODLUSION YouTube video: views, likes, comments,
+   age in hours, views per hour; rank them. Facebook: list of Reels (Make's free modules give no Reel
+   view counts yet; note this as a gap). Join with state.json to know each clip's illusion type,
+   hook text, title, length and posting slot.
+2. Research (max 5 web searches per run, rotate topics): what is working now in short-form vertical
+   video, especially drawing / optical-illusion / satisfying art: hook styles, first-3-second patterns,
+   length, caption style, titles and hashtags, posting times. Only use sources from the last 90 days;
+   keep each source URL.
+3. Write `analyst/brief-<date>.md` (English, max ~350 words) and commit + push it:
+   - Scoreboard: top 3 and bottom 3 clips with numbers.
+   - What to do more / less (illusion types, hooks, lengths, slots), each with the evidence.
+   - 3 concrete idea angles for tonight + 1 experiment to test.
+   - Sources.
+   Also copy it to /mnt/project-files/doodle-auto/pipeline/analyst/.
+4. Never invent numbers; with fewer than 3 posted clips say "not enough data yet" and lean on research.
+5. End quietly. Post in the thread only if stats are missing two days in a row.

@@ -1,0 +1,25 @@
+name: collect-stats
+# Daily before the Analyst run (18:40 Bangkok): ask the Make stats scenario for YouTube + Facebook numbers.
+on:
+  schedule: [{cron: "0 11 * * *"}]
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch stats from Make
+        env: {HOOK: "${{ secrets.MAKE_STATS_WEBHOOK_URL }}"}
+        run: |
+          test -n "$HOOK" || { echo "MAKE_STATS_WEBHOOK_URL secret missing"; exit 1; }
+          d=$(TZ=Asia/Bangkok date +%F)
+          curl -sS --fail-with-body -m 170 -X POST "$HOOK" -o "stats/$d.json"
+          python3 -c "import json,sys;j=json.load(open('stats/$d.json'));print(len(j.get('youtube',[])),'yt',len(j.get('facebook',[])),'fb')"
+          cp "stats/$d.json" stats/latest.json
+      - name: Commit
+        run: |
+          git config user.name "doodlusion-bot"; git config user.email "actions@users.noreply.github.com"
+          git add stats && git commit -m "stats $(TZ=Asia/Bangkok date +%F)" && git push || echo "nothing new"
