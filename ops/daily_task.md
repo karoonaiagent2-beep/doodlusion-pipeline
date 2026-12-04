@@ -69,3 +69,6 @@ Read only the text above the quoted part ("On ... wrote:" / lines starting with 
 Follow the user's reference reel: no pen/hand in every shot; lines appear by themselves, stop-motion
 style; end with a zoom-out reveal. renderer/render.py now supports `render.style = "stopmotion"` (since 2026-12-04):
 set it on every new candidate (and mention it in the morning mail).
+Illusion types: tubes, bulge, tunnel, ripple, cubes, stringfan (cols 4-5, lines 11-15, variant 0-2; ink only).
+The user likes stringfan best (matches their reference reel): include at least 1-2 stringfan per day.
+Use 60 s for stringfan so the 5 MB cap leaves ~500 kbps for the dense lines.
