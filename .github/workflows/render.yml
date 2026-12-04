@@ -1,0 +1,35 @@
+name: render-clip
+# Started by the daily Claude task after an idea is approved by email.
+on:
+  workflow_dispatch:
+    inputs:
+      idea_id:   {description: "Idea id, e.g. 2026-12-05-b", required: true}
+      spec_json: {description: "Full idea spec as JSON", required: true}
+permissions:
+  contents: write
+concurrency: {group: render, cancel-in-progress: false}
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: {lfs: true}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q -r requirements.txt
+      - name: Render
+        env: {SPEC: "${{ inputs.spec_json }}", ID: "${{ inputs.idea_id }}"}
+        run: |
+          mkdir -p out && printf '%s' "$SPEC" > "out/$ID.json"
+          python pipeline/render_clip.py --spec "out/$ID.json" --out "out/$ID.mp4"
+      - name: Publish as a GitHub release (private storage)
+        env: {GH_TOKEN: "${{ github.token }}", ID: "${{ inputs.idea_id }}"}
+        run: |
+          TITLE=$(python -c "import json;print(json.load(open('out/$ID.json'))['title'])")
+          gh release delete "clip-$ID" -y --cleanup-tag 2>/dev/null || true
+          gh release create "clip-$ID" "out/$ID.mp4" "out/$ID.jpg" "out/$ID.json" \
+            --title "$TITLE" --notes "status: rendered, waiting for POST approval"

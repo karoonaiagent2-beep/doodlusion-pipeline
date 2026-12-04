@@ -1,0 +1,407 @@
+import numpy as np, subprocess, sys, math, pickle, json, os, argparse
+from PIL import Image, ImageDraw, ImageFilter
+from functools import lru_cache
+W,H,FPS=720,1280,30
+ap=argparse.ArgumentParser(); ap.add_argument('--spec',required=True); ap.add_argument('--out',required=True)
+ap.add_argument('--assets',default=os.environ.get('DOODLE_ASSETS',os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','assets')))
+ARGS=ap.parse_args(); SPEC=json.load(open(ARGS.spec)); RP=dict(SPEC.get('render',{}))
+for k in ('seed','illusion_type'):
+    if k in SPEC and k not in RP: RP[k]=SPEC[k]
+SEED=int(RP.get('seed',21)); KIND=RP.get('illusion_type','tubes'); DUR=float(SPEC.get('duration_sec',60))
+AS=ARGS.assets; out=ARGS.out; rng=np.random.default_rng(SEED)
+def lowfreq(h,w,scale,amp,r=rng):
+    n=r.normal(0,1,(h//scale+2,w//scale+2)).astype(np.float32)
+    im=Image.fromarray(((n-n.min())/(n.max()-n.min())*255).astype(np.uint8)).resize((w,h),Image.BICUBIC)
+    return (np.asarray(im,np.float32)/255-0.5)*amp
+yy,xx=np.mgrid[0:H,0:W].astype(np.float32)
+tab=np.full((H,W,3),[58,58,62],np.float32)+lowfreq(H,W,40,10)[...,None]+rng.normal(0,3,(H,W,1))  # dark desk like user's
+PW,PH=600,860; px0=(W-PW)//2; py0=(H-PH)//2+10
+paper=np.full((PH,PW,3),[247,246,242],np.float32)+lowfreq(PH,PW,30,8)[...,None]+rng.normal(0,2.2,(PH,PW,1))
+sh=Image.new('L',(W,H),0); ImageDraw.Draw(sh).rectangle([px0+4,py0+8,px0+PW+10,py0+PH+14],fill=140)
+sh=np.asarray(sh.filter(ImageFilter.GaussianBlur(12)),np.float32)/255
+tab*=(1-0.5*sh)[...,None]
+frame0=tab.copy(); frame0[py0:py0+PH,px0:px0+PW]=paper
+light=np.clip(1.05-0.22*((xx/W-0.35)**2+(yy/H-0.3)**2)**0.5,0.78,1.05)[...,None]
+S=2
+grain=np.clip(0.62+0.38*(0.5+lowfreq(PH*S,PW*S,1,1.2)+rng.normal(0,0.18,(PH*S,PW*S))),0.25,1.0)
+grain=np.asarray(Image.fromarray((grain*255).astype(np.uint8)).resize((PW,PH),Image.BILINEAR),np.float32)/255
+m=26
+def ins(p): return m<=p[0]<=PW-m and m<=p[1]<=PH-m
+# stroke rasteriser with pressure
+def stroke(dr,pts,w,val=255,taper=True):
+    n=len(pts)
+    if n<2: return
+    ph=rng.uniform(0,6.28)
+    for i in range(n-1):
+        t=i/(n-1)
+        p=1.0
+        if taper: p=min(1,0.45+t*6)*min(1,0.35+(1-t)*5)
+        p*=0.85+0.15*math.sin(t*9+ph)
+        ww=max(1,int(round(w*p*S)))
+        a=(pts[i][0]*S,pts[i][1]*S); b=(pts[i+1][0]*S,pts[i+1][1]*S)
+        dr.line([a,b],fill=int(val*(0.8+0.2*p)),width=ww)
+        r=ww/2; dr.ellipse([b[0]-r,b[1]-r,b[0]+r,b[1]+r],fill=int(val*(0.8+0.2*p)))
+ink=Image.new('L',(PW*S,PH*S),0); idr=ImageDraw.Draw(ink)
+F=np.zeros((PH*S,PW*S),np.float32)
+def _tile(path):
+    t=np.asarray(Image.open(path).convert('L'),np.float32); d=np.clip((207-t)/207,0,1); d=d/d.mean()*0.74
+    ti=Image.fromarray(np.clip(d*255,0,255).astype(np.uint8)); return ti.resize((int(ti.width*0.64),int(ti.height*0.64)),Image.LANCZOS)
+def mktex(paths,seed):
+    r=np.random.default_rng(seed); tiles=[_tile(p) for p in paths]
+    acc=np.zeros((PH*S+200,PW*S+200),np.float32); wt=np.zeros_like(acc)
+    step=55
+    for y in range(-40,PH*S+40,step):
+        for x in range(-40,PW*S+40,step):
+            t=tiles[r.integers(len(tiles))].rotate(r.uniform(-12,12),resample=Image.BICUBIC,expand=False)
+            a=np.asarray(t,np.float32)/255; h,w=a.shape
+            win=np.outer(np.hanning(h),np.hanning(w)).astype(np.float32)
+            # avoid rotated corners (zeros)
+            ok=np.asarray(t.point(lambda v:255).rotate(0),np.float32)>0
+            yy0=int(y+r.integers(-15,15))+100; xx0=int(x+r.integers(-15,15))+100
+            if yy0<0 or xx0<0 or yy0+h>acc.shape[0] or xx0+w>acc.shape[1]: continue
+            acc[yy0:yy0+h,xx0:xx0+w]+=a*win; wt[yy0:yy0+h,xx0:xx0+w]+=win
+    out=acc/np.maximum(wt,1e-3)
+    return np.clip(out[100:100+PH*S,100:100+PW*S],0,0.97)
+TEXA=mktex([AS+'/tex/sq1.png',AS+'/tex/sq2.png'],SEED*7+1); TEXB=mktex([AS+'/tex/sq2.png',AS+'/tex/sq1.png'],SEED*7+2)
+LG=np.clip(TEXA/TEXA.mean(),0.3,1.6)
+QQ=(np.arange(PW*S)[None,:]+np.arange(PH*S)[:,None]).astype(np.float32)
+UU=(np.arange(PW*S)[None,:]-np.arange(PH*S)[:,None]).astype(np.float32)
+SM=np.zeros((PH,PW),np.float32)
+inside_mask=Image.new('L',(PW*S,PH*S),0); ImageDraw.Draw(inside_mask).rectangle([m*S,m*S,(PW-m)*S,(PH-m)*S],fill=255)
+# hand
+HANDS=pickle.load(open(AS+'/hand2/hand2.pkl','rb'))
+HANDS=[h for h in HANDS if Image.open(AS+'/hand2/'+h[0]).size[0]>=300]
+@lru_cache(maxsize=64)
+def load(j):
+    im=Image.open(AS+'/hand2/'+HANDS[j][0]).convert('RGBA')
+    a=np.asarray(im).astype(np.int16); r,g,b,al=a[...,0],a[...,1],a[...,2],a[...,3]
+    blue=(b>r+40)&(al>128); tx,ty=HANDS[j][1]
+    ys,xs=np.nonzero(blue)
+    if len(xs)>30:
+        d=(xs-tx)**2+(ys-ty)**2; k=np.argsort(d)[:25]; ex,ey=xs[k].mean(),ys[k].mean()
+        L=math.hypot(tx-ex,ty-ey)
+        if L>4:
+            ux,uy=(tx-ex)/L,(ty-ey)/L; nx,ny=-uy,ux; w0=6.5
+            cone=Image.new('RGBA',im.size,(0,0,0,0)); cd=ImageDraw.Draw(cone)
+            ex2,ey2=ex-ux*3,ey-uy*3
+            cd.polygon([(ex2+nx*w0,ey2+ny*w0),(tx,ty),(ex2-nx*w0,ey2-ny*w0)],fill=(226,196,158,255))
+            cd.polygon([(ex2+nx*w0,ey2+ny*w0),(tx,ty),(ex2,ey2)],fill=(206,172,132,255))
+            gx,gy=tx-ux*L*0.33,ty-uy*L*0.33; wg=w0*0.33
+            cd.polygon([(gx+nx*wg,gy+ny*wg),(tx+ux*1.5,ty+uy*1.5),(gx-nx*wg,gy-ny*wg)],fill=(52,52,58,255))
+            cone=cone.filter(ImageFilter.GaussianBlur(0.7))
+            cone.alpha_composite(im); im=cone
+    sh=im.split()[3].filter(ImageFilter.GaussianBlur(9)); return im,sh
+TP=np.array([h[2] for h in HANDS])
+TPX0,TPX1,TPY0,TPY1=85,515,545,815
+CUR=[len(HANDS)//2]
+def pick(tx,ty):
+    ox=TPX0+(tx-px0)/PW*(TPX1-TPX0); oy=TPY0+(ty-py0)/PH*(TPY1-TPY0)
+    n=len(HANDS); best=None
+    for dj in (-2,-1,1,2):
+        k=min(max(CUR[0]+dj,0),n-1); dd=(TP[k,0]-ox)**2+(TP[k,1]-oy)**2
+        if best is None or dd<best[0]: best=(dd,k)
+    if best[0]>45**2:
+        d=(TP[:,0]-ox)**2+(TP[:,1]-oy)**2; best=(0,int(np.argmin(d)))
+    CUR[0]=best[1]; return best[1]
+KS=0.035
+def fwd(x,y): return (W/2+(x-W/2)*(1-KS*(1-y/H)), y)
+def _coeffs(src,dst):
+    A=[];B=[]
+    for (x,y),(u,v) in zip(dst,src):
+        A.append([x,y,1,0,0,0,-u*x,-u*y]); B.append(u)
+        A.append([0,0,0,x,y,1,-v*x,-v*y]); B.append(v)
+    return np.linalg.solve(np.array(A,float),np.array(B,float)).tolist()
+_src=[(0,0),(W,0),(W,H),(0,H)]; PCO=_coeffs(_src,[fwd(*p) for p in _src])
+proc=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','slow','-crf','27','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
+grains=[rng.normal(0,2.6,(H,W,1)).astype(np.float32) for _ in range(4)]
+fno=[0]; GR=np.array([52,52,58],np.float32)
+def emit(extra,tip,extraF=None):
+    i=fno[0]; fno[0]+=1
+    lay=ink if extra is None else Image.fromarray(np.maximum(np.asarray(ink),np.asarray(extra)))
+    il=np.asarray(lay,np.float32)/255*0.96
+    Fc=F if extraF is None else 1-(1-F)*(1-extraF)
+    il=np.asarray(Image.fromarray((il*255).astype(np.uint8)).resize((PW,PH),Image.LANCZOS),np.float32)/255
+    Fc=np.asarray(Image.fromarray((np.clip(Fc,0,1)*255).astype(np.uint8)).resize((PW,PH),Image.BILINEAR),np.float32)/255
+    ag=np.clip(Fc+SM,0,0.95)[...,None]; am=np.clip(il,0,1)[...,None]
+    f=frame0.copy(); reg=f[py0:py0+PH,px0:px0+PW]; reg[:]=reg*(1-ag)+GR*ag; reg[:]=reg*(1-am)+np.array([12,12,16],np.float32)*am
+    img=Image.fromarray(np.clip(f,0,255).astype(np.uint8))
+    img=img.transform((W,H),Image.PERSPECTIVE,PCO,Image.BILINEAR)
+    if tip:
+        tx,ty=fwd(px0+tip[0],py0+tip[1]); j=pick(px0+tip[0],py0+tip[1]); him,hsh=load(j); htx,hty=HANDS[j][1]
+        ox,oy=int(round(tx-htx)),int(round(ty-hty))
+        s_=Image.new('L',(W,H),0); s_.paste(hsh,(ox+18,oy+26)); s_=np.asarray(s_,np.float32)/255
+        img=Image.fromarray(np.clip(np.asarray(img,np.float32)*(1-0.42*s_[...,None]),0,255).astype(np.uint8))
+        img.paste(him,(ox,oy),him)
+    fr_=np.asarray(img,np.float32)*light+grains[i%4]
+    img=Image.fromarray(np.clip(fr_,0,255).astype(np.uint8))
+    img=img.rotate(0.2*math.sin(i/45),resample=Image.BILINEAR,translate=(1.8*math.sin(i/37),1.8*math.cos(i/53)),fillcolor=(50,50,54))
+    proc.stdin.write(img.tobytes())
+def animate_stroke(pts,nf,w,val=235):
+    if len(pts)<2: return
+    for f in range(1,nf+1):
+        k=max(2,int(len(pts)*f/nf)); tmp=Image.new('L',ink.size,0); stroke(ImageDraw.Draw(tmp),pts[:k],w,val); emit(tmp,pts[k-1])
+    stroke(idr,pts,w,val)
+
+
+# ======================= patterns =======================
+# each returns (strokes, D, regions)
+#   strokes: list of (pts, width)   in paper px, drawn in order with the marker
+#   D: tone map (PH*S, PW*S) 0..0.95  (pencil darkness before texture)
+#   regions: list of bool masks (PH*S,PW*S) shaded in order; each hatched with a zigzag that follows the tip
+XS=((np.arange(PW*S)+0.5)/S).astype(np.float32)[None,:]
+YS_=((np.arange(PH*S)+0.5)/S).astype(np.float32)[:,None]
+INSIDE=np.zeros((PH*S,PW*S),bool); INSIDE[m*S:(PH-m)*S,m*S:(PW-m)*S]=True
+def tremor(pts,amp=0.35):
+    n=len(pts); ph=rng.uniform(0,6.28,4); o=[]
+    for i,(x,y) in enumerate(pts):
+        t=i/max(1,n-1); o.append((x+amp*math.sin(t*31+ph[0]), y+amp*math.sin(t*29+ph[2])))
+    return o
+def clip_runs(pts):
+    """split a polyline into the runs that stay inside the drawing area"""
+    runs=[]; cur=[]
+    for p in pts:
+        if ins(p): cur.append(p)
+        else:
+            if len(cur)>1: runs.append(cur)
+            cur=[]
+    if len(cur)>1: runs.append(cur)
+    return runs
+def lamb(nx,ny,nz):
+    l=np.array([-0.55,-0.65,0.75]); l=l/np.linalg.norm(l)
+    return np.clip(nx*l[0]+ny*l[1]+nz*l[2],0,1)
+def bands(D,n=8):
+    rows=np.linspace(m*S,(PH-m)*S,n+1).astype(int); regs=[]
+    for i in range(n):
+        r=np.zeros_like(INSIDE); r[rows[i]:rows[i+1]]=True; regs.append(r&(D>0.02))
+    return regs
+MW=float(RP.get('marker',4.3))
+
+def pat_tubes(P):
+    NT=int(P.get('tubes',7)); LAM=float(P.get('wavelength',330)); AMP=float(P.get('amplitude',34)); RIB=float(P.get('rib',40))
+    ph0=rng.uniform(0,6.28)
+    base=np.linspace(m-10,PW-m+10,NT+1)+np.r_[0,rng.normal(0,6,NT-1),0]
+    def amp(y): return AMP*(0.75+0.5*math.exp(-((y-PH*0.5)/260)**2))
+    def cx_(i,y): return base[i]+amp(y)*math.sin(2*math.pi*y/LAM+ph0)
+    YY=np.arange(PH*S)/S
+    CX=np.array([[cx_(i,y) for y in YY] for i in range(NT+1)],np.float32)*S
+    XX=np.arange(PW*S)[None,:].astype(np.float32)
+    TI=np.full((PH*S,PW*S),-1,np.int16); TT=np.zeros((PH*S,PW*S),np.float32)
+    for i in range(NT):
+        a=CX[i][:,None]; b=CX[i+1][:,None]; sel=(XX>=a)&(XX<b)
+        TI[sel]=i; TT=np.where(sel,(XX-a)/np.maximum(b-a,1),TT)
+    off=np.where(TI%2==0,0,RIB/2).astype(np.float32)
+    bw=0.30*np.take_along_axis(np.diff(CX,axis=0).T,np.clip(TI,0,NT-1).astype(np.int64),1)/S
+    ss=np.mod(YS_-off-bw*np.sin(np.pi*TT),RIB)
+    edge=np.abs(2*TT-1)**1.7; side=np.clip(TT-0.35,0,1)*0.55
+    rib=0.55*np.exp(-ss/9.0)+0.25*np.clip((ss-RIB*0.6)/(RIB*0.4),0,1)
+    D=np.clip(0.05+0.55*edge+side+rib*(0.6+0.4*edge),0,0.92)
+    D=np.where(INSIDE,np.where(TI>=0,D,0.88),0).astype(np.float32)
+    TI=np.where(INSIDE&(TI<0),np.where(XX<PW*S/2,0,NT-1),TI)
+    st=[]
+    for i in range(NT+1):
+        pts=[(cx_(i,y),y) for y in np.arange(m,PH-m,3)]
+        for r_ in clip_runs(pts): st.append((tremor(r_ if i%2==0 else r_[::-1],0.3),MW))
+    for i in range(NT):
+        y=m+(0 if i%2==0 else RIB/2)+RIB*0.5
+        while y<PH-m-4:
+            a=cx_(i,y); b=cx_(i+1,y); bw_=0.30*(b-a)
+            pts=[(a+(b-a)*t, y+bw_*math.sin(math.pi*t)) for t in np.linspace(0,1,24)]
+            for r_ in clip_runs(pts): st.append((tremor(r_,0.25),MW*0.75))
+            y+=RIB
+    regs=[(TI==i)&INSIDE for i in range(NT)]
+    return st,D,regs,'vertical'
+
+def pat_bulge(P):
+    cell=float(P.get('cell',48)); Rb=float(P.get('radius',rng.uniform(190,235))); g=float(P.get('gamma',0.55))
+    cx=PW/2+rng.uniform(-1,1)*max(0,PW/2-m-Rb-6); cy=PH/2+rng.uniform(-1,1)*max(0,PH/2-m-Rb-60)
+    x0=m+rng.uniform(0,cell); y0=m+rng.uniform(0,cell)
+    def fwd_(x,y):
+        dx,dy=x-cx,y-cy; r=math.hypot(dx,dy)
+        if r<1e-6 or r>=Rb: return (x,y)
+        k=Rb*math.sin(math.pi/2*r/Rb)/r; return (cx+dx*k,cy+dy*k)
+    dx=XS-cx; dy=YS_-cy; rr=np.sqrt(dx*dx+dy*dy)+1e-6
+    insph=rr<Rb
+    k=np.where(insph,Rb*2/math.pi*np.arcsin(np.minimum(rr,Rb)/Rb)/rr,1.0)
+    ox=cx+dx*k; oy=cy+dy*k
+    par=((np.floor((ox-x0)/cell)+np.floor((oy-y0)/cell))%2==0)
+    nx=np.where(insph,dx/Rb,0); ny=np.where(insph,dy/Rb,0); nz=np.sqrt(np.clip(1-nx*nx-ny*ny,0,1))
+    lam=np.where(insph,lamb(nx,ny,nz),lamb(0,0,1))
+    shadow=np.clip(1-np.sqrt((XS-cx-26)**2+(YS_-cy-34)**2)/(Rb*1.04),0,1)**0.6*(~insph)
+    D=np.where(par,0.62+0.33*(1-lam),0.02+0.75*(1-lam)**1.2)+0.35*shadow*(~par)
+    D=np.where(INSIDE,np.clip(D,0,0.93),0).astype(np.float32)
+    st=[]
+    xs=np.arange(x0-cell,PW,cell); ys=np.arange(y0-cell,PH,cell)
+    for j,x in enumerate(xs):
+        pts=[fwd_(x,y) for y in np.arange(m,PH-m,3)]
+        for r_ in clip_runs(pts): st.append((tremor(r_ if j%2==0 else r_[::-1]),MW))
+    for j,y in enumerate(ys):
+        pts=[fwd_(x,y) for x in np.arange(m,PW-m,3)]
+        for r_ in clip_runs(pts): st.append((tremor(r_ if j%2==0 else r_[::-1]),MW))
+    circ=[(cx+Rb*math.cos(t),cy+Rb*math.sin(t)) for t in np.linspace(-2.2,-2.2+2*math.pi,180)]
+    st.append((tremor(circ,0.3),MW*1.15))
+    return st,D,bands(D,9),'rows'
+
+def pat_tunnel(P):
+    K=int(P.get('rings',15)); NS=int(P.get('spokes',16)); q=float(P.get('shrink',0.82))
+    C0=np.array([PW/2,PH/2]); V=np.array([PW/2+rng.uniform(-110,110),PH/2+rng.uniform(-200,200)])
+    R0=float(P.get('outer',0.62*PH))
+    def Ck(k): s=q**k; return C0+(V-C0)*(1-s)
+    def Rk(k): return R0*q**k
+    lo=np.zeros(XS.shape[1]*0+YS_.shape[0]*XS.shape[1],np.float32).reshape(PH*S,PW*S); hi=np.full_like(lo,K+3)
+    for _ in range(22):
+        mid_=(lo+hi)/2; s=q**mid_
+        cxk=C0[0]+(V[0]-C0[0])*(1-s); cyk=C0[1]+(V[1]-C0[1])*(1-s)
+        inside_ring=np.hypot(XS-cxk,YS_-cyk)<R0*s
+        lo=np.where(inside_ring,mid_,lo); hi=np.where(inside_ring,hi,mid_)
+    kk=lo; s=q**kk; cxk=C0[0]+(V[0]-C0[0])*(1-s); cyk=C0[1]+(V[1]-C0[1])*(1-s)
+    ang=np.arctan2(YS_-cyk,XS-cxk)
+    rot=rng.uniform(0,2*math.pi/NS)
+    sec=np.floor(((ang-rot)%(2*math.pi))/(2*math.pi/NS))
+    par=((np.floor(kk)+sec)%2==0)
+    depth=np.clip(kk/K,0,1)
+    face=0.5+0.5*np.cos(ang-math.radians(-130))      # wall facing the light (top-left) is brighter
+    D=np.where(par,0.55+0.25*depth,0.04+0.35*depth**1.3)+0.25*(1-face)
+    D=np.where(kk>=K,0.95,D)
+    D=np.where(INSIDE,np.clip(D,0,0.95),0).astype(np.float32)
+    st=[]
+    for k in range(K+1):
+        c=Ck(k); r=Rk(k)
+        pts=[(c[0]+r*math.cos(t),c[1]+r*math.sin(t)) for t in np.linspace(0,2*math.pi,max(40,int(r*0.5)))]
+        for r_ in clip_runs(pts): st.append((tremor(r_,0.3),MW))
+    for j in range(NS):
+        a=rot+j*2*math.pi/NS
+        pts=[(Ck(k)[0]+Rk(k)*math.cos(a),Ck(k)[1]+Rk(k)*math.sin(a)) for k in np.linspace(0,K,K*6)]
+        for r_ in clip_runs(pts): st.append((tremor(r_ if j%2==0 else r_[::-1],0.3),MW*0.85))
+    return st,D,bands(D,9),'rows'
+
+def pat_ripple(P):
+    gap=float(P.get('gap',26)); A=float(P.get('amplitude',rng.uniform(150,185)))
+    nb=int(P.get('bumps',rng.integers(1,3)))
+    B=[]
+    for i in range(nb):
+        B.append((PW*rng.uniform(0.3,0.7), PH*(0.3+0.4*i/max(1,nb-1)) if nb>1 else PH*rng.uniform(0.38,0.6), rng.uniform(100,140), rng.uniform(170,210)))
+    def G(x,y):
+        return sum(math.exp(-((x-bx)**2/(2*sx*sx)+(y-by)**2/(2*sy*sy))) for bx,by,sx,sy in B)
+    def Gv(x,y):
+        return sum(np.exp(-((x-bx)**2/(2*sx*sx)+(y-by)**2/(2*sy*sy))) for bx,by,sx,sy in B)
+    y0=m+rng.uniform(0,gap)
+    yo=np.repeat(YS_,PW*S,1).astype(np.float32)
+    for _ in range(12): yo=YS_+A*Gv(XS,yo)
+    par=(np.floor((yo-y0)/gap)%2==0)
+    h=Gv(XS,yo); e=1/S
+    gx=(Gv(XS+e,yo)-Gv(XS-e,yo))/(2*e)*A; gy=(Gv(XS,yo+e)-Gv(XS,yo-e))/(2*e)*A
+    n=np.sqrt(gx*gx+gy*gy+1); lam=lamb(-gx/n,-gy/n,1/n)
+    base=lamb(0,0,1)
+    sh=np.clip((base-lam)*2.6,0,1)
+    D=np.where(par,0.58+0.37*sh,0.02+0.7*sh)
+    D=np.where(INSIDE,np.clip(D,0,0.93),0).astype(np.float32)
+    st=[]
+    for j,y in enumerate(np.arange(y0-gap*8,PH+gap,gap)):
+        pts=[(x,y-A*G(x,y)) for x in np.arange(m,PW-m+1,3)]
+        for r_ in clip_runs(pts): st.append((tremor(r_ if j%2==0 else r_[::-1]),MW))
+    return st,D,bands(D,9),'rows'
+
+def pat_cubes(P):
+    a=float(P.get('size',rng.uniform(50,60)))
+    sq=math.sqrt(3); ox=m+rng.uniform(0,a); oy=m+rng.uniform(0,a)
+    # pointy-top hex lattice -> nearest centre
+    px=XS-ox; py=YS_-oy
+    qf=(sq/3*px-py/3)/a; rf=(2/3*py)/a+0*px; sf=-qf-rf
+    rq=np.round(qf); rr=np.round(rf); rs=np.round(sf)
+    dq=np.abs(rq-qf); dr=np.abs(rr-rf); ds=np.abs(rs-sf)
+    c1=(dq>dr)&(dq>ds); c2=(~c1)&(dr>ds)
+    rq=np.where(c1,-rr-rs,rq); rr=np.where(c2,-rq-rs,rr)
+    cxp=ox+a*sq*(rq+rr/2); cyp=oy+a*1.5*rr
+    phi=np.degrees(np.arctan2(YS_-cyp,XS-cxp))
+    top=(phi>=-150)&(phi<-30); right=(phi>=-30)&(phi<90)
+    # gentle gradients inside faces
+    dd=np.hypot(XS-cxp,YS_-cyp)/a
+    D=np.where(top,0.04+0.08*dd,np.where(right,0.78+0.1*dd,0.38+0.12*(1-dd)))
+    D=np.where(INSIDE,np.clip(D,0,0.93),0).astype(np.float32)
+    st=[]
+    rows=range(-1,int((PH-oy)/(1.5*a))+2)
+    for r in rows:
+        cols=list(range(-2-r//2,int((PW-ox)/(a*sq))+2-r//2+1))
+        if r%2: cols=cols[::-1]
+        for q_ in cols:
+            cx=ox+a*sq*(q_+r/2); cy=oy+a*1.5*r
+            if cx<m-a or cx>PW-m+a or cy<m-a or cy>PH-m+a: continue
+            v=[(cx+a*math.cos(math.radians(-90+60*k)),cy+a*math.sin(math.radians(-90+60*k))) for k in range(6)]
+            hexl=[v[5],v[0],v[1]]
+            def seg(p0,p1,n=10): return [(p0[0]+(p1[0]-p0[0])*t,p0[1]+(p1[1]-p0[1])*t) for t in np.linspace(0,1,n)]
+            for path in (seg(v[5],v[0])+seg(v[0],v[1])[1:]+seg(v[1],v[2])[1:], seg(v[5],v[4])+seg(v[4],v[3])[1:], seg((cx,cy),v[1]), seg(v[5],(cx,cy))+seg((cx,cy),v[3])[1:]):
+                for r_ in clip_runs(path): st.append((tremor(r_,0.25),MW*0.9))
+    return st,D,bands(D,10),'rows'
+
+PATTERNS={'tubes':pat_tubes,'bulge':pat_bulge,'tunnel':pat_tunnel,'ripple':pat_ripple,'cubes':pat_cubes}
+
+# ======================= driver =======================
+strokes,D,regions,mode=PATTERNS[KIND](RP)
+TEXN=np.clip(TEXA/TEXA.mean(),0.35,1.7)
+SHADE=np.clip(D*TEXN,0,0.95).astype(np.float32)
+def marker(dr,pts,w):
+    pts=[(x*S,y*S) for x,y in pts]
+    if len(pts)>1:
+        dr.line(pts,fill=255,width=int(w*S),joint='curve')
+        for p in (pts[0],pts[-1]): r=w*S/2; dr.ellipse([p[0]-r,p[1]-r,p[0]+r,p[1]+r],fill=255)
+def plen(p): return sum(math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]) for i in range(len(p)-1))
+TOTAL=int(DUR*FPS); HOLD=int(FPS*3.5)
+border=[(m,m),(PW-m,m),(PW-m,PH-m),(m,PH-m),(m,m)]
+strokes=[(border,MW)]+strokes
+Ls=[plen(p) for p,_ in strokes]; work=TOTAL-HOLD
+v=max(14.0,sum(Ls)/(0.42*work))                       # marker speed px/frame
+lf=[max(2,int(round(l/v))) for l in Ls]
+shade_frames=max(60*len(regions)//len(regions),work-sum(lf))
+area=np.array([r.sum() for r in regions],np.float64)+1
+rf=np.maximum(12,(area/area.sum()*shade_frames).astype(int))
+if os.environ.get('PREVIEW'):
+    for p,w in strokes: marker(idr,p,w)
+    F=SHADE; emit(None,None); proc.stdin.close(); proc.wait(); sys.exit(0)
+print(KIND,'strokes',len(strokes),'line frames',sum(lf),'speed',round(v,1),'shade frames',int(rf.sum()),flush=True)
+def anim_marker(pts,nf,w):
+    if len(pts)<2: return
+    for f in range(1,nf+1):
+        k=max(2,int(len(pts)*f/nf)); tmp=Image.new('L',ink.size,0); marker(ImageDraw.Draw(tmp),pts[:k],w); emit(tmp,pts[k-1])
+    marker(idr,pts,w)
+for (p,w),nf in zip(strokes,lf):
+    # densify so the tip moves smoothly
+    q=[p[0]]
+    for a_,b_ in zip(p[:-1],p[1:]):
+        n=max(1,int(math.hypot(b_[0]-a_[0],b_[1]-a_[1])/3))
+        q+=[(a_[0]+(b_[0]-a_[0])*t,a_[1]+(b_[1]-a_[1])*t) for t in np.linspace(0,1,n+1)[1:]]
+    anim_marker(q,nf,w)
+def hatch_path(reg,nf):
+    rows=np.nonzero(reg.any(1))[0]
+    if len(rows)==0: return []
+    y0,y1=rows[0]/S,rows[-1]/S; h=max(1,y1-y0)
+    HS=float(np.clip(h/max(1,nf)*1.15,5.5,13))
+    path=[]; y=y0+1; d=0
+    while y<=y1:
+        yr=int(min(PH*S-1,y*S)); cols=np.nonzero(reg[yr])[0]
+        if len(cols):
+            a_=cols[0]/S+1; b_=cols[-1]/S-1
+            n=max(3,int((b_-a_)/8))
+            seg=[(x, y+HS*0.5*(x-a_)/max(1,b_-a_)+rng.normal(0,0.5)) for x in np.linspace(a_,b_,n)]
+            path+=seg[::-1] if d else seg; d^=1
+        y+=HS
+    return path,HS
+for reg,nf in zip(regions,rf):
+    if not reg.any(): continue
+    hp=hatch_path(reg,nf)
+    if not hp or not hp[0]: continue
+    path,HS=hp
+    col=reg.astype(np.float32)
+    R=Image.new('L',(PW*S,PH*S),0); rd=ImageDraw.Draw(R); done=0
+    for f in range(1,nf+1):
+        k=max(2,min(len(path),int(len(path)*f/nf)))
+        if k>done:
+            seg=[(x*S,y*S) for x,y in path[max(0,done-1):k]]
+            if len(seg)>1: rd.line(seg,fill=255,width=int(HS*2.1*S),joint='curve')
+            done=k
+        rev=np.asarray(R,np.float32)/255
+        emit(None,path[k-1],SHADE*col*rev)
+    F=1-(1-F)*(1-SHADE*col)
+    sm=np.asarray(Image.fromarray((SHADE*col*255).astype(np.uint8)).resize((PW,PH),Image.BILINEAR).filter(ImageFilter.GaussianBlur(12)),np.float32)/255
+    SM=np.minimum(SM+np.roll(np.roll(sm,10,1),14,0)*0.03,0.08)
+while fno[0]<TOTAL: emit(None,None)
+proc.stdin.close(); proc.wait(); print('frames',fno[0],'sec',round(fno[0]/FPS,1))

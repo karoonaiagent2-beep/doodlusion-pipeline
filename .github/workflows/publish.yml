@@ -1,0 +1,44 @@
+name: publish-clip
+# Started by the daily Claude task only after the user replies POST.
+on:
+  workflow_dispatch:
+    inputs:
+      idea_id: {description: "Idea id whose release should be posted", required: true}
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Download the rendered clip
+        env: {GH_TOKEN: "${{ github.token }}", ID: "${{ inputs.idea_id }}"}
+        run: gh release download "clip-$ID" -R "$GITHUB_REPOSITORY" -D out
+      - name: Send to Make (YouTube + Facebook Reels)
+        env:
+          ID: "${{ inputs.idea_id }}"
+          HOOK: "${{ secrets.MAKE_WEBHOOK_URL }}"
+          KEY:  "${{ secrets.MAKE_WEBHOOK_KEY }}"
+        run: |
+          test -n "$HOOK" || { echo "MAKE_WEBHOOK_URL secret missing"; exit 1; }
+          python3 - <<'PY'
+          import json, os
+          s = json.load(open(f"out/{os.environ['ID']}.json"))
+          tags = " ".join("#" + t for t in s.get("hashtags", []))
+          open("out/yt_title.txt", "w").write(s.get("youtube_title", s["title"])[:95].replace("<", "").replace(">", ""))
+          open("out/yt_desc.txt", "w").write((s.get("description", "") + "\n\n" + tags).replace("<", "").replace(">", "")[:4900])
+          open("out/fb_desc.txt", "w").write(s.get("facebook_caption", s.get("description", "")) + "\n\n" + tags)
+          PY
+          size=$(stat -c %s "out/$ID.mp4"); echo "clip size $size bytes"
+          test "$size" -le 5000000 || { echo "over 5 MB"; exit 1; }
+          curl -sS --fail-with-body -m 600 -X POST "$HOOK" \
+            -H "x-doodle-key: $KEY" \
+            --form-string "idea_id=$ID" \
+            --form-string "yt_title=$(cat out/yt_title.txt)" \
+            --form-string "yt_description=$(cat out/yt_desc.txt)" \
+            --form-string "fb_description=$(cat out/fb_desc.txt)" \
+            -F "video=@out/$ID.mp4;type=video/mp4" | tee out/make_response.txt
+      - name: Mark release as posted
+        env: {GH_TOKEN: "${{ github.token }}", ID: "${{ inputs.idea_id }}"}
+        run: |
+          gh release edit "clip-$ID" -R "$GITHUB_REPOSITORY" --notes "status: posted $(date -u +%FT%TZ) $(head -c 500 out/make_response.txt)"
