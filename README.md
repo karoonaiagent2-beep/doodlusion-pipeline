@@ -2,7 +2,7 @@
 
 Daily 3D-illusion doodle clips, fully in the cloud (no computer needs to be on).
 
-1. A Claude scheduled task writes 3 ideas and emails them for approval (reply `OK 2`).
+1. A Claude scheduled task writes 2 ideas a day and emails them for approval (2 posts a day: 11:40, 13:40).
 2. `render-clip` (GitHub Actions) renders the idea: stop-motion doodle, 1080x1920, ~30 s, finished drawing as
    the 1 s hook, close-up pull-out ending that loops, jazz, English captions in the platform safe zone.
    Stored as a private GitHub release: master `<id>.mp4`, `<id>_make.mp4` (<= 5 MB), `<id>_preview.mp4`.
