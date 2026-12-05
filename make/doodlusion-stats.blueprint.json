@@ -1,0 +1,229 @@
+{
+ "name": "DOODLUSION stats (webhook -> YouTube + Facebook stats as JSON)",
+ "flow": [
+  {
+   "id": 1,
+   "module": "gateway:CustomWebHook",
+   "version": 1,
+   "parameters": {
+    "maxResults": 1
+   },
+   "mapper": {},
+   "metadata": {
+    "designer": {
+     "x": 0,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 2,
+   "module": "youtube:universal",
+   "version": 4,
+   "parameters": {},
+   "mapper": {
+    "url": "/v3/playlistItems",
+    "method": "GET",
+    "headers": [],
+    "qs": [
+     {
+      "key": "part",
+      "value": "contentDetails"
+     },
+     {
+      "key": "playlistId",
+      "value": "UU5-z199xgLx8vK6uZntLtcQ"
+     },
+     {
+      "key": "maxResults",
+      "value": "50"
+     }
+    ]
+   },
+   "metadata": {
+    "designer": {
+     "x": 300,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 3,
+   "module": "youtube:universal",
+   "version": 4,
+   "parameters": {},
+   "mapper": {
+    "url": "/v3/videos",
+    "method": "GET",
+    "headers": [],
+    "qs": [
+     {
+      "key": "part",
+      "value": "snippet,statistics,contentDetails"
+     },
+     {
+      "key": "id",
+      "value": "{{join(map(2.body.items; \"contentDetails.videoId\"); \",\")}}"
+     }
+    ]
+   },
+   "metadata": {
+    "designer": {
+     "x": 600,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 4,
+   "module": "json:TransformToJSON",
+   "version": 1,
+   "parameters": {
+    "space": ""
+   },
+   "mapper": {
+    "object": "{{3.body.items}}"
+   },
+   "metadata": {
+    "designer": {
+     "x": 900,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 5,
+   "module": "facebook-pages:ListVideos",
+   "version": 6,
+   "parameters": {},
+   "mapper": {
+    "page_id": "",
+    "type": "uploaded",
+    "limit": 50
+   },
+   "metadata": {
+    "designer": {
+     "x": 1200,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 6,
+   "module": "builtin:BasicAggregator",
+   "version": 1,
+   "parameters": {
+    "feeder": 5
+   },
+   "mapper": {
+    "id": "{{5.id}}",
+    "title": "{{5.title}}",
+    "description": "{{5.description}}",
+    "created_time": "{{5.created_time}}",
+    "permalink_url": "{{5.permalink_url}}",
+    "length": "{{5.length}}"
+   },
+   "metadata": {
+    "designer": {
+     "x": 1500,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 7,
+   "module": "json:TransformToJSON",
+   "version": 1,
+   "parameters": {
+    "space": ""
+   },
+   "mapper": {
+    "object": "{{6.array}}"
+   },
+   "metadata": {
+    "designer": {
+     "x": 1800,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 9,
+   "module": "youtube:universal",
+   "version": 4,
+   "parameters": {},
+   "mapper": {
+    "url": "/v3/channels",
+    "method": "GET",
+    "headers": [],
+    "qs": [
+     {
+      "key": "part",
+      "value": "statistics"
+     },
+     {
+      "key": "mine",
+      "value": "true"
+     }
+    ]
+   },
+   "metadata": {
+    "designer": {
+     "x": 2100,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 10,
+   "module": "json:TransformToJSON",
+   "version": 1,
+   "parameters": {
+    "space": ""
+   },
+   "mapper": {
+    "object": "{{9.body}}"
+   },
+   "metadata": {
+    "designer": {
+     "x": 2400,
+     "y": 0
+    }
+   }
+  },
+  {
+   "id": 8,
+   "module": "gateway:WebhookRespond",
+   "version": 1,
+   "parameters": {},
+   "mapper": {
+    "status": "200",
+    "body": "{\"youtube\": {{4.json}}, \"facebook\": {{7.json}}, \"channel\": {{10.json}}}",
+    "headers": [
+     {
+      "key": "Content-Type",
+      "value": "application/json"
+     }
+    ]
+   },
+   "metadata": {
+    "designer": {
+     "x": 2700,
+     "y": 0
+    }
+   }
+  }
+ ],
+ "metadata": {
+  "version": 1,
+  "scenario": {
+   "roundtrips": 1,
+   "maxErrors": 3,
+   "autoCommit": true,
+   "sequential": false,
+   "confidential": false,
+   "dataloss": false,
+   "dlq": false
+  }
+ }
+}

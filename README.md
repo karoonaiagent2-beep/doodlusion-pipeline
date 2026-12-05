@@ -23,4 +23,13 @@ Secrets (Settings -> Secrets and variables -> Actions):
 - Facebook Page Reels: `FB_PAGE_ID`, `FB_PAGE_TOKEN` (long-lived Page access token with `pages_manage_posts`,
   `pages_read_engagement`, `pages_show_list`; an app in development mode works for pages you admin).
 - With only one platform's secrets set, the other platform is skipped (not sent to Make, so nothing posts twice).
+
+### Channel stats (office page)
+`collect-stats` runs `pipeline/channel_stats.py` and commits `stats/channel-stats.json` (+ `stats/channel-history.json`
+for the 24 h subscriber gain). Subscribers and total views come from the `channel` key of the Make stats webhook
+(module "YouTube > Make an API call" GET `/v3/channels` part=statistics mine=true, see
+`make/doodlusion-stats.blueprint.json`), else from secret `YT_API_KEY` (public channels.list), else the YT_* OAuth
+secrets. Watch hours (28 days) need the YouTube Analytics API, which Make's YouTube connection cannot reach (its
+scopes are youtube + youtube.upload only): they stay null until the YT_* refresh token is created with the extra
+scope `https://www.googleapis.com/auth/yt-analytics.readonly`.
 Ops notes: `ops/daily_task.md`.

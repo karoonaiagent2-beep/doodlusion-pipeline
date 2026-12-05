@@ -78,8 +78,12 @@ read everything from state.json and this repo. Keep light runs short. Never ment
    - 3 concrete idea angles for tonight + 1 experiment to test.
    - Sources.
    Also copy it to /mnt/project-files/doodle-auto/pipeline/analyst/.
-4. Never invent numbers; with fewer than 3 posted clips say "not enough data yet" and lean on research.
-5. End quietly. Post in the thread only if stats are missing two days in a row.
+4. Office page channel stats: after `git pull`, copy `stats/channel-stats.json` (written by collect-stats at
+   17:05 via pipeline/channel_stats.py) to /mnt/project-files/doodle-auto/office/channel-stats.json, as is.
+   If it is missing or older than 24 h, run `python3 pipeline/channel_stats.py` yourself and copy the result.
+   Never fill in numbers by hand: null stays null (watch hours stay null until YouTube Analytics access exists).
+5. Never invent numbers; with fewer than 3 posted clips say "not enough data yet" and lean on research.
+6. End quietly. Post in the thread only if stats are missing two days in a row.
 
 ## Style direction (user, 2026-12-04)
 Follow the user's reference reel: no pen/hand in every shot; lines appear by themselves, stop-motion
