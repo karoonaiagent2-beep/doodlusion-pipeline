@@ -1,0 +1,12 @@
+{
+ "updated_at": "2026-12-05T10:04:05Z",
+ "subscribers": 6,
+ "subscribers_gained_24h": null,
+ "total_views": 2073,
+ "watch_hours_28d": null,
+ "source": "make",
+ "notes": [
+  "watch hours: no YouTube Analytics access (Make's YouTube connection has no analytics scope)",
+  "no count from yesterday yet, gained_24h starts tomorrow"
+ ]
+}
