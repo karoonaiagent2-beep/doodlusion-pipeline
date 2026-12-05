@@ -47,7 +47,7 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 ## Evening run (19:40)
 1. Do the light-run steps 1, 2 and 4 (post the third clip).
 2. Read `analyst/brief-<today>.md` (git pull) and follow it; write exactly 3 new ideas for TOMORROW
-   (mix illusion types, 60 s, never repeat state.history) and dispatch render.yml for all 3 right away
+   (mix illusion types, 30 s (25-35), never repeat state.history) and dispatch render.yml for all 3 right away
    (~8 min each, done overnight). Status `candidate`.
 - GitHub minutes: 3 renders/day ~ 750 min/month of the 2,000 free private-repo minutes.
 
@@ -78,8 +78,12 @@ read everything from state.json and this repo. Keep light runs short. Never ment
    - 3 concrete idea angles for tonight + 1 experiment to test.
    - Sources.
    Also copy it to /mnt/project-files/doodle-auto/pipeline/analyst/.
-4. Never invent numbers; with fewer than 3 posted clips say "not enough data yet" and lean on research.
-5. End quietly. Post in the thread only if stats are missing two days in a row.
+4. Office page channel stats: after `git pull`, copy `stats/channel-stats.json` (written by collect-stats at
+   17:05 via pipeline/channel_stats.py) to /mnt/project-files/doodle-auto/office/channel-stats.json, as is.
+   If it is missing or older than 24 h, run `python3 pipeline/channel_stats.py` yourself and copy the result.
+   Never fill in numbers by hand: null stays null (watch hours stay null until YouTube Analytics access exists).
+5. Never invent numbers; with fewer than 3 posted clips say "not enough data yet" and lean on research.
+6. End quietly. Post in the thread only if stats are missing two days in a row.
 
 ## Style direction (user, 2026-12-04)
 Follow the user's reference reel: no pen/hand in every shot; lines appear by themselves, stop-motion
@@ -87,4 +91,18 @@ style; end with a zoom-out reveal. renderer/render.py now supports `render.style
 set it on every new candidate (and mention it in the morning mail).
 Illusion types: tubes, bulge, tunnel, ripple, cubes, stringfan (cols 4-5, lines 11-15, variant 0-2; ink only).
 The user likes stringfan best (matches their reference reel): include at least 1-2 stringfan per day.
-Use 60 s for stringfan so the 5 MB cap leaves ~500 kbps for the dense lines.
+
+## Clip format (since 2026-12-05, user approved the review fixes 1, 2, 4, 6)
+- `duration_sec`: 30 (allowed 25-35). Renderer output is 1080x1920; the first 1 s is the FINISHED drawing
+  (hook), then a cut to the blank page; the ending pulls out from a close-up to the same framing, so it loops.
+- Captions, in this order (times are placed automatically from the renderer's stages):
+  1. hook (style "hook"): a question or dare that matches what is on screen in second 0, max ~6 words
+     (the finished drawing is visible, so "Count the cubes" is fine now).
+  2. 2-4 step captions, 2-6 words each ("Rings shrink to one point").
+  3. reveal line (style "hook"), max ~6 words.
+  4. CTA that asks for a COMMENT, not a follow: "Hole or flat? Tell me below", "How many pyramids?".
+     No emoji (the caption font has none).
+- Files in each release: `<id>.mp4` (1080p master, ~45 MB, for direct upload), `<id>_make.mp4` (<= 5 MB, Make
+  fallback), `<id>_preview.mp4` (email), `<id>.jpg`.
+- Publishing: publish.yml uploads the master straight to YouTube / Facebook when the API secrets exist
+  (README, "Direct upload"); without them it still sends `<id>_make.mp4` through Make as before.
