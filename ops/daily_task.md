@@ -1,6 +1,6 @@
 # DOODLUSION daily run (Claude scheduled task)
 
-Runs in the Claude cloud, twice a day (08:40 and 19:40 Asia/Bangkok). Needs no computer.
+Runs in the Claude cloud as fresh sessions at 08:40, 11:40, 13:40, 17:40 (Analyst) and 19:40 Asia/Bangkok. Needs no computer.
 State: /mnt/project-files/doodle-auto/pipeline/state.json   Repo: karoonaiagent2-beep/doodlusion-pipeline
 Repo is karoonaiagent2-beep/doodlusion-pipeline (private). Download release assets with
 `gh api -H 'Accept: application/octet-stream' repos/<repo>/releases/assets/<id>` (gh release download is blocked).
@@ -15,25 +15,41 @@ title, description, Facebook caption, hashtags. Reply commands stay as short Lat
 (also accept Thai: อนุมัติ 2 / ok 2 on an ideas mail; อนุมัติ / โพสต์ / ok on a preview mail = POST; แก้: ... = REDO; ไม่เอา = NO).
 Read only the text above the quoted part ("On ... wrote:" / lines starting with ">"); ignore "Sent from my iPhone".
 
-## Daily flow (one email, one approval)
-- 19:40 run (evening): read `analyst/brief-<today>.md` (git pull) and follow it; write 4 new ideas for TOMORROW (mix illusion types, 30 s (25-35), never repeat
-  state.history, never related to ชนะก่อนรบ) and dispatch render.yml for all 4 right away (they run in
-  parallel, ~8 min each, done overnight). Status `candidate`.
-- 08:40 run (morning): for each candidate with a finished release, download `<id>_preview.mp4`
-  (~1.9 MB, 432x768) to /home/user/previews/ and send ONE Thai email to karoonaiagent2@gmail.com,
-  subject `[DOODLUSION] คลิปประจำวัน <date>`, with all previews attached (keep total under 20 MB),
-  numbered 1-4 with title, illusion type and English post text. Reply format explained in the mail.
-  A candidate whose render failed is left out and mentioned in one line.
-- Replies (read on every run; only from karoonaiagent2@ or karoonaiagent@; text above the quote only):
-  - `โพสต์ 1 3 4` / `POST 1 3 4` / `อนุมัติ 1 3` -> those clips become `approved_to_post` in that order.
-  - `แก้ 2: <change>` -> revise spec, re-render, mail a single preview later in the same thread;
-    the revised clip then needs `โพสต์ 2` again.
-  - `ไม่เอา` / `NO` (or no reply by 19:40) -> unapproved candidates expire.
-- Posting: on each run (08:40, 11:40, 13:40, 19:40) publish at most ONE approved clip, oldest first,
-  max 3 per Bangkok day: dispatch publish.yml with meta_json (youtube_title, description,
-  facebook_caption, hashtags), send_later 10 min "check publish <id>", then set `posted`.
-  With a reply before 11:40, the three clips go out at 11:40, 13:40 and 19:40 the same day.
-- GitHub minutes: 4 renders/day ~ 1,000 min/month of the 2,000 free private-repo minutes.
+## Schedule (shared Claude quota, agreed 2026-12-05)
+DOODLUSION shares one Claude quota with two other projects. Every run is a FRESH session (no chat history):
+read everything from state.json and this repo. Keep light runs short. Never mention or touch the other projects.
+| Bangkok | Scheduled task | Model (intended) | Weight |
+|---|---|---|---|
+| 08:40 | DOODLUSION publisher | Sonnet | light: morning preview mail + replies + post |
+| 11:40 | DOODLUSION publisher | Sonnet | light: replies + post 1 clip |
+| 13:40 | DOODLUSION publisher | Sonnet | light: replies + post 1 clip |
+| 17:05 | GitHub Actions `collect-stats` | no Claude | stats/latest.json |
+| 17:40 | DOODLUSION Analyst | Opus | analyst brief |
+| 19:40 | DOODLUSION evening run | Opus | heavy: post 1 clip + 3 ideas + renders |
+
+## Light runs (08:40, 11:40, 13:40)
+1. Verify any clip in status `publishing`: check its publish-clip run (gh api actions/runs) and the release
+   notes of `clip-<id>`. Success -> `posted` (+ posted_at). Failure -> back to `approved`, note the error.
+2. Replies (only from karoonaiagent2@ or karoonaiagent@; text above the quote only; skip processed_replies):
+   - `โพสต์ 1 3` / `POST 1 3` / `อนุมัติ 1 3` -> those clips become `approved` in that order (post_queue).
+   - `แก้ 2: <change>` -> revise spec, re-render; the next run mails that single preview; it then needs `โพสต์ 2`.
+   - `ไม่เอา` / `NO` (or no reply by 19:40) -> unapproved candidates expire.
+3. 08:40 only: for each candidate with a finished release, download `<id>_preview.mp4` (~1.9 MB, 432x768)
+   to /home/user/previews/ and send ONE Thai email to karoonaiagent2@gmail.com,
+   `[DOODLUSION] คลิปประจำวัน <date>`, with the 3 previews attached (~5.7 MB; the Gmail connector takes at most
+   ~7.5 MB of files per call, so split only if needed), numbered 1-3 with title, illusion type and English
+   post text, plus 2-3 lines from the latest analyst brief. Reply before 11:40 -> posts at 11:40, 13:40, 19:40.
+   A candidate whose render failed is left out and mentioned in one line.
+4. Posting: publish at most ONE approved clip per run, oldest first, max 3 per Bangkok day: dispatch
+   publish.yml with meta_json (youtube_title, description, facebook_caption, hashtags), set `publishing`,
+   wait ~60 s and check the run once; done -> `posted`, else the next run verifies. No send_later.
+
+## Evening run (19:40)
+1. Do the light-run steps 1, 2 and 4 (post the third clip).
+2. Read `analyst/brief-<today>.md` (git pull) and follow it; write exactly 3 new ideas for TOMORROW
+   (mix illusion types, 30 s (25-35), never repeat state.history) and dispatch render.yml for all 3 right away
+   (~8 min each, done overnight). Status `candidate`.
+- GitHub minutes: 3 renders/day ~ 750 min/month of the 2,000 free private-repo minutes.
 
 ## Finish
 - Save state.json (`last_check`, ideas with status). Post in the project thread only when something needs
@@ -42,12 +58,12 @@ Read only the text above the quoted part ("On ... wrote:" / lines starting with 
 ## Roles
 | Role | When (Bangkok) | Duty |
 |---|---|---|
-| Stats collector (GitHub Actions `collect-stats`) | 18:00 | Calls the Make "DOODLUSION stats" webhook; saves `stats/<date>.json` + `stats/latest.json`. |
-| **Analyst** (Claude scheduled task) | 18:40 | See below. Writes `analyst/brief-<date>.md`. |
-| Idea + Producer (Claude scheduled task, 19:40 run) | 19:40 | Reads today's brief first, then writes 4 candidates and dispatches renders. |
+| Stats collector (GitHub Actions `collect-stats`) | 17:05 | Calls the Make "DOODLUSION stats" webhook; saves `stats/<date>.json` + `stats/latest.json`. |
+| **Analyst** (Claude scheduled task) | 17:40 | See below. Writes `analyst/brief-<date>.md`. |
+| Idea + Producer (Claude scheduled task, 19:40 run) | 19:40 | Reads today's brief first, then writes 3 candidates and dispatches renders. |
 | Publisher (Claude runs 08:40/11:40/13:40/19:40 + `publish-clip`) | | Reads replies, posts one approved clip per run. |
 
-## Analyst duties (18:40)
+## Analyst duties (17:40)
 1. Performance: read `stats/latest.json`. For every DOODLUSION YouTube video: views, likes, comments,
    age in hours, views per hour; rank them. Facebook: list of Reels (Make's free modules give no Reel
    view counts yet; note this as a gap). Join with state.json to know each clip's illusion type,
