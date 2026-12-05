@@ -16,7 +16,7 @@ title, description, Facebook caption, hashtags. Reply commands stay as short Lat
 Read only the text above the quoted part ("On ... wrote:" / lines starting with ">"); ignore "Sent from my iPhone".
 
 ## Daily flow (one email, one approval)
-- 19:40 run (evening): read `analyst/brief-<today>.md` (git pull) and follow it; write 4 new ideas for TOMORROW (mix illusion types, 60-90 s, never repeat
+- 19:40 run (evening): read `analyst/brief-<today>.md` (git pull) and follow it; write 4 new ideas for TOMORROW (mix illusion types, 30 s (25-35), never repeat
   state.history, never related to ชนะก่อนรบ) and dispatch render.yml for all 4 right away (they run in
   parallel, ~8 min each, done overnight). Status `candidate`.
 - 08:40 run (morning): for each candidate with a finished release, download `<id>_preview.mp4`
@@ -71,4 +71,18 @@ style; end with a zoom-out reveal. renderer/render.py now supports `render.style
 set it on every new candidate (and mention it in the morning mail).
 Illusion types: tubes, bulge, tunnel, ripple, cubes, stringfan (cols 4-5, lines 11-15, variant 0-2; ink only).
 The user likes stringfan best (matches their reference reel): include at least 1-2 stringfan per day.
-Use 60 s for stringfan so the 5 MB cap leaves ~500 kbps for the dense lines.
+
+## Clip format (since 2026-12-05, user approved the review fixes 1, 2, 4, 6)
+- `duration_sec`: 30 (allowed 25-35). Renderer output is 1080x1920; the first 1 s is the FINISHED drawing
+  (hook), then a cut to the blank page; the ending pulls out from a close-up to the same framing, so it loops.
+- Captions, in this order (times are placed automatically from the renderer's stages):
+  1. hook (style "hook"): a question or dare that matches what is on screen in second 0, max ~6 words
+     (the finished drawing is visible, so "Count the cubes" is fine now).
+  2. 2-4 step captions, 2-6 words each ("Rings shrink to one point").
+  3. reveal line (style "hook"), max ~6 words.
+  4. CTA that asks for a COMMENT, not a follow: "Hole or flat? Tell me below", "How many pyramids?".
+     No emoji (the caption font has none).
+- Files in each release: `<id>.mp4` (1080p master, ~45 MB, for direct upload), `<id>_make.mp4` (<= 5 MB, Make
+  fallback), `<id>_preview.mp4` (email), `<id>.jpg`.
+- Publishing: publish.yml uploads the master straight to YouTube / Facebook when the API secrets exist
+  (README, "Direct upload"); without them it still sends `<id>_make.mp4` through Make as before.

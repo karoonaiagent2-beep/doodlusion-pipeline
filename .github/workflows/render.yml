@@ -36,5 +36,5 @@ jobs:
         run: |
           TITLE=$(python -c "import json;print(json.load(open('out/$ID.json'))['title'])")
           gh release delete "clip-$ID" -y --cleanup-tag 2>/dev/null || true
-          gh release create "clip-$ID" "out/$ID.mp4" "out/${ID}_preview.mp4" "out/$ID.jpg" "out/$ID.json" \
+          gh release create "clip-$ID" "out/$ID.mp4" "out/${ID}_make.mp4" "out/${ID}_preview.mp4" "out/$ID.jpg" "out/$ID.json" \
             --title "$TITLE" --notes "status: rendered, waiting for POST approval"

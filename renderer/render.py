@@ -22,7 +22,9 @@ sh=np.asarray(sh.filter(ImageFilter.GaussianBlur(12)),np.float32)/255
 tab*=(1-0.5*sh)[...,None]
 frame0=tab.copy(); frame0[py0:py0+PH,px0:px0+PW]=paper
 light=np.clip(1.05-0.22*((xx/W-0.35)**2+(yy/H-0.3)**2)**0.5,0.78,1.05)[...,None]
-S=2
+STOP0=str(RP.get('style','stopmotion'))=='stopmotion'
+S=int(RP.get('ss',3 if STOP0 else 2))      # supersampling of the paper; 3 keeps the close-up sharp at 1080p
+OW=int(RP.get('out_w',1080)) if STOP0 else W; OH=OW*16//9 if STOP0 else H; OS=OW/W   # output size (stop-motion renders 1080x1920)
 grain=np.clip(0.62+0.38*(0.5+lowfreq(PH*S,PW*S,1,1.2)+rng.normal(0,0.18,(PH*S,PW*S))),0.25,1.0)
 grain=np.asarray(Image.fromarray((grain*255).astype(np.uint8)).resize((PW,PH),Image.BILINEAR),np.float32)/255
 m=26
@@ -112,7 +114,7 @@ def _coeffs(src,dst):
         A.append([0,0,0,x,y,1,-v*x,-v*y]); B.append(v)
     return np.linalg.solve(np.array(A,float),np.array(B,float)).tolist()
 _src=[(0,0),(W,0),(W,H),(0,H)]; PCO=_coeffs(_src,[fwd(*p) for p in _src])
-proc=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','slow','-crf','27','-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
+proc=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{OW}x{OH}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium','-crf',str(RP.get('raw_crf',14)),'-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
 grains=[rng.normal(0,2.6,(H,W,1)).astype(np.float32) for _ in range(4)]
 fno=[0]; GR=np.array([52,52,58],np.float32)
 STYLE=str(RP.get('style','stopmotion')); STOP=STYLE=='stopmotion'
@@ -442,6 +444,9 @@ if STOP:
             im,sh=load(j); HC[j]=(im.resize((im.width*S,im.height*S),Image.BILINEAR),sh.resize((sh.width*S,sh.height*S),Image.BILINEAR))
         return HC[j]
     INKC=np.array([10,10,13],np.float32)
+    oyy,oxx=np.mgrid[0:OH,0:OW].astype(np.float32)
+    LIGHT_O=np.clip(1.05-0.22*((oxx/OW-0.35)**2+(oyy/OH-0.3)**2)**0.5,0.78,1.05)[...,None]; del oyy,oxx
+    GRAINS_O=[rng.normal(0,2.6,(OH,OW,1)).astype(np.float32) for _ in range(4)]
     CUT=[0,None,None]       # end frame, camera, show hand
     def cam_for(tip,wide=False):
         if wide or tip is None or rw.random()<0.18:
@@ -468,20 +473,23 @@ if STOP:
             wa=np.asarray(wv,np.float32)*(1-0.42*np.asarray(sm_,np.float32)[...,None]/255)
             wv=Image.fromarray(wa.astype(np.uint8)); wv.paste(him,(ox,oy),him)
         k=1/z; ct,st_=math.cos(th),math.sin(th)
-        a=k*ct*S; b=k*st_*S; d=-k*st_*S; e=k*ct*S
-        c=cx*S-a*W/2-b*H/2; f_=cy*S-d*W/2-e*H/2
-        img=wv.transform((W,H),Image.AFFINE,(a,b,c,d,e,f_),Image.BICUBIC)
-        fr_=np.asarray(img,np.float32)*light+grains[fno[0]%4]
+        k=k/OS; a=k*ct*S; b=k*st_*S; d=-k*st_*S; e=k*ct*S
+        c=cx*S-a*OW/2-b*OH/2; f_=cy*S-d*OW/2-e*OH/2
+        img=wv.transform((OW,OH),Image.AFFINE,(a,b,c,d,e,f_),Image.BICUBIC)
+        fr_=np.asarray(img,np.float32)*LIGHT_O+GRAINS_O[fno[0]%4]
         return np.clip(fr_,0,255).astype(np.uint8).tobytes()
-    TH0=math.radians(float(RP.get('tilt',rw.choice([-1,1])*rw.uniform(6,14))))
-    Z0=float(RP.get('zoom',0.9)); C0=(bx+PW/2-8,by+PH/2)
+    TH0=math.radians(float(RP.get('tilt',rw.choice([-1,1])*rw.uniform(2,4))))
+    _bw=(PW+36)*abs(math.cos(TH0))+PH*abs(math.sin(TH0))          # rotated width incl. spiral coils
+    _bh=(PH+30)*abs(math.cos(TH0))+PW*abs(math.sin(TH0))
+    Z0=float(RP.get('zoom',min(float(RP.get('fill',0.9))*W/_bw,0.86*H/_bh))); C0=(bx+PW/2-14,by+PH/2)
+    ZC=Z0*float(RP.get('closeup',2.0))                              # ending starts this close, then pulls out
     HANDBLK=[-1,False]
     def emit(extra,tip,extraF=None):
         i=fno[0]
         if i>=CUT[0] or LAST[0] is None:
             CUT[0]=i+HOLDN
             blk=i//45
-            if blk!=HANDBLK[0]: HANDBLK[:]=[blk,(tip is not None and rw.random()<0.3)]
+            if blk!=HANDBLK[0]: HANDBLK[:]=[blk,(tip is not None and blk>=2 and rw.random()<0.3)]   # no hand over the hook text
             jit=((C0[0]+rw.normal(0,0.6),C0[1]+rw.normal(0,0.6)),Z0*(1+rw.normal(0,0.002)),TH0+math.radians(rw.normal(0,0.08)))
             LAST[0]=render_view(jit,tip,HANDBLK[1] and tip is not None,extra,extraF)
         fno[0]+=1; proc.stdin.write(LAST[0])
@@ -497,12 +505,12 @@ def marker(dr,pts,w):
         dr.line(pts,fill=255,width=int(w*S),joint='curve')
         for p in (pts[0],pts[-1]): r=w*S/2; dr.ellipse([p[0]-r,p[1]-r,p[0]+r,p[1]+r],fill=255)
 def plen(p): return sum(math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]) for i in range(len(p)-1))
-TOTAL=int(DUR*FPS); HOLD=int(FPS*(5.0 if STOP else 3.5))
+TOTAL=int(DUR*FPS); HOLD=int(FPS*(float(RP.get('end_sec',4.0)) if STOP else 3.5))
 border=[(m,m),(PW-m,m),(PW-m,PH-m),(m,PH-m),(m,m)]
 strokes=[(border,MW)]+strokes
 STAGE_AT={k+1:n for n,k in STG}; STAGES=[{'name':'grid' if KIND=='stringfan' else 'outline','start':0.0}]
 Ls=[plen(p) for p,_ in strokes]; work=TOTAL-HOLD
-share=0.42 if regions else 0.97
+share=(float(RP.get('line_share',0.32)) if STOP else 0.42) if regions else 0.97
 v=max(14.0,sum(Ls)/(share*work)) if not STOP else sum(Ls)/(share*work)
 lf=[max(2,int(round(l/v))) for l in Ls] if not STOP else [l/v for l in Ls]
 if STG:
@@ -573,11 +581,19 @@ for reg,nf in zip(regions,rf):
     SM=np.minimum(SM+np.roll(np.roll(sm,10,1),14,0)*0.03,0.08)
 STAGES.append({'name':'reveal','start':round(fno[0]/FPS,2)})
 if STOP:
-    rest=TOTAL-fno[0]; pre=min(rest,int(FPS*0.8)); zf=max(1,rest-pre-int(FPS*1.2))
-    for f in range(pre): emit_cam((C0,Z0,TH0))
+    rest=TOTAL-fno[0]; FOC=RP.get('focus')                       # optional focus point in paper units
+    if FOC: CC=(bx+FOC[0],by+FOC[1])
+    else:   # aim the close-up at the busiest/darkest part of the finished drawing, pulled halfway to the centre
+        tone=np.asarray(Image.fromarray((np.clip(np.asarray(ink,np.float32)/255+F,0,1)*255).astype(np.uint8)).resize((PW//10,PH//10),Image.BILINEAR).filter(ImageFilter.GaussianBlur(4)),np.float32)
+        ty_,tx_=np.unravel_index(int(np.argmax(tone)),tone.shape); fx,fy=(tx_+0.5)*10,(ty_+0.5)*10
+        fx=min(max(fx,PW*0.3),PW*0.7); fy=min(max(fy,PH*0.3),PH*0.7)
+        CC=(C0[0]+((bx+fx)-C0[0])*0.5,C0[1]+((by+fy)-C0[1])*0.5)
+    pre=min(rest,int(FPS*0.6)); zf=max(1,min(rest-pre,int(FPS*1.6)))
+    for f in range(pre): emit_cam((CC,ZC*(1+0.04*(f+1)/pre),TH0))          # slow creep in on the detail
     for f in range(zf):
-        t=(f+1)/zf; e_=t*t*(3-2*t); emit_cam((C0,Z0+(0.74-Z0)*e_,TH0))
-    while fno[0]<TOTAL: emit_cam((C0,0.74,TH0))
+        t=(f+1)/zf; e_=t*t*(3-2*t); z_=ZC*1.04+(Z0-ZC*1.04)*e_
+        emit_cam(((CC[0]+(C0[0]-CC[0])*e_,CC[1]+(C0[1]-CC[1])*e_),z_,TH0))
+    while fno[0]<TOTAL: emit_cam((C0,Z0,TH0))   # same framing as the drawing (and the hook frame) -> clean loop
 while fno[0]<TOTAL: emit(None,None)
 proc.stdin.close(); proc.wait(); print('frames',fno[0],'sec',round(fno[0]/FPS,1))
-json.dump({'stages':STAGES,'duration':round(fno[0]/FPS,2),'illusion_type':KIND,'style':STYLE},open(out+'.stages.json','w'),indent=1)
+json.dump({'stages':STAGES,'out_size':[OW,OH],'duration':round(fno[0]/FPS,2),'illusion_type':KIND,'style':STYLE},open(out+'.stages.json','w'),indent=1)

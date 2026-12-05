@@ -1,5 +1,8 @@
 name: publish-clip
 # Started by the daily Claude task only after the user replies POST.
+# Route: each platform whose API secrets are set gets the full-quality 1080p master directly.
+#        With NO direct secrets at all, the <= 5 MB copy goes to the Make webhook (old route, both platforms).
+#        With only one platform's secrets, the other platform is skipped (not sent to Make, to avoid double posts).
 on:
   workflow_dispatch:
     inputs:
@@ -10,12 +13,37 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
+    env:
+      YT_CLIENT_ID: "${{ secrets.YT_CLIENT_ID }}"
+      YT_CLIENT_SECRET: "${{ secrets.YT_CLIENT_SECRET }}"
+      YT_REFRESH_TOKEN: "${{ secrets.YT_REFRESH_TOKEN }}"
+      YT_PRIVACY: "${{ vars.YT_PRIVACY || 'public' }}"
+      FB_PAGE_ID: "${{ secrets.FB_PAGE_ID }}"
+      FB_PAGE_TOKEN: "${{ secrets.FB_PAGE_TOKEN }}"
     steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: pipeline}
       - name: Download the rendered clip
         env: {GH_TOKEN: "${{ github.token }}", ID: "${{ inputs.idea_id }}"}
         run: gh release download "clip-$ID" -R "$GITHUB_REPOSITORY" -D out
-      - name: Send to Make (YouTube + Facebook Reels)
+      - name: Choose route
+        id: route
+        run: |
+          yt=0; fb=0
+          [ -n "$YT_CLIENT_ID" ] && [ -n "$YT_CLIENT_SECRET" ] && [ -n "$YT_REFRESH_TOKEN" ] && yt=1
+          [ -n "$FB_PAGE_ID" ] && [ -n "$FB_PAGE_TOKEN" ] && fb=1
+          if [ $yt = 1 ] || [ $fb = 1 ]; then echo "route=direct" >> "$GITHUB_OUTPUT"; else echo "route=make" >> "$GITHUB_OUTPUT"; fi
+          echo "youtube direct=$yt facebook direct=$fb"
+          [ $yt = 1 ] && [ $fb = 0 ] && echo "::warning::Facebook secrets missing: Facebook is skipped this time"
+          [ $fb = 1 ] && [ $yt = 0 ] && echo "::warning::YouTube secrets missing: YouTube is skipped this time"
+          true
+      - name: Upload full quality directly (YouTube API / Facebook Reels API)
+        if: steps.route.outputs.route == 'direct'
+        env: {ID: "${{ inputs.idea_id }}", META: "${{ inputs.meta_json }}"}
+        run: python3 pipeline/publish_direct.py --id "$ID" --dir out --meta "$META" | tee out/make_response.txt
+      - name: Send to Make (YouTube + Facebook Reels, 5 MB copy)
+        if: steps.route.outputs.route == 'make'
         env:
           ID: "${{ inputs.idea_id }}"
           HOOK: "${{ secrets.MAKE_WEBHOOK_URL }}"
@@ -24,16 +52,19 @@ jobs:
         run: |
           test -n "$HOOK" || { echo "MAKE_WEBHOOK_URL secret missing"; exit 1; }
           python3 - <<'PY'
-          import json, os
+          import json, os, sys
+          sys.path.insert(0, "pipeline")
+          from publish_direct import post_text
           s = json.load(open(f"out/{os.environ['ID']}.json"))
           if os.environ.get("META", "").strip():
               s.update(json.loads(os.environ["META"]))
-          tags = " ".join("#" + t for t in s.get("hashtags", []))
-          open("out/yt_title.txt", "w").write(s.get("youtube_title", s["title"])[:95].replace("<", "").replace(">", ""))
-          open("out/yt_desc.txt", "w").write((s.get("description", "") + "\n\n" + tags).replace("<", "").replace(">", "")[:4900])
-          open("out/fb_desc.txt", "w").write(s.get("facebook_caption", s.get("description", "")) + "\n\n" + tags)
+          t, d, f = post_text(s)
+          open("out/yt_title.txt", "w").write(t)
+          open("out/yt_desc.txt", "w").write(d)
+          open("out/fb_desc.txt", "w").write(f)
           PY
-          size=$(stat -c %s "out/$ID.mp4"); echo "clip size $size bytes"
+          clip="out/${ID}_make.mp4"; [ -f "$clip" ] || clip="out/$ID.mp4"   # older releases had only the 5 MB file
+          size=$(stat -c %s "$clip"); echo "clip $clip size $size bytes"
           test "$size" -le 5000000 || { echo "over 5 MB"; exit 1; }
           curl -sS --fail-with-body -m 600 -X POST "$HOOK" \
             -H "x-doodle-key: $KEY" \
@@ -41,8 +72,8 @@ jobs:
             --form-string "yt_title=$(cat out/yt_title.txt)" \
             --form-string "yt_description=$(cat out/yt_desc.txt)" \
             --form-string "fb_description=$(cat out/fb_desc.txt)" \
-            -F "video=@out/$ID.mp4;type=video/mp4" | tee out/make_response.txt
+            -F "video=@$clip;type=video/mp4" | tee out/make_response.txt
       - name: Mark release as posted
-        env: {GH_TOKEN: "${{ github.token }}", ID: "${{ inputs.idea_id }}"}
+        env: {GH_TOKEN: "${{ github.token }}", ID: "${{ inputs.idea_id }}", ROUTE: "${{ steps.route.outputs.route }}"}
         run: |
-          gh release edit "clip-$ID" -R "$GITHUB_REPOSITORY" --notes "status: posted $(date -u +%FT%TZ) $(head -c 500 out/make_response.txt)"
+          gh release edit "clip-$ID" -R "$GITHUB_REPOSITORY" --notes "status: posted $(date -u +%FT%TZ) via $ROUTE $(head -c 500 out/make_response.txt)"

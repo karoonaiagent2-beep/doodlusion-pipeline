@@ -3,11 +3,24 @@
 Daily 3D-illusion doodle clips, fully in the cloud (no computer needs to be on).
 
 1. A Claude scheduled task writes 3 ideas and emails them for approval (reply `OK 2`).
-2. `render-clip` (GitHub Actions) renders the approved idea: real-hand doodle, jazz, English captions,
-   60-90 s, <= 5 MB, stored as a private GitHub release.
+2. `render-clip` (GitHub Actions) renders the idea: stop-motion doodle, 1080x1920, ~30 s, finished drawing as
+   the 1 s hook, close-up pull-out ending that loops, jazz, English captions in the platform safe zone.
+   Stored as a private GitHub release: master `<id>.mp4`, `<id>_make.mp4` (<= 5 MB), `<id>_preview.mp4`.
 3. Claude emails the preview with the clip attached (reply `POST`).
-4. `publish-clip` sends the clip to the Make webhook, which uploads it to YouTube (DOODLUSION) and
-   Facebook Reels (doodlusion).
+4. `publish-clip` uploads the 1080p master directly to YouTube and Facebook Reels when their API secrets are
+   set; otherwise it sends the 5 MB copy to the Make webhook (YouTube DOODLUSION + Facebook Reels doodlusion).
 
-Secret needed: `MAKE_WEBHOOK_URL` (Settings -> Secrets and variables -> Actions).
+Secrets (Settings -> Secrets and variables -> Actions):
+- `MAKE_WEBHOOK_URL`, `MAKE_WEBHOOK_KEY`: Make route (used only when no direct secrets are set).
+
+### Direct upload (full quality, no 5 MB cap)
+- YouTube: `YT_CLIENT_ID`, `YT_CLIENT_SECRET`, `YT_REFRESH_TOKEN`. Google Cloud project with "YouTube Data API v3"
+  enabled, OAuth client type "Desktop app", consent screen published "In production" (in "Testing" the refresh
+  token dies after 7 days), refresh token for the DOODLUSION channel with scope
+  `https://www.googleapis.com/auth/youtube.upload`. Note: Google locks videos uploaded by an UNAUDITED API
+  project to private. Until the free YouTube API audit is approved, set the repo variable `YT_PRIVACY=private`
+  and switch videos to public by hand, or leave the YouTube secrets unset (then both platforms use Make).
+- Facebook Page Reels: `FB_PAGE_ID`, `FB_PAGE_TOKEN` (long-lived Page access token with `pages_manage_posts`,
+  `pages_read_engagement`, `pages_show_list`; an app in development mode works for pages you admin).
+- With only one platform's secrets set, the other platform is skipped (not sent to Make, so nothing posts twice).
 Ops notes: `ops/daily_task.md`.
