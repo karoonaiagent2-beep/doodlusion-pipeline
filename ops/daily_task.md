@@ -20,8 +20,10 @@ Read only the text above the quoted part ("On ... wrote:" / lines starting with 
   state.history, never related to ชนะก่อนรบ) and dispatch render.yml for all 4 right away (they run in
   parallel, ~8 min each, done overnight). Status `candidate`.
 - 08:40 run (morning): for each candidate with a finished release, download `<id>_preview.mp4`
-  (~1.9 MB, 432x768) to /home/user/previews/ and send ONE Thai email to karoonaiagent2@gmail.com,
-  subject `[DOODLUSION] คลิปประจำวัน <date>`, with all previews attached (keep total under 20 MB),
+  (~1.9 MB, 432x768) to /home/user/previews/ and send TWO Thai emails to karoonaiagent2@gmail.com
+  (user's choice 2026-12-05; the Gmail connector takes at most ~7.5 MB of files per call):
+  `[DOODLUSION] คลิปประจำวัน <date> (เมล 1/2: คลิป 1-2)` and `(เมล 2/2: คลิป 3-4)`, 2 previews each,
+  numbers 1-4 shared across both; a reply to either mail counts,
   numbered 1-4 with title, illusion type and English post text. Reply format explained in the mail.
   A candidate whose render failed is left out and mentioned in one line.
 - Replies (read on every run; only from karoonaiagent2@ or karoonaiagent@; text above the quote only):
