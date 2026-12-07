@@ -1,6 +1,6 @@
 # DOODLUSION daily run (Claude scheduled task)
 
-Runs in the Claude cloud as fresh sessions at 08:40, 11:40, 13:40, 17:40 (Analyst) and 19:40 Asia/Bangkok. Needs no computer.
+Runs in the Claude cloud as fresh sessions at 08:40, 11:40, 13:40, 18:15 (Analyst) and 19:40 Asia/Bangkok. Needs no computer.
 State: /mnt/project-files/doodle-auto/pipeline/state.json   Repo: karoonaiagent2-beep/doodlusion-pipeline
 Repo is karoonaiagent2-beep/doodlusion-pipeline (private). Download release assets with
 `gh api -H 'Accept: application/octet-stream' repos/<repo>/releases/assets/<id>` (gh release download is blocked).
@@ -23,15 +23,15 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 | 08:40 | DOODLUSION publisher | Sonnet | light: morning preview mail + replies + post |
 | 11:40 | DOODLUSION publisher | Sonnet | light: replies + post 1 clip |
 | 13:40 | DOODLUSION publisher | Sonnet | light: replies + post 1 clip |
-| 17:05 | GitHub Actions `collect-stats` | no Claude | stats/latest.json |
-| 17:40 | DOODLUSION Analyst | Opus | analyst brief |
+| 17:05 | GitHub Actions `collect-stats` (GitHub often starts it late, up to ~18:00) | no Claude | stats/latest.json |
+| 18:15 | DOODLUSION Analyst | Opus | analyst brief |
 | 19:40 | DOODLUSION evening run | Opus | heavy: 2 ideas + renders (no posting) |
 
 ## Light runs (08:40, 11:40, 13:40)
 1. Verify any clip in status `publishing`: check its publish-clip run (gh api actions/runs) and the release
    notes of `clip-<id>`. Success -> `posted` (+ posted_at). Failure -> back to `approved`, note the error.
 2. Replies (only from karoonaiagent2@ or karoonaiagent@; text above the quote only; skip processed_replies):
-   - `โพสต์ 1 3` / `POST 1 3` / `อนุมัติ 1 3` -> those clips become `approved` in that order (post_queue).
+   - `โพสต์ 1 2` / `POST 1 2` / `อนุมัติ 1 2` -> those clips become `approved` in that order (post_queue).
    - `แก้ 2: <change>` -> revise spec, re-render; the next run mails that single preview; it then needs `โพสต์ 2`.
    - `ไม่เอา` / `NO` (or no reply by 19:40) -> unapproved candidates expire.
 3. 08:40 only: for each candidate with a finished release, download `<id>_preview.mp4` (~1.9 MB, 432x768)
@@ -59,11 +59,11 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 | Role | When (Bangkok) | Duty |
 |---|---|---|
 | Stats collector (GitHub Actions `collect-stats`) | 17:05 | Calls the Make "DOODLUSION stats" webhook; saves `stats/<date>.json` + `stats/latest.json`. |
-| **Analyst** (Claude scheduled task) | 17:40 | See below. Writes `analyst/brief-<date>.md`. |
+| **Analyst** (Claude scheduled task) | 18:15 | See below. Writes `analyst/brief-<date>.md`. |
 | Idea + Producer (Claude scheduled task, 19:40 run) | 19:40 | Reads today's brief first, then writes 3 candidates and dispatches renders. |
 | Publisher (Claude runs 08:40/11:40/13:40/19:40 + `publish-clip`) | | Reads replies, posts one approved clip per run. |
 
-## Analyst duties (17:40)
+## Analyst duties (18:15)
 1. Performance: read `stats/latest.json`. For every DOODLUSION YouTube video: views, likes, comments,
    age in hours, views per hour; rank them. Facebook: list of Reels (Make's free modules give no Reel
    view counts yet; note this as a gap). Join with state.json to know each clip's illusion type,
@@ -82,8 +82,9 @@ read everything from state.json and this repo. Keep light runs short. Never ment
    17:05 via pipeline/channel_stats.py) to /mnt/project-files/doodle-auto/office/channel-stats.json, as is.
    If it is missing or older than 24 h, run `python3 pipeline/channel_stats.py` yourself and copy the result.
    Never fill in numbers by hand: null stays null (watch hours stay null until YouTube Analytics access exists).
-5. Never invent numbers; with fewer than 3 posted clips say "not enough data yet" and lean on research.
-6. End quietly. Post in the thread only if stats are missing two days in a row.
+5. If `stats/latest.json` is not from today: check `gh api repos/karoonaiagent2-beep/doodlusion-pipeline/actions/runs` for today's `collect-stats`; if it never ran, dispatch `stats.yml` once (workflow_dispatch on main), wait ~2 min and `git pull`. If still stale, use what exists and say so in the brief.
+6. Never invent numbers; with fewer than 3 posted clips say "not enough data yet" and lean on research.
+7. End quietly. Post in the thread only if stats are missing two days in a row.
 
 ## Style direction (user, 2026-12-04)
 Follow the user's reference reel: no pen/hand in every shot; lines appear by themselves, stop-motion
