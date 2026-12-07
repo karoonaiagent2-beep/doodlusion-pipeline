@@ -1,0 +1,41 @@
+name: cleanup-posted-clips
+# Daily: delete clip-<id> releases (and their tags) whose notes say "status: posted <date>" and that date is
+# more than KEEP_DAYS old. Releases that were never posted (rendered, waiting, failed) are never touched.
+on:
+  schedule: [{cron: "20 20 * * *"}]   # 03:20 Bangkok
+  workflow_dispatch:
+    inputs:
+      dry_run: {description: "Only list what would be deleted", type: boolean, default: false}
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_TOKEN: "${{ github.token }}"
+      KEEP_DAYS: "30"
+      DRY_RUN: "${{ inputs.dry_run || 'false' }}"
+    steps:
+      - name: Delete posted clips older than KEEP_DAYS
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --paginate \
+            --jq '.[] | select(.tag_name | startswith("clip-")) | [.tag_name, (.body // "")] | @tsv' > releases.tsv
+          python3 - <<'PY'
+          import datetime as dt, os, re, subprocess
+          keep = int(os.environ["KEEP_DAYS"]); dry = os.environ["DRY_RUN"] == "true"
+          now = dt.datetime.now(dt.timezone.utc)
+          for line in open("releases.tsv", encoding="utf-8"):
+              tag, _, body = line.rstrip("\n").partition("\t")
+              m = re.match(r"\s*status: posted (\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z)", body)
+              if not m:
+                  print(f"keep {tag}: not posted"); continue
+              posted = dt.datetime.strptime(m.group(1), "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=dt.timezone.utc)
+              age = (now - posted).days
+              if age <= keep:
+                  print(f"keep {tag}: posted {age} days ago"); continue
+              print(f"{'would delete' if dry else 'delete'} {tag}: posted {age} days ago")
+              if not dry:
+                  subprocess.run(["gh", "release", "delete", tag, "-R", os.environ["GITHUB_REPOSITORY"],
+                                  "-y", "--cleanup-tag"], check=True)
+          PY
