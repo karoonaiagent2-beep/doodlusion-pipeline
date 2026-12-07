@@ -25,31 +25,31 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 | 13:40 | DOODLUSION publisher | Sonnet | light: replies + post 1 clip |
 | 17:05 | GitHub Actions `collect-stats` (GitHub often starts it late, up to ~18:00) | no Claude | stats/latest.json |
 | 18:15 | DOODLUSION Analyst | Opus | analyst brief |
-| 19:40 | DOODLUSION evening run | Opus | heavy: post 1 clip + 3 ideas + renders |
+| 19:40 | DOODLUSION evening run | Opus | heavy: 2 ideas + renders (no posting) |
 
 ## Light runs (08:40, 11:40, 13:40)
 1. Verify any clip in status `publishing`: check its publish-clip run (gh api actions/runs) and the release
    notes of `clip-<id>`. Success -> `posted` (+ posted_at). Failure -> back to `approved`, note the error.
 2. Replies (only from karoonaiagent2@ or karoonaiagent@; text above the quote only; skip processed_replies):
-   - `โพสต์ 1 3` / `POST 1 3` / `อนุมัติ 1 3` -> those clips become `approved` in that order (post_queue).
+   - `โพสต์ 1 2` / `POST 1 2` / `อนุมัติ 1 2` -> those clips become `approved` in that order (post_queue).
    - `แก้ 2: <change>` -> revise spec, re-render; the next run mails that single preview; it then needs `โพสต์ 2`.
    - `ไม่เอา` / `NO` (or no reply by 19:40) -> unapproved candidates expire.
 3. 08:40 only: for each candidate with a finished release, download `<id>_preview.mp4` (~1.9 MB, 432x768)
    to /home/user/previews/ and send ONE Thai email to karoonaiagent2@gmail.com,
-   `[DOODLUSION] คลิปประจำวัน <date>`, with the 3 previews attached (~5.7 MB; the Gmail connector takes at most
-   ~7.5 MB of files per call, so split only if needed), numbered 1-3 with title, illusion type and English
-   post text, plus 2-3 lines from the latest analyst brief. Reply before 11:40 -> posts at 11:40, 13:40, 19:40.
+   `[DOODLUSION] คลิปประจำวัน <date>`, with the 2 previews attached (~3.8 MB; the Gmail connector takes at most
+   ~7.5 MB of files per call, so split only if needed), numbered 1-2 with title, illusion type and English
+   post text, plus 2-3 lines from the latest analyst brief. Reply before 11:40 -> posts at 11:40 and 13:40.
    A candidate whose render failed is left out and mentioned in one line.
-4. Posting: publish at most ONE approved clip per run, oldest first, max 3 per Bangkok day: dispatch
+4. Posting (11:40 and 13:40 only): publish at most ONE approved clip per run, oldest first, max 2 per Bangkok day: dispatch
    publish.yml with meta_json (youtube_title, description, facebook_caption, hashtags), set `publishing`,
    wait ~60 s and check the run once; done -> `posted`, else the next run verifies. No send_later.
 
 ## Evening run (19:40)
-1. Do the light-run steps 1, 2 and 4 (post the third clip).
-2. Read `analyst/brief-<today>.md` (git pull) and follow it; write exactly 3 new ideas for TOMORROW
-   (mix illusion types, 30 s (25-35), never repeat state.history) and dispatch render.yml for all 3 right away
+1. Do the light-run steps 1 and 2 (no posting at 19:40; 2 clips a day since 2026-12-05).
+2. Read `analyst/brief-<today>.md` (git pull) and follow it; write exactly 2 new ideas for TOMORROW
+   (mix illusion types, 30 s (25-35), never repeat state.history) and dispatch render.yml for both right away
    (~8 min each, done overnight). Status `candidate`.
-- GitHub minutes: 3 renders/day ~ 750 min/month of the 2,000 free private-repo minutes.
+- GitHub minutes: 2 renders/day ~ 500 min/month of the 2,000 free private-repo minutes.
 
 ## Finish
 - Save state.json (`last_check`, ideas with status). Post in the project thread only when something needs
@@ -91,7 +91,7 @@ Follow the user's reference reel: no pen/hand in every shot; lines appear by the
 style; end with a zoom-out reveal. renderer/render.py now supports `render.style = "stopmotion"` (since 2026-12-04):
 set it on every new candidate (and mention it in the morning mail).
 Illusion types: tubes, bulge, tunnel, ripple, cubes, stringfan (cols 4-5, lines 11-15, variant 0-2; ink only).
-The user likes stringfan best (matches their reference reel): include at least 1-2 stringfan per day.
+The user likes stringfan best (matches their reference reel): include 1 stringfan per day (of the 2).
 
 ## Clip format (since 2026-12-05, user approved the review fixes 1, 2, 4, 6)
 - `duration_sec`: 30 (allowed 25-35). Renderer output is 1080x1920; the first 1 s is the FINISHED drawing
