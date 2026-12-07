@@ -1,5 +1,5 @@
 name: collect-stats
-# Daily before the Analyst run (17:40 Bangkok; runs 17:05): ask the Make stats scenario for YouTube + Facebook numbers.
+# Daily before the Analyst run (18:15 Bangkok; scheduled 17:05, GitHub often starts it up to ~50 min late): ask the Make stats scenario for YouTube + Facebook numbers.
 on:
   schedule: [{cron: "5 10 * * *"}]
   workflow_dispatch: {}
