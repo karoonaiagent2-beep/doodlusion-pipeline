@@ -74,10 +74,16 @@ read everything from state.json and this repo. Keep light runs short. Never ment
    age in hours, views per hour; rank them. Facebook: list of Reels (Make's free modules give no Reel
    view counts yet; note this as a gap). Join with state.json to know each clip's illusion type,
    hook text, title, length and posting slot.
-2. Research (max 5 web searches per run, rotate topics): what is working now in short-form vertical
+2. Research (0-5 web searches per run, rotate topics): what is working now in short-form vertical
    video, especially drawing / optical-illusion / satisfying art: hook styles, first-3-second patterns,
    length, caption style, titles and hashtags, posting times. Only use sources from the last 90 days;
    keep each source URL.
+   Before searching (no repeat research, user-approved 2026-12-08): read the "Sources" of the last 2 briefs and the
+   last 30 lines of `learning/knowledge.jsonl` (the 00:53 learning run's knowledge base). Do not search a topic or
+   re-read a source already there from the last 7 days; reuse it and cite it. Search only the gaps, or what today's
+   numbers make questionable. Using fewer than 5 searches is fine; if nothing new turns up, write
+   "No significant new findings" under Sources. Add each new verified finding as one line to
+   `learning/knowledge.jsonl` (agent "ana", schema in its first line) so the learning run does not search it again.
 3. Write `analyst/brief-<date>.md` (English, max ~350 words) and commit + push it:
    - Scoreboard: top 3 and bottom 3 clips with numbers: views, views/h, like rate %, comment rate %, age h.
      Never rank on views alone: Shorts views count every start and replay (learning/playbook.md P1).
