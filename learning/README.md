@@ -39,6 +39,8 @@ field and the rotation weekday use yesterday's date. By 00:53 yesterday's 17:05 
 weekly review instead.
 1. `git pull`. Read `agents.json`, the last 3 daily reports, `playbook.md`, open experiments and the last 30 KB lines.
    Never re-learn a topic already in the KB unless the new source adds something (newer date, primary source, our data).
+   Also read the "Sources" of the last 2 `analyst/brief-*.md`: the 18:15 Analyst already searched those topics, so do
+   not search them again; spend the budget on the day's roles' topics that neither the KB nor the briefs cover.
 2. **Post-production review** of the clips posted on the report date (and any whose stats are new):
    spec vs `standards/qa-checklist.md`, the hook, story steps, CTA, title, sound/visual notes from the spec, the
    Analyst's numbers (like rate, comment rate, views/h as context only). Never judge on views alone.
