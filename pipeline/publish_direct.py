@@ -27,8 +27,15 @@ def post_text(spec):
     clean = lambda s: s.replace("<", "").replace(">", "")
     yt_title = clean(spec.get("youtube_title", spec["title"]))[:95]
     yt_desc = clean(spec.get("description", "") + "\n\n" + tags)[:4900]
-    fb_desc = spec.get("facebook_caption", spec.get("description", "")) + "\n\n" + tags
+    # Facebook: no YouTube-only #shorts tag, neither in the text nor in the title (learning/improvements.jsonl I-2026-12-08-04)
+    fb_tags = " ".join("#" + t for t in spec.get("hashtags", []) if t.lower().lstrip("#") != "shorts")
+    fb_desc = spec.get("facebook_caption", spec.get("description", "")) + "\n\n" + fb_tags
     return yt_title, yt_desc, fb_desc
+
+
+def fb_title(spec):
+    t = spec.get("youtube_title", spec["title"]).replace("<", "").replace(">", "")
+    return " ".join(w for w in t.split() if w.lower() != "#shorts")[:95]
 
 
 def youtube_upload(path, title, desc, tags):
@@ -100,7 +107,7 @@ def main():
     if all(os.environ.get(k) for k in ("YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN")):
         out.update(youtube_upload(master, yt_title, yt_desc, spec.get("hashtags", [])))
     if all(os.environ.get(k) for k in ("FB_PAGE_ID", "FB_PAGE_TOKEN")):
-        out.update(facebook_reel(master, fb_desc, yt_title))
+        out.update(facebook_reel(master, fb_desc, fb_title(spec)))
     print(json.dumps(out))
 
 

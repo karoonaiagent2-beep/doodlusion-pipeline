@@ -54,7 +54,7 @@ jobs:
           python3 - <<'PY'
           import json, os, sys
           sys.path.insert(0, "pipeline")
-          from publish_direct import post_text
+          from publish_direct import post_text, fb_title
           s = json.load(open(f"out/{os.environ['ID']}.json"))
           if os.environ.get("META", "").strip():
               s.update(json.loads(os.environ["META"]))
@@ -62,6 +62,7 @@ jobs:
           open("out/yt_title.txt", "w").write(t)
           open("out/yt_desc.txt", "w").write(d)
           open("out/fb_desc.txt", "w").write(f)
+          open("out/fb_title.txt", "w").write(fb_title(s))
           PY
           clip="out/${ID}_make.mp4"; [ -f "$clip" ] || clip="out/$ID.mp4"   # older releases had only the 5 MB file
           size=$(stat -c %s "$clip"); echo "clip $clip size $size bytes"
@@ -72,6 +73,7 @@ jobs:
             --form-string "yt_title=$(cat out/yt_title.txt)" \
             --form-string "yt_description=$(cat out/yt_desc.txt)" \
             --form-string "fb_description=$(cat out/fb_desc.txt)" \
+            --form-string "fb_title=$(cat out/fb_title.txt)" \
             -F "video=@$clip;type=video/mp4" | tee out/make_response.txt
       - name: Mark release as posted
         env: {GH_TOKEN: "${{ github.token }}", ID: "${{ inputs.idea_id }}", ROUTE: "${{ steps.route.outputs.route }}"}
