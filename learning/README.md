@@ -29,13 +29,17 @@ Topics per agent: `agents.json` -> `topics`. Roadmap: `roadmap.md`. Baseline: `b
 | `standards/qa-checklist.md` | QA checklist for every clip | **PR only** |
 | `reviews/post-<date>.md` | Post-production review of the clips posted that day | learning run |
 | `reports/daily-<date>.md` | Daily learning report (short, Thai) | learning run |
-| `reports/weekly-<date>.md` | Weekly improvement review (Sunday, Thai) | learning run |
+| `reports/weekly-<date>.md` | Weekly improvement review (Mon-Sun week, dated the Sunday, Thai) | learning run |
 | `dashboard.json` | Office-page data, built by `pipeline/learning_dashboard.py` (never edited by hand) | learning run |
 
-## Daily learning run (scheduled task "DOODLUSION learning", 15:20 Bangkok, Mon-Sat)
+## Daily learning run (scheduled task "DOODLUSION learning", 00:53 Bangkok every day)
+The run starts after midnight, so the **report date is YESTERDAY (Bangkok)**: every `<date>` below, the KB `date`
+field and the rotation weekday use yesterday's date. By 00:53 yesterday's 17:05 stats, 18:15 Analyst brief and
+19:40 evening run are all done. Report dates Mon-Sat: daily run. Report date Sunday (the run at 00:53 Monday):
+weekly review instead.
 1. `git pull`. Read `agents.json`, the last 3 daily reports, `playbook.md`, open experiments and the last 30 KB lines.
    Never re-learn a topic already in the KB unless the new source adds something (newer date, primary source, our data).
-2. **Post-production review** of the clips posted the previous Bangkok day (and any whose stats are new):
+2. **Post-production review** of the clips posted on the report date (and any whose stats are new):
    spec vs `standards/qa-checklist.md`, the hook, story steps, CTA, title, sound/visual notes from the spec, the
    Analyst's numbers (like rate, comment rate, views/h as context only). Never judge on views alone.
    Write `reviews/post-<date>.md` (max ~200 words). Repeat errors go to the agent that owns them.
@@ -54,7 +58,7 @@ Topics per agent: `agents.json` -> `topics`. Roadmap: `roadmap.md`. Baseline: `b
    `learning/dashboard.json` to `/mnt/project-files/doodle-auto/office/learning.json`, commit `learning/` and push to main.
 8. End quietly. Post in the project thread only when a PR needs the user's approval or something broke.
 
-## Weekly review (same task, Sundays)
+## Weekly review (same task, the 00:53 run on Monday; covers Monday-Sunday just ended, file dated that Sunday)
 Replace steps 2-4 with `reports/weekly-<date>.md` (Thai, max ~300 words): per agent the new knowledge, experiments run
 and confirmed, improvements actually implemented, spec-checklist and performance before/after (numbers from
 `dashboard.json`, never typed in), repeat errors, weak points, and next week's learning focus (update `focus` in

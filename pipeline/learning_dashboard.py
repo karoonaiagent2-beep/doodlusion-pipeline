@@ -111,7 +111,7 @@ def main():
         agents.append({
             "id": ag["id"], "name": ag["name"], "th": ag.get("th", ""),
             "covers": ag.get("covers", ""),
-            "status": "learning_today" if days == 0 else ("never" if days is None else "idle"),
+            "status": "learning_today" if days is not None and days <= 1 else ("never" if days is None else "idle"),
             "days_since": days, "last_learned": last,
             "current_topic": ag.get("focus") or cur,
             "kb_entries": len(mine),

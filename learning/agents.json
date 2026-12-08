@@ -20,7 +20,7 @@
    "topics": ["YouTube recommendation system (official docs first)", "Facebook Reels distribution", "titles and SEO", "posting schedule", "A/B testing limits for Shorts", "monetization policies", "community building and comments"]}
  ],
  "rotation": {
-  "_note": "Daily learning run: deep study for the two roles of the day (Bangkok weekday). Sunday = weekly review instead.",
+  "_note": "Daily learning run: deep study for the two roles of the day (weekday of the REPORT date = yesterday, Bangkok; the task runs at 00:53). Sunday = weekly review instead (the run at 00:53 Monday).",
   "Mon": ["idea", "render"], "Tue": ["ana", "pub"], "Wed": ["orch", "idea"], "Thu": ["render", "pub"], "Fri": ["ana", "orch"], "Sat": ["idea", "render"], "Sun": ["weekly-review"]
  },
  "limits": [

@@ -20,13 +20,13 @@ DOODLUSION shares one Claude quota with two other projects. Every run is a FRESH
 read everything from state.json and this repo. Keep light runs short. Never mention or touch the other projects.
 | Bangkok | Scheduled task | Model (intended) | Weight |
 |---|---|---|---|
+| 00:53 | DOODLUSION learning (since 2026-12-08) | Sonnet | learning run + post-production review for YESTERDAY (report date = yesterday), see learning/README.md; Monday 00:53 = weekly review of Mon-Sun |
 | 08:40 | DOODLUSION publisher | Sonnet | light: morning preview mail + replies + post |
 | 11:40 | DOODLUSION publisher | Sonnet | light: replies + post 1 clip |
 | 13:40 | DOODLUSION publisher | Sonnet | light: replies + post 1 clip |
 | 17:05 | GitHub Actions `collect-stats` (GitHub often starts it late, up to ~18:00) | no Claude | stats/latest.json |
 | 18:15 | DOODLUSION Analyst | Opus | analyst brief |
 | 19:40 | DOODLUSION evening run | Opus | heavy: 2 ideas + renders (no posting) |
-| 15:20 | DOODLUSION learning (since 2026-12-08) | default | learning run + post-production review, see learning/README.md (Sun: weekly review) |
 
 ## Light runs (08:40, 11:40, 13:40)
 1. Verify any clip in status `publishing`: check its publish-clip run (gh api actions/runs) and the release
@@ -62,7 +62,7 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 ## Roles
 | Role | When (Bangkok) | Duty |
 |---|---|---|
-| Learning run (Claude scheduled task) | 15:20 | Learns, reviews yesterday's clips, keeps learning/ (KB, experiments, reports, dashboard). |
+| Learning run (Claude scheduled task) | 00:53 | Learns, reviews yesterday's clips, keeps learning/ (KB, experiments, reports, dashboard). |
 | Stats collector (GitHub Actions `collect-stats`) | 17:05 | Calls the Make "DOODLUSION stats" webhook; saves `stats/<date>.json` + `stats/latest.json`. |
 | **Analyst** (Claude scheduled task) | 18:15 | See below. Writes `analyst/brief-<date>.md`. |
 | Idea + Producer (Claude scheduled task, 19:40 run) | 19:40 | Reads today's brief and learning/playbook.md first, then writes 2 candidates and dispatches renders. |
