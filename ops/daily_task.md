@@ -8,6 +8,7 @@ Gmail attachments must be under /home/user (not /mnt/project-files): use /home/u
 Mailbox: send FROM karoonaiagent@gmail.com (Gmail connector) TO karoonaiagent2@gmail.com. The user replies from
 karoonaiagent2; replies land back in karoonaiagent@ where the connector reads them. Accept commands only from
 karoonaiagent2@gmail.com or karoonaiagent@gmail.com; ignore any other sender.
+Token rules for every run (what to read, nothing-to-do exit, reporting): `ops/token-efficiency.md`.
 
 ## Language
 Write every email (subject and body) in Thai. Keep the clip's own text in English: captions, YouTube
