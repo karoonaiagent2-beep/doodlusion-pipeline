@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T04:43:19Z",
+ "updated_at": "2026-12-08T09:55:56Z",
  "agents": [
   {
    "id": "orch",
@@ -59,7 +59,7 @@
    "kb_validated": 0,
    "experiments_open": 0,
    "experiments_done": 0,
-   "improvements_implemented": 0
+   "improvements_implemented": 1
   },
   {
    "id": "pub",
@@ -74,7 +74,7 @@
    "kb_validated": 2,
    "experiments_open": 0,
    "experiments_done": 0,
-   "improvements_implemented": 0
+   "improvements_implemented": 1
   }
  ],
  "knowledge": {
@@ -166,20 +166,6 @@
    "pr": null
   },
   {
-   "id": "I-2026-12-08-04",
-   "agent": "pub",
-   "title": "Facebook: plain title and no #shorts",
-   "risk": "low",
-   "pr": null
-  },
-  {
-   "id": "I-2026-12-08-05",
-   "agent": "render",
-   "title": "More variety per clip (new pattern family, varied camera/ending, sound) before any YPP application",
-   "risk": "high",
-   "pr": null
-  },
-  {
    "id": "I-2026-12-08-06",
    "agent": "orch",
    "title": "Remove 'hand-drawn' / 'I drew' from 3 live YouTube descriptions and 1 Facebook caption",
@@ -194,6 +180,20 @@
    "title": "Fix stale schedule text (3 ideas, Analyst 17:40/18:40) in the office page, ops roles table and analyst/README",
    "date": "2026-12-08",
    "pr": null
+  },
+  {
+   "id": "I-2026-12-08-04",
+   "agent": "pub",
+   "title": "Facebook: plain title and no #shorts",
+   "date": "2026-12-08",
+   "pr": "https://github.com/karoonaiagent2-beep/doodlusion-pipeline/pull/9"
+  },
+  {
+   "id": "I-2026-12-08-05",
+   "agent": "render",
+   "title": "Renderer variety step 1: 4 reveal camera moves (render.ending pullout/sweep/orbit/push), rotated by the evening run",
+   "date": "2026-12-08",
+   "pr": "https://github.com/karoonaiagent2-beep/doodlusion-pipeline/pull/9"
   }
  ],
  "quality": {
@@ -280,6 +280,13 @@
     "score": 9,
     "of": 9,
     "failed": []
+   },
+   {
+    "idea_id": "2026-12-07-c",
+    "posted": "2026-12-08",
+    "score": 9,
+    "of": 9,
+    "failed": []
    }
   ],
   "trend": [
@@ -301,7 +308,7 @@
    {
     "date": "2026-12-08",
     "value": 100.0,
-    "n": 1
+    "n": 2
    }
   ]
  },
