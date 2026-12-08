@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T04:43:19Z",
+ "updated_at": "2026-12-08T17:55:36Z",
  "agents": [
   {
    "id": "orch",
@@ -7,14 +7,14 @@
    "th": "ผู้คุมทีม",
    "covers": "Head Agent / Creative Director + QA & Compliance",
    "status": "learning_today",
-   "days_since": 0,
+   "days_since": 1,
    "last_learned": "2026-12-08",
    "current_topic": "YouTube inauthentic-content policy vs our templated renderer",
    "kb_entries": 2,
    "kb_validated": 2,
    "experiments_open": 0,
    "experiments_done": 0,
-   "improvements_implemented": 1
+   "improvements_implemented": 2
   },
   {
    "id": "ana",
@@ -22,14 +22,14 @@
    "th": "นักวิเคราะห์",
    "covers": "Research Agent + Data Analyst",
    "status": "learning_today",
-   "days_since": 0,
+   "days_since": 1,
    "last_learned": "2026-12-08",
    "current_topic": "Metrics that survive the Shorts replay-count change",
-   "kb_entries": 2,
-   "kb_validated": 2,
+   "kb_entries": 3,
+   "kb_validated": 3,
    "experiments_open": 1,
    "experiments_done": 0,
-   "improvements_implemented": 0
+   "improvements_implemented": 1
   },
   {
    "id": "idea",
@@ -59,7 +59,7 @@
    "kb_validated": 0,
    "experiments_open": 0,
    "experiments_done": 0,
-   "improvements_implemented": 0
+   "improvements_implemented": 1
   },
   {
    "id": "pub",
@@ -67,19 +67,19 @@
    "th": "คนโพสต์คลิป",
    "covers": "Publishing / Growth (incl. Mailer and Approval steps)",
    "status": "learning_today",
-   "days_since": 0,
+   "days_since": 1,
    "last_learned": "2026-12-08",
    "current_topic": "Cross-posting hygiene for YouTube Shorts vs Facebook Reels",
-   "kb_entries": 2,
-   "kb_validated": 2,
+   "kb_entries": 3,
+   "kb_validated": 3,
    "experiments_open": 0,
    "experiments_done": 0,
-   "improvements_implemented": 0
+   "improvements_implemented": 1
   }
  ],
  "knowledge": {
-  "total": 6,
-  "validated": 6,
+  "total": 8,
+  "validated": 8,
   "recent": [
    {
     "date": "2026-12-08",
@@ -138,7 +138,7 @@
    "title": "25 s tunnel cut vs the 61 s tunnel",
    "status": "running",
    "metric": "views/h at ~24 h, like rate",
-   "result": null
+   "result": "interim (stats 2026-12-08 18:02 BKK, age 6.3 h, not yet 24 h): 1,197 views, 189 v/h, like 20/1197 = 1.67% [Wilson 95% 1.08-2.57] vs control 61 s tunnel 0.74% [0.40-1.36], comments 0 vs 1. Read v/h at ~24 h from the 9 Dec stats."
   },
   {
    "id": "E-2026-12-08-01",
@@ -152,48 +152,55 @@
  "experiments_closed": 0,
  "improvements_pending": [
   {
-   "id": "I-2026-12-08-01",
-   "agent": "ana",
-   "title": "Analyst scoreboard adds like rate and comment rate; never rank on views alone",
-   "risk": "low",
-   "pr": null
-  },
-  {
-   "id": "I-2026-12-08-02",
-   "agent": "orch",
-   "title": "Evening run reads learning/playbook.md and runs at most one queued experiment",
-   "risk": "low",
-   "pr": null
-  },
-  {
-   "id": "I-2026-12-08-04",
-   "agent": "pub",
-   "title": "Facebook: plain title and no #shorts",
-   "risk": "low",
-   "pr": null
-  },
-  {
-   "id": "I-2026-12-08-05",
-   "agent": "render",
-   "title": "More variety per clip (new pattern family, varied camera/ending, sound) before any YPP application",
-   "risk": "high",
-   "pr": null
-  },
-  {
    "id": "I-2026-12-08-06",
    "agent": "orch",
    "title": "Remove 'hand-drawn' / 'I drew' from 3 live YouTube descriptions and 1 Facebook caption",
    "risk": "medium",
    "pr": null
+  },
+  {
+   "id": "I-2026-12-09-01",
+   "agent": "ana",
+   "title": "Analyst scoreboard shows a Wilson 95% interval for like rate and only calls a difference real when the Newcombe interval excludes 0",
+   "risk": "low",
+   "pr": null
   }
  ],
  "improvements_implemented": [
+  {
+   "id": "I-2026-12-08-01",
+   "agent": "ana",
+   "title": "Analyst scoreboard adds like rate and comment rate; never rank on views alone",
+   "date": "2026-12-08",
+   "pr": "#6"
+  },
+  {
+   "id": "I-2026-12-08-02",
+   "agent": "orch",
+   "title": "Evening run reads learning/playbook.md and runs at most one queued experiment",
+   "date": "2026-12-08",
+   "pr": "#6"
+  },
   {
    "id": "I-2026-12-08-03",
    "agent": "orch",
    "title": "Fix stale schedule text (3 ideas, Analyst 17:40/18:40) in the office page, ops roles table and analyst/README",
    "date": "2026-12-08",
    "pr": null
+  },
+  {
+   "id": "I-2026-12-08-04",
+   "agent": "pub",
+   "title": "Facebook: plain title and no #shorts",
+   "date": "2026-12-08",
+   "pr": "#9"
+  },
+  {
+   "id": "I-2026-12-08-05",
+   "agent": "render",
+   "title": "Renderer variety step 1: 4 reveal camera moves (render.ending pullout/sweep/orbit/push), rotated by the evening run",
+   "date": "2026-12-08",
+   "pr": "#9"
   }
  ],
  "quality": {
@@ -280,6 +287,13 @@
     "score": 9,
     "of": 9,
     "failed": []
+   },
+   {
+    "idea_id": "2026-12-07-c",
+    "posted": "2026-12-08",
+    "score": 9,
+    "of": 9,
+    "failed": []
    }
   ],
   "trend": [
@@ -301,7 +315,7 @@
    {
     "date": "2026-12-08",
     "value": 100.0,
-    "n": 1
+    "n": 2
    }
   ]
  },
@@ -309,16 +323,42 @@
   "method": "YouTube only, stats/latest.json; views/hour = views / hours since posting (older clips are naturally lower). Shorts views count every start and replay since 31 Mar 2025.",
   "clips": [
    {
+    "idea_id": "2026-12-07-c",
+    "title": "How many cubes? Count twice.",
+    "type": "stringfan",
+    "posted": "2026-12-08",
+    "views": 970,
+    "likes": 6,
+    "comments": 3,
+    "age_h": 4.3,
+    "views_per_h": 223.6,
+    "like_rate_pct": 0.62,
+    "comment_rate_pct": 0.31
+   },
+   {
+    "idea_id": "2026-12-07-b",
+    "title": "Don't fall in. It's just pencil.",
+    "type": "tunnel",
+    "posted": "2026-12-08",
+    "views": 1197,
+    "likes": 20,
+    "comments": 0,
+    "age_h": 6.3,
+    "views_per_h": 188.6,
+    "like_rate_pct": 1.67,
+    "comment_rate_pct": 0.0
+   },
+   {
     "idea_id": "2026-12-07-a",
     "title": "Only straight lines. Spot the curve.",
     "type": "stringfan",
     "posted": "2026-12-07",
-    "views": 1032,
-    "likes": 7,
+    "views": 1081,
+    "likes": 8,
     "comments": 0,
-    "age_h": 6.6,
-    "views_per_h": 157.2,
-    "like_rate_pct": 0.68,
+    "age_h": 30.3,
+    "views_per_h": 35.6,
+    "like_rate_pct": 0.74,
     "comment_rate_pct": 0.0
    },
    {
@@ -326,12 +366,12 @@
     "title": "Count the pyramids. Then count again.",
     "type": "stringfan",
     "posted": "2026-12-07",
-    "views": 380,
-    "likes": 2,
+    "views": 526,
+    "likes": 6,
     "comments": 0,
-    "age_h": 9.6,
-    "views_per_h": 39.8,
-    "like_rate_pct": 0.53,
+    "age_h": 33.3,
+    "views_per_h": 15.8,
+    "like_rate_pct": 1.14,
     "comment_rate_pct": 0.0
    },
    {
@@ -339,25 +379,25 @@
     "title": "Is this paper bent? Look again.",
     "type": "bulge",
     "posted": "2026-12-06",
-    "views": 1376,
+    "views": 1449,
     "likes": 13,
     "comments": 2,
-    "age_h": 22.6,
-    "views_per_h": 61.0,
-    "like_rate_pct": 0.94,
-    "comment_rate_pct": 0.15
+    "age_h": 46.3,
+    "views_per_h": 31.3,
+    "like_rate_pct": 0.9,
+    "comment_rate_pct": 0.14
    },
    {
     "idea_id": "2026-12-06-a",
     "title": "Not one curved line on this page",
     "type": "stringfan",
     "posted": "2026-12-06",
-    "views": 1070,
+    "views": 1076,
     "likes": 5,
     "comments": 3,
-    "age_h": 28.6,
-    "views_per_h": 37.5,
-    "like_rate_pct": 0.47,
+    "age_h": 52.3,
+    "views_per_h": 20.6,
+    "like_rate_pct": 0.46,
     "comment_rate_pct": 0.28
    },
    {
@@ -365,12 +405,12 @@
     "title": "3 steps to a 3D illusion with just lines",
     "type": "tubes",
     "posted": "2026-12-06",
-    "views": 1427,
-    "likes": 16,
+    "views": 1458,
+    "likes": 18,
     "comments": 0,
-    "age_h": 33.6,
-    "views_per_h": 42.5,
-    "like_rate_pct": 1.12,
+    "age_h": 57.3,
+    "views_per_h": 25.4,
+    "like_rate_pct": 1.23,
     "comment_rate_pct": 0.0
    },
    {
@@ -378,12 +418,12 @@
     "title": "Illusion #4: Try to see them flip back",
     "type": "cubes",
     "posted": "2026-12-05",
-    "views": 1433,
+    "views": 1478,
     "likes": 11,
     "comments": 0,
-    "age_h": 46.6,
-    "views_per_h": 30.8,
-    "like_rate_pct": 0.77,
+    "age_h": 70.3,
+    "views_per_h": 21.0,
+    "like_rate_pct": 0.74,
     "comment_rate_pct": 0.0
    },
    {
@@ -391,11 +431,11 @@
     "title": "Straight lines. One bend. Instant 3D.",
     "type": "ripple",
     "posted": "2026-12-05",
-    "views": 1321,
+    "views": 1329,
     "likes": 7,
     "comments": 1,
-    "age_h": 49.5,
-    "views_per_h": 26.7,
+    "age_h": 73.3,
+    "views_per_h": 18.1,
     "like_rate_pct": 0.53,
     "comment_rate_pct": 0.08
    },
@@ -404,12 +444,12 @@
     "title": "A hole in my paper? Just pencil.",
     "type": "tunnel",
     "posted": "2026-12-05",
-    "views": 1334,
+    "views": 1349,
     "likes": 10,
     "comments": 1,
-    "age_h": 54.6,
-    "views_per_h": 24.4,
-    "like_rate_pct": 0.75,
+    "age_h": 78.3,
+    "views_per_h": 17.2,
+    "like_rate_pct": 0.74,
     "comment_rate_pct": 0.07
    },
    {
@@ -417,56 +457,66 @@
     "title": "These lines are flat. Your brain disagrees.",
     "type": "bulge",
     "posted": "2026-12-04",
-    "views": 6093,
-    "likes": 74,
+    "views": 6352,
+    "likes": 75,
     "comments": 2,
-    "age_h": 71.2,
-    "views_per_h": 85.6,
-    "like_rate_pct": 1.21,
+    "age_h": 94.9,
+    "views_per_h": 66.9,
+    "like_rate_pct": 1.18,
     "comment_rate_pct": 0.03
    }
   ],
   "vph_trend": [
    {
     "date": "2026-12-04",
-    "value": 85.6,
+    "value": 66.9,
     "n": 1
    },
    {
     "date": "2026-12-05",
-    "value": 27.3,
+    "value": 18.77,
     "n": 3
    },
    {
     "date": "2026-12-06",
-    "value": 47.0,
+    "value": 25.77,
     "n": 3
    },
    {
     "date": "2026-12-07",
-    "value": 98.5,
+    "value": 25.7,
+    "n": 2
+   },
+   {
+    "date": "2026-12-08",
+    "value": 206.1,
     "n": 2
    }
   ],
   "like_rate_trend": [
    {
     "date": "2026-12-04",
-    "value": 1.21,
+    "value": 1.18,
     "n": 1
    },
    {
     "date": "2026-12-05",
-    "value": 0.68,
+    "value": 0.67,
     "n": 3
    },
    {
     "date": "2026-12-06",
-    "value": 0.84,
+    "value": 0.86,
     "n": 3
    },
    {
     "date": "2026-12-07",
-    "value": 0.6,
+    "value": 0.94,
+    "n": 2
+   },
+   {
+    "date": "2026-12-08",
+    "value": 1.15,
     "n": 2
    }
   ]
