@@ -26,6 +26,7 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 | 17:05 | GitHub Actions `collect-stats` (GitHub often starts it late, up to ~18:00) | no Claude | stats/latest.json |
 | 18:15 | DOODLUSION Analyst | Opus | analyst brief |
 | 19:40 | DOODLUSION evening run | Opus | heavy: 2 ideas + renders (no posting) |
+| 15:20 | DOODLUSION learning (since 2026-12-08) | default | learning run + post-production review, see learning/README.md (Sun: weekly review) |
 
 ## Light runs (08:40, 11:40, 13:40)
 1. Verify any clip in status `publishing`: check its publish-clip run (gh api actions/runs) and the release
@@ -46,7 +47,10 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 
 ## Evening run (19:40)
 1. Do the light-run steps 1 and 2 (no posting at 19:40; 2 clips a day since 2026-12-05).
-2. Read `analyst/brief-<today>.md` (git pull) and follow it; write exactly 2 new ideas for TOMORROW
+2. Read `analyst/brief-<today>.md` (git pull) and follow it, plus `learning/playbook.md` (validated rules) and the QA
+   checklist `learning/standards/qa-checklist.md` items 1-13 and 18-20. Apply at most one experiment from
+   `learning/experiments.jsonl` as the playbook says (one clip test, one control), and commit that file.
+   Write exactly 2 new ideas for TOMORROW
    (mix illusion types, 30 s (25-35), never repeat state.history) and dispatch render.yml for both right away
    (~8 min each, done overnight). Status `candidate`.
 - GitHub minutes: 2 renders/day ~ 500 min/month of the 2,000 free private-repo minutes.
@@ -58,9 +62,10 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 ## Roles
 | Role | When (Bangkok) | Duty |
 |---|---|---|
+| Learning run (Claude scheduled task) | 15:20 | Learns, reviews yesterday's clips, keeps learning/ (KB, experiments, reports, dashboard). |
 | Stats collector (GitHub Actions `collect-stats`) | 17:05 | Calls the Make "DOODLUSION stats" webhook; saves `stats/<date>.json` + `stats/latest.json`. |
 | **Analyst** (Claude scheduled task) | 18:15 | See below. Writes `analyst/brief-<date>.md`. |
-| Idea + Producer (Claude scheduled task, 19:40 run) | 19:40 | Reads today's brief first, then writes 3 candidates and dispatches renders. |
+| Idea + Producer (Claude scheduled task, 19:40 run) | 19:40 | Reads today's brief and learning/playbook.md first, then writes 2 candidates and dispatches renders. |
 | Publisher (Claude runs 08:40/11:40/13:40/19:40 + `publish-clip`) | | Reads replies, posts one approved clip per run. |
 
 ## Analyst duties (18:15)
@@ -73,7 +78,9 @@ read everything from state.json and this repo. Keep light runs short. Never ment
    length, caption style, titles and hashtags, posting times. Only use sources from the last 90 days;
    keep each source URL.
 3. Write `analyst/brief-<date>.md` (English, max ~350 words) and commit + push it:
-   - Scoreboard: top 3 and bottom 3 clips with numbers.
+   - Scoreboard: top 3 and bottom 3 clips with numbers: views, views/h, like rate %, comment rate %, age h.
+     Never rank on views alone: Shorts views count every start and replay (learning/playbook.md P1).
+   - Update any `running` experiment in learning/experiments.jsonl with the numbers you see (result notes only).
    - What to do more / less (illusion types, hooks, lengths, slots), each with the evidence.
    - 3 concrete idea angles for tonight + 1 experiment to test.
    - Sources.
