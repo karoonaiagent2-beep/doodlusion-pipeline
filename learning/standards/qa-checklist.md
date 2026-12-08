@@ -20,7 +20,8 @@ Changes only via PR.
 11. Not a near-copy of an earlier clip: different type, or a different angle/question than the last 2 of that type
     (state.history).
 12. Something specific to this clip (playbook P4).
-13. Facebook post text has no YouTube-only tags (#shorts) — pending improvement I-2026-12-08-04.
+13. Facebook post text has no YouTube-only tags (#shorts): automatic once I-2026-12-08-04 is merged.
+13b. `render.ending` differs from the other clip of the day and from the previous clip of the same type.
 
 ## Video and sound (M, when a preview was downloaded; at most 1 clip per day)
 14. First frame is the finished drawing; last frame matches the first (loop).

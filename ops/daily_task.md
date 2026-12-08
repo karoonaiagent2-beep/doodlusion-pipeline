@@ -117,6 +117,11 @@ The user likes stringfan best (matches their reference reel): include 1 stringfa
   3. reveal line (style "hook"), max ~6 words.
   4. CTA that asks for a COMMENT, not a follow: "Hole or flat? Tell me below", "How many pyramids?".
      No emoji (the caption font has none).
+- `render.ending` (since 2026-12-08, user-approved variety): `pullout` | `sweep` | `orbit` | `push`. All four end on the
+  same wide framing as the hook, so the loop and the zoom-out reveal stay. Give the 2 clips of a day different endings
+  and never repeat the ending of the previous posted clip of the same illusion type (YouTube does not monetize
+  template-made videos with little variation, learning K-2026-12-08-01). Older specs without it render as `pullout`.
+- Facebook posts drop `#shorts` (title and hashtags) automatically in publish_direct.py / publish.yml; YouTube keeps it.
 - Files in each release: `<id>.mp4` (1080p master, ~45 MB, for direct upload), `<id>_make.mp4` (<= 5 MB, Make
   fallback), `<id>_preview.mp4` (email), `<id>.jpg`.
 - Publishing: publish.yml uploads the master straight to YouTube / Facebook when the API secrets exist

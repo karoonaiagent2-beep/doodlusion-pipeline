@@ -588,12 +588,27 @@ if STOP:
         ty_,tx_=np.unravel_index(int(np.argmax(tone)),tone.shape); fx,fy=(tx_+0.5)*10,(ty_+0.5)*10
         fx=min(max(fx,PW*0.3),PW*0.7); fy=min(max(fy,PH*0.3),PH*0.7)
         CC=(C0[0]+((bx+fx)-C0[0])*0.5,C0[1]+((by+fy)-C0[1])*0.5)
-    pre=min(rest,int(FPS*0.6)); zf=max(1,min(rest-pre,int(FPS*1.6)))
-    for f in range(pre): emit_cam((CC,ZC*(1+0.04*(f+1)/pre),TH0))          # slow creep in on the detail
-    for f in range(zf):
-        t=(f+1)/zf; e_=t*t*(3-2*t); z_=ZC*1.04+(Z0-ZC*1.04)*e_
-        emit_cam(((CC[0]+(C0[0]-CC[0])*e_,CC[1]+(C0[1]-CC[1])*e_),z_,TH0))
+    ENDING=str(RP.get('ending','pullout'))
+    if ENDING=='pullout':
+        pre=min(rest,int(FPS*0.6)); zf=max(1,min(rest-pre,int(FPS*1.6)))
+        for f in range(pre): emit_cam((CC,ZC*(1+0.04*(f+1)/pre),TH0))          # slow creep in on the detail
+        for f in range(zf):
+            t=(f+1)/zf; e_=t*t*(3-2*t); z_=ZC*1.04+(Z0-ZC*1.04)*e_
+            emit_cam(((CC[0]+(C0[0]-CC[0])*e_,CC[1]+(C0[1]-CC[1])*e_),z_,TH0))
+    else:
+        # other camera moves for the reveal; every one ends on (C0,Z0,TH0), the hook framing, so the clip still loops
+        ZS=ZC*0.85; dx,dy=PW*0.22,PH*0.2; sg=1 if rw.random()<0.5 else -1
+        A=(C0[0]-sg*dx,C0[1]-dy); B=(C0[0]+sg*dx,C0[1]+dy); WIDE=(C0,Z0,TH0)
+        SEGS={'sweep':[((A,ZS,TH0),(B,ZS,TH0),1.5),((B,ZS,TH0),WIDE,1.4)],                 # pan across the detail, then out
+              'orbit':[((CC,ZC,TH0+sg*0.5),WIDE,2.2)],                                    # close-up turns back while pulling out
+              'push': [(WIDE,(CC,ZC,TH0),1.0),((CC,ZC,TH0),(CC,ZC*1.03,TH0),0.3),((CC,ZC*1.03,TH0),WIDE,1.2)]}[ENDING]  # in, then out
+        k_=min(1.0,max(0.2,(rest-6)/(FPS*sum(s_[2] for s_ in SEGS))))
+        for (c0_,z0_,t0_),(c1_,z1_,t1_),sec in SEGS:
+            n_=max(1,int(FPS*sec*k_))
+            for f in range(n_):
+                t=(f+1)/n_; e_=t*t*(3-2*t)
+                emit_cam(((c0_[0]+(c1_[0]-c0_[0])*e_,c0_[1]+(c1_[1]-c0_[1])*e_),z0_+(z1_-z0_)*e_,t0_+(t1_-t0_)*e_))
     while fno[0]<TOTAL: emit_cam((C0,Z0,TH0))   # same framing as the drawing (and the hook frame) -> clean loop
 while fno[0]<TOTAL: emit(None,None)
 proc.stdin.close(); proc.wait(); print('frames',fno[0],'sec',round(fno[0]/FPS,1))
-json.dump({'stages':STAGES,'out_size':[OW,OH],'duration':round(fno[0]/FPS,2),'illusion_type':KIND,'style':STYLE},open(out+'.stages.json','w'),indent=1)
+json.dump({'stages':STAGES,'out_size':[OW,OH],'duration':round(fno[0]/FPS,2),'illusion_type':KIND,'style':STYLE,'ending':str(RP.get('ending','pullout'))},open(out+'.stages.json','w'),indent=1)
