@@ -1,0 +1,35 @@
+# QA checklist (v1, 2026-12-08)
+
+Used in every post-production review. A = checked automatically by `pipeline/learning_dashboard.py`
+(SPEC_CHECKS, keep in step with this list); M = checked by the learning run by reading the spec / preview.
+Changes only via PR.
+
+## Spec (A)
+1. Duration 25-35 s.
+2. Hook caption first, style hook, max 6 words, matches what is on screen at second 0.
+3. 2-4 step captions, 2-6 words each.
+4. Reveal line (style hook), max 6 words.
+5. CTA asks for a comment (question or "below"/"comment"), never "follow".
+6. No emoji in captions (the caption font has none).
+7. `render.style` = stopmotion.
+8. YouTube title max 60 characters.
+9. 3-8 hashtags.
+
+## Content (M)
+10. Facts are true: nothing claims a drawing is something it is not (no "real hole", no fake process).
+11. Not a near-copy of an earlier clip: different type, or a different angle/question than the last 2 of that type
+    (state.history).
+12. Something specific to this clip (playbook P4).
+13. Facebook post text has no YouTube-only tags (#shorts) — pending improvement I-2026-12-08-04.
+
+## Video and sound (M, when a preview was downloaded; at most 1 clip per day)
+14. First frame is the finished drawing; last frame matches the first (loop).
+15. Captions inside the safe band (14%-74% of height), readable, not covering the illusion's centre.
+16. No visual artifacts: torn lines, flicker, blank frames, frozen hand, wrong aspect.
+17. Music starts and ends cleanly, no clipping; no audio silence gaps.
+
+## Compliance (M)
+18. No third-party music, characters, logos or artwork. Music is the repo's own generated jazz.
+19. Post text never says the clip is hand-drawn or "I drew": the renderer draws it (3 YouTube descriptions and 1
+    Facebook caption from 4-5 Dec say so, K-2026-12-08-06).
+20. Not "emotionally manipulative" or misleading (YouTube inauthentic-content policy, K-2026-12-08-01).

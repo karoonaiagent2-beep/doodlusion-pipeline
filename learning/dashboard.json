@@ -1,0 +1,487 @@
+{
+ "updated_at": "2026-12-08T04:43:19Z",
+ "agents": [
+  {
+   "id": "orch",
+   "name": "Orchestrator",
+   "th": "ผู้คุมทีม",
+   "covers": "Head Agent / Creative Director + QA & Compliance",
+   "status": "learning_today",
+   "days_since": 0,
+   "last_learned": "2026-12-08",
+   "current_topic": "YouTube inauthentic-content policy vs our templated renderer",
+   "kb_entries": 2,
+   "kb_validated": 2,
+   "experiments_open": 0,
+   "experiments_done": 0,
+   "improvements_implemented": 1
+  },
+  {
+   "id": "ana",
+   "name": "Analyst",
+   "th": "นักวิเคราะห์",
+   "covers": "Research Agent + Data Analyst",
+   "status": "learning_today",
+   "days_since": 0,
+   "last_learned": "2026-12-08",
+   "current_topic": "Metrics that survive the Shorts replay-count change",
+   "kb_entries": 2,
+   "kb_validated": 2,
+   "experiments_open": 1,
+   "experiments_done": 0,
+   "improvements_implemented": 0
+  },
+  {
+   "id": "idea",
+   "name": "Idea",
+   "th": "นักคิดไอเดีย",
+   "covers": "Content Strategist / Scriptwriter",
+   "status": "never",
+   "days_since": null,
+   "last_learned": null,
+   "current_topic": "Hooks and loop endings for 30 s illusion Shorts",
+   "kb_entries": 0,
+   "kb_validated": 0,
+   "experiments_open": 1,
+   "experiments_done": 0,
+   "improvements_implemented": 0
+  },
+  {
+   "id": "render",
+   "name": "Renderer",
+   "th": "ช่างเรนเดอร์",
+   "covers": "Graphic Designer / Visual + Video Editor / Production",
+   "status": "never",
+   "days_since": null,
+   "last_learned": null,
+   "current_topic": "Why pro drawing Shorts feel varied: pacing, camera, sound",
+   "kb_entries": 0,
+   "kb_validated": 0,
+   "experiments_open": 0,
+   "experiments_done": 0,
+   "improvements_implemented": 0
+  },
+  {
+   "id": "pub",
+   "name": "Publisher",
+   "th": "คนโพสต์คลิป",
+   "covers": "Publishing / Growth (incl. Mailer and Approval steps)",
+   "status": "learning_today",
+   "days_since": 0,
+   "last_learned": "2026-12-08",
+   "current_topic": "Cross-posting hygiene for YouTube Shorts vs Facebook Reels",
+   "kb_entries": 2,
+   "kb_validated": 2,
+   "experiments_open": 0,
+   "experiments_done": 0,
+   "improvements_implemented": 0
+  }
+ ],
+ "knowledge": {
+  "total": 6,
+  "validated": 6,
+  "recent": [
+   {
+    "date": "2026-12-08",
+    "agent": "orch",
+    "topic": "YouTube inauthentic content: generic, repetitive or template-based videos cannot be monetized",
+    "credibility": "medium",
+    "status": "validated",
+    "source_url": "https://techcrunch.com/2026/07/20/youtube-clarifies-policies-around-ai-slop-and-upsetting-videos/ ; https://www.tubefilter.com/2026/07/13/youtube-inauthentic-content-monetization-policy-update/"
+   },
+   {
+    "date": "2026-12-08",
+    "agent": "ana",
+    "topic": "Shorts views count every start and replay since 31 Mar 2025; 'engaged views' is the old metric",
+    "credibility": "high",
+    "status": "in_playbook",
+    "source_url": "https://techcrunch.com/2025/03/26/youtube-is-changing-how-youtube-shorts-views-are-counted"
+   },
+   {
+    "date": "2026-12-08",
+    "agent": "pub",
+    "topic": "Official YouTube recommendation signals",
+    "credibility": "high",
+    "status": "in_playbook",
+    "source_url": "https://support.google.com/youtube/answer/16089387"
+   },
+   {
+    "date": "2026-12-08",
+    "agent": "ana",
+    "topic": "Baseline from our own 9 YouTube clips (post-production review 1)",
+    "credibility": "high",
+    "status": "validated",
+    "source_url": "repo: stats/latest.json"
+   },
+   {
+    "date": "2026-12-08",
+    "agent": "pub",
+    "topic": "Facebook Reels titles carry the YouTube-only '#shorts' tag",
+    "credibility": "high",
+    "status": "new",
+    "source_url": "repo: stats/latest.json"
+   },
+   {
+    "date": "2026-12-08",
+    "agent": "orch",
+    "topic": "QA: early post texts claim the clips are hand-drawn",
+    "credibility": "high",
+    "status": "validated",
+    "source_url": "repo: stats/latest.json"
+   }
+  ]
+ },
+ "experiments": [
+  {
+   "id": "E-2026-12-07-tunnel25",
+   "agent": "ana",
+   "title": "25 s tunnel cut vs the 61 s tunnel",
+   "status": "running",
+   "metric": "views/h at ~24 h, like rate",
+   "result": null
+  },
+  {
+   "id": "E-2026-12-08-01",
+   "agent": "idea",
+   "title": "Explain-why caption",
+   "status": "proposed",
+   "metric": "like rate and comment rate at the next Analyst run; views only as context",
+   "result": null
+  }
+ ],
+ "experiments_closed": 0,
+ "improvements_pending": [
+  {
+   "id": "I-2026-12-08-01",
+   "agent": "ana",
+   "title": "Analyst scoreboard adds like rate and comment rate; never rank on views alone",
+   "risk": "low",
+   "pr": null
+  },
+  {
+   "id": "I-2026-12-08-02",
+   "agent": "orch",
+   "title": "Evening run reads learning/playbook.md and runs at most one queued experiment",
+   "risk": "low",
+   "pr": null
+  },
+  {
+   "id": "I-2026-12-08-04",
+   "agent": "pub",
+   "title": "Facebook: plain title and no #shorts",
+   "risk": "low",
+   "pr": null
+  },
+  {
+   "id": "I-2026-12-08-05",
+   "agent": "render",
+   "title": "More variety per clip (new pattern family, varied camera/ending, sound) before any YPP application",
+   "risk": "high",
+   "pr": null
+  },
+  {
+   "id": "I-2026-12-08-06",
+   "agent": "orch",
+   "title": "Remove 'hand-drawn' / 'I drew' from 3 live YouTube descriptions and 1 Facebook caption",
+   "risk": "medium",
+   "pr": null
+  }
+ ],
+ "improvements_implemented": [
+  {
+   "id": "I-2026-12-08-03",
+   "agent": "orch",
+   "title": "Fix stale schedule text (3 ideas, Analyst 17:40/18:40) in the office page, ops roles table and analyst/README",
+   "date": "2026-12-08",
+   "pr": null
+  }
+ ],
+ "quality": {
+  "method": "Spec checklist: each posted clip's idea JSON vs the Clip format rules (9 pass/fail checks)",
+  "clips": [
+   {
+    "idea_id": "2026-12-05-a",
+    "posted": "2026-12-05",
+    "score": 5,
+    "of": 9,
+    "failed": [
+     "duration 25-35 s",
+     "2-4 step captions, 2-6 words",
+     "reveal line <= 6 words",
+     "CTA asks for a comment"
+    ]
+   },
+   {
+    "idea_id": "2026-12-05-b",
+    "posted": "2026-12-05",
+    "score": 4,
+    "of": 9,
+    "failed": [
+     "duration 25-35 s",
+     "hook <= 6 words",
+     "2-4 step captions, 2-6 words",
+     "reveal line <= 6 words",
+     "CTA asks for a comment"
+    ]
+   },
+   {
+    "idea_id": "2026-12-05-c",
+    "posted": "2026-12-05",
+    "score": 6,
+    "of": 9,
+    "failed": [
+     "duration 25-35 s",
+     "reveal line <= 6 words",
+     "CTA asks for a comment"
+    ]
+   },
+   {
+    "idea_id": "2026-12-05-d",
+    "posted": "2026-12-06",
+    "score": 6,
+    "of": 9,
+    "failed": [
+     "duration 25-35 s",
+     "2-4 step captions, 2-6 words",
+     "CTA asks for a comment"
+    ]
+   },
+   {
+    "idea_id": "2026-12-06-a",
+    "posted": "2026-12-06",
+    "score": 9,
+    "of": 9,
+    "failed": []
+   },
+   {
+    "idea_id": "2026-12-06-b",
+    "posted": "2026-12-06",
+    "score": 9,
+    "of": 9,
+    "failed": []
+   },
+   {
+    "idea_id": "2026-12-06-c",
+    "posted": "2026-12-07",
+    "score": 9,
+    "of": 9,
+    "failed": []
+   },
+   {
+    "idea_id": "2026-12-07-a",
+    "posted": "2026-12-07",
+    "score": 9,
+    "of": 9,
+    "failed": []
+   },
+   {
+    "idea_id": "2026-12-07-b",
+    "posted": "2026-12-08",
+    "score": 9,
+    "of": 9,
+    "failed": []
+   }
+  ],
+  "trend": [
+   {
+    "date": "2026-12-05",
+    "value": 55.57,
+    "n": 3
+   },
+   {
+    "date": "2026-12-06",
+    "value": 88.9,
+    "n": 3
+   },
+   {
+    "date": "2026-12-07",
+    "value": 100.0,
+    "n": 2
+   },
+   {
+    "date": "2026-12-08",
+    "value": 100.0,
+    "n": 1
+   }
+  ]
+ },
+ "performance": {
+  "method": "YouTube only, stats/latest.json; views/hour = views / hours since posting (older clips are naturally lower). Shorts views count every start and replay since 31 Mar 2025.",
+  "clips": [
+   {
+    "idea_id": "2026-12-07-a",
+    "title": "Only straight lines. Spot the curve.",
+    "type": "stringfan",
+    "posted": "2026-12-07",
+    "views": 1032,
+    "likes": 7,
+    "comments": 0,
+    "age_h": 6.6,
+    "views_per_h": 157.2,
+    "like_rate_pct": 0.68,
+    "comment_rate_pct": 0.0
+   },
+   {
+    "idea_id": "2026-12-06-c",
+    "title": "Count the pyramids. Then count again.",
+    "type": "stringfan",
+    "posted": "2026-12-07",
+    "views": 380,
+    "likes": 2,
+    "comments": 0,
+    "age_h": 9.6,
+    "views_per_h": 39.8,
+    "like_rate_pct": 0.53,
+    "comment_rate_pct": 0.0
+   },
+   {
+    "idea_id": "2026-12-06-b",
+    "title": "Is this paper bent? Look again.",
+    "type": "bulge",
+    "posted": "2026-12-06",
+    "views": 1376,
+    "likes": 13,
+    "comments": 2,
+    "age_h": 22.6,
+    "views_per_h": 61.0,
+    "like_rate_pct": 0.94,
+    "comment_rate_pct": 0.15
+   },
+   {
+    "idea_id": "2026-12-06-a",
+    "title": "Not one curved line on this page",
+    "type": "stringfan",
+    "posted": "2026-12-06",
+    "views": 1070,
+    "likes": 5,
+    "comments": 3,
+    "age_h": 28.6,
+    "views_per_h": 37.5,
+    "like_rate_pct": 0.47,
+    "comment_rate_pct": 0.28
+   },
+   {
+    "idea_id": "2026-12-05-d",
+    "title": "3 steps to a 3D illusion with just lines",
+    "type": "tubes",
+    "posted": "2026-12-06",
+    "views": 1427,
+    "likes": 16,
+    "comments": 0,
+    "age_h": 33.6,
+    "views_per_h": 42.5,
+    "like_rate_pct": 1.12,
+    "comment_rate_pct": 0.0
+   },
+   {
+    "idea_id": "2026-12-05-c",
+    "title": "Illusion #4: Try to see them flip back",
+    "type": "cubes",
+    "posted": "2026-12-05",
+    "views": 1433,
+    "likes": 11,
+    "comments": 0,
+    "age_h": 46.6,
+    "views_per_h": 30.8,
+    "like_rate_pct": 0.77,
+    "comment_rate_pct": 0.0
+   },
+   {
+    "idea_id": "2026-12-05-b",
+    "title": "Straight lines. One bend. Instant 3D.",
+    "type": "ripple",
+    "posted": "2026-12-05",
+    "views": 1321,
+    "likes": 7,
+    "comments": 1,
+    "age_h": 49.5,
+    "views_per_h": 26.7,
+    "like_rate_pct": 0.53,
+    "comment_rate_pct": 0.08
+   },
+   {
+    "idea_id": "2026-12-05-a",
+    "title": "A hole in my paper? Just pencil.",
+    "type": "tunnel",
+    "posted": "2026-12-05",
+    "views": 1334,
+    "likes": 10,
+    "comments": 1,
+    "age_h": 54.6,
+    "views_per_h": 24.4,
+    "like_rate_pct": 0.75,
+    "comment_rate_pct": 0.07
+   },
+   {
+    "idea_id": "test-bulge",
+    "title": "These lines are flat. Your brain disagrees.",
+    "type": "bulge",
+    "posted": "2026-12-04",
+    "views": 6093,
+    "likes": 74,
+    "comments": 2,
+    "age_h": 71.2,
+    "views_per_h": 85.6,
+    "like_rate_pct": 1.21,
+    "comment_rate_pct": 0.03
+   }
+  ],
+  "vph_trend": [
+   {
+    "date": "2026-12-04",
+    "value": 85.6,
+    "n": 1
+   },
+   {
+    "date": "2026-12-05",
+    "value": 27.3,
+    "n": 3
+   },
+   {
+    "date": "2026-12-06",
+    "value": 47.0,
+    "n": 3
+   },
+   {
+    "date": "2026-12-07",
+    "value": 98.5,
+    "n": 2
+   }
+  ],
+  "like_rate_trend": [
+   {
+    "date": "2026-12-04",
+    "value": 1.21,
+    "n": 1
+   },
+   {
+    "date": "2026-12-05",
+    "value": 0.68,
+    "n": 3
+   },
+   {
+    "date": "2026-12-06",
+    "value": 0.84,
+    "n": 3
+   },
+   {
+    "date": "2026-12-07",
+    "value": 0.6,
+    "n": 2
+   }
+  ]
+ },
+ "reports": {
+  "latest_daily": "learning/reports/daily-2026-12-08.md",
+  "latest_weekly": null,
+  "weekly_summary": []
+ },
+ "limits": [
+  "ไม่มี YouTube Analytics: ไม่มี retention curve, CTR, watch time จึงยังเรียนรู้เรื่อง retention จากข้อมูลจริงไม่ได้",
+  "Facebook Reels ไม่มียอดวิว (Make free modules)",
+  "ยอดวิว Shorts นับทุกครั้งที่เริ่มเล่นและเล่นซ้ำ (ตั้งแต่ 31 มี.ค. 2025) จึงใช้ยอดวิวอย่างเดียวตัดสินไม่ได้",
+  "คลิปยังน้อย (ไม่ถึง 30 คลิป) ผลการทดลองเป็นสัญญาณเบื้องต้น ไม่ใช่ข้อสรุปทางสถิติ",
+  "ดูวิดีโอ YouTube โดยตรงไม่ได้ อ่านได้เฉพาะหน้าเว็บ/บทความ; Reddit และ X มักเข้าไม่ได้จาก cloud",
+  "รอบเรียนรู้ใช้ quota Claude ร่วมกับอีก 2 โปรเจกต์: วันละ 1 รอบ หมุน 2 บทบาท/วัน"
+ ]
+}
