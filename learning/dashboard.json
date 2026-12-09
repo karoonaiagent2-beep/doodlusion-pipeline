@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-08T17:55:36Z",
+ "updated_at": "2026-12-09T17:55:47Z",
  "agents": [
   {
    "id": "orch",
@@ -8,10 +8,10 @@
    "covers": "Head Agent / Creative Director + QA & Compliance",
    "status": "learning_today",
    "days_since": 1,
-   "last_learned": "2026-12-08",
+   "last_learned": "2026-12-09",
    "current_topic": "YouTube inauthentic-content policy vs our templated renderer",
-   "kb_entries": 2,
-   "kb_validated": 2,
+   "kb_entries": 4,
+   "kb_validated": 4,
    "experiments_open": 0,
    "experiments_done": 0,
    "improvements_implemented": 2
@@ -23,12 +23,12 @@
    "covers": "Research Agent + Data Analyst",
    "status": "learning_today",
    "days_since": 1,
-   "last_learned": "2026-12-08",
+   "last_learned": "2026-12-09",
    "current_topic": "Metrics that survive the Shorts replay-count change",
-   "kb_entries": 3,
-   "kb_validated": 3,
-   "experiments_open": 1,
-   "experiments_done": 0,
+   "kb_entries": 4,
+   "kb_validated": 4,
+   "experiments_open": 0,
+   "experiments_done": 1,
    "improvements_implemented": 1
   },
   {
@@ -36,12 +36,12 @@
    "name": "Idea",
    "th": "นักคิดไอเดีย",
    "covers": "Content Strategist / Scriptwriter",
-   "status": "never",
-   "days_since": null,
-   "last_learned": null,
+   "status": "learning_today",
+   "days_since": 1,
+   "last_learned": "2026-12-09",
    "current_topic": "Hooks and loop endings for 30 s illusion Shorts",
-   "kb_entries": 0,
-   "kb_validated": 0,
+   "kb_entries": 1,
+   "kb_validated": 1,
    "experiments_open": 1,
    "experiments_done": 0,
    "improvements_implemented": 0
@@ -66,8 +66,8 @@
    "name": "Publisher",
    "th": "คนโพสต์คลิป",
    "covers": "Publishing / Growth (incl. Mailer and Approval steps)",
-   "status": "learning_today",
-   "days_since": 1,
+   "status": "idle",
+   "days_since": 2,
    "last_learned": "2026-12-08",
    "current_topic": "Cross-posting hygiene for YouTube Shorts vs Facebook Reels",
    "kb_entries": 3,
@@ -78,9 +78,41 @@
   }
  ],
  "knowledge": {
-  "total": 8,
-  "validated": 8,
+  "total": 12,
+  "validated": 12,
   "recent": [
+   {
+    "date": "2026-12-09",
+    "agent": "ana",
+    "topic": "Shorts plateau around 1-2K views = seed audience tapering; no official view threshold",
+    "credibility": "medium",
+    "status": "hypothesis",
+    "source_url": "https://cut.pro/en/blog/youtube-shorts-stuck-low-views-2026"
+   },
+   {
+    "date": "2026-12-09",
+    "agent": "orch",
+    "topic": "YouTube inauthentic content policy, primary source: what 'template' means and what variation is enough",
+    "credibility": "high",
+    "status": "validated",
+    "source_url": "https://support.google.com/youtube/answer/1311392"
+   },
+   {
+    "date": "2026-12-09",
+    "agent": "orch",
+    "topic": "Altered or synthetic content disclosure: not needed for clearly non-realistic animation",
+    "credibility": "high",
+    "status": "validated",
+    "source_url": "https://support.google.com/youtube/answer/14328491"
+   },
+   {
+    "date": "2026-12-09",
+    "agent": "idea",
+    "topic": "Hook in the first second: 'shock, intrigue, satisfy'",
+    "credibility": "medium",
+    "status": "validated",
+    "source_url": "https://blog.youtube/creator-and-artist-stories/youtube-shorts-deep-dive/"
+   },
    {
     "date": "2026-12-08",
     "agent": "orch",
@@ -96,50 +128,10 @@
     "credibility": "high",
     "status": "in_playbook",
     "source_url": "https://techcrunch.com/2025/03/26/youtube-is-changing-how-youtube-shorts-views-are-counted"
-   },
-   {
-    "date": "2026-12-08",
-    "agent": "pub",
-    "topic": "Official YouTube recommendation signals",
-    "credibility": "high",
-    "status": "in_playbook",
-    "source_url": "https://support.google.com/youtube/answer/16089387"
-   },
-   {
-    "date": "2026-12-08",
-    "agent": "ana",
-    "topic": "Baseline from our own 9 YouTube clips (post-production review 1)",
-    "credibility": "high",
-    "status": "validated",
-    "source_url": "repo: stats/latest.json"
-   },
-   {
-    "date": "2026-12-08",
-    "agent": "pub",
-    "topic": "Facebook Reels titles carry the YouTube-only '#shorts' tag",
-    "credibility": "high",
-    "status": "new",
-    "source_url": "repo: stats/latest.json"
-   },
-   {
-    "date": "2026-12-08",
-    "agent": "orch",
-    "topic": "QA: early post texts claim the clips are hand-drawn",
-    "credibility": "high",
-    "status": "validated",
-    "source_url": "repo: stats/latest.json"
    }
   ]
  },
  "experiments": [
-  {
-   "id": "E-2026-12-07-tunnel25",
-   "agent": "ana",
-   "title": "25 s tunnel cut vs the 61 s tunnel",
-   "status": "running",
-   "metric": "views/h at ~24 h, like rate",
-   "result": "interim (stats 2026-12-08 18:02 BKK, age 6.3 h, not yet 24 h): 1,197 views, 189 v/h, like 20/1197 = 1.67% [Wilson 95% 1.08-2.57] vs control 61 s tunnel 0.74% [0.40-1.36], comments 0 vs 1. Read v/h at ~24 h from the 9 Dec stats."
-  },
   {
    "id": "E-2026-12-08-01",
    "agent": "idea",
@@ -149,7 +141,7 @@
    "result": null
   }
  ],
- "experiments_closed": 0,
+ "experiments_closed": 1,
  "improvements_pending": [
   {
    "id": "I-2026-12-08-06",
@@ -162,6 +154,13 @@
    "id": "I-2026-12-09-01",
    "agent": "ana",
    "title": "Analyst scoreboard shows a Wilson 95% interval for like rate and only calls a difference real when the Newcombe interval excludes 0",
+   "risk": "low",
+   "pr": null
+  },
+  {
+   "id": "I-2026-12-10-01",
+   "agent": "orch",
+   "title": "QA item 19 wording: 'pencil lines' as a style word is allowed; 'I drew', 'hand-drawn', 'my paper', 'just pencil' are not",
    "risk": "low",
    "pr": null
   }
@@ -294,6 +293,20 @@
     "score": 9,
     "of": 9,
     "failed": []
+   },
+   {
+    "idea_id": "2026-12-08-a",
+    "posted": "2026-12-09",
+    "score": 9,
+    "of": 9,
+    "failed": []
+   },
+   {
+    "idea_id": "2026-12-08-b",
+    "posted": "2026-12-09",
+    "score": 9,
+    "of": 9,
+    "failed": []
    }
   ],
   "trend": [
@@ -316,6 +329,11 @@
     "date": "2026-12-08",
     "value": 100.0,
     "n": 2
+   },
+   {
+    "date": "2026-12-09",
+    "value": 100.0,
+    "n": 2
    }
   ]
  },
@@ -323,16 +341,42 @@
   "method": "YouTube only, stats/latest.json; views/hour = views / hours since posting (older clips are naturally lower). Shorts views count every start and replay since 31 Mar 2025.",
   "clips": [
    {
+    "idea_id": "2026-12-08-b",
+    "title": "Spot the circle. None were drawn.",
+    "type": "stringfan",
+    "posted": "2026-12-09",
+    "views": 929,
+    "likes": 11,
+    "comments": 1,
+    "age_h": 5.0,
+    "views_per_h": 184.1,
+    "like_rate_pct": 1.18,
+    "comment_rate_pct": 0.11
+   },
+   {
+    "idea_id": "2026-12-08-a",
+    "title": "Only straight lines. Find the bump.",
+    "type": "bulge",
+    "posted": "2026-12-09",
+    "views": 1141,
+    "likes": 7,
+    "comments": 0,
+    "age_h": 7.0,
+    "views_per_h": 161.9,
+    "like_rate_pct": 0.61,
+    "comment_rate_pct": 0.0
+   },
+   {
     "idea_id": "2026-12-07-c",
     "title": "How many cubes? Count twice.",
     "type": "stringfan",
     "posted": "2026-12-08",
-    "views": 970,
+    "views": 978,
     "likes": 6,
     "comments": 3,
-    "age_h": 4.3,
-    "views_per_h": 223.6,
-    "like_rate_pct": 0.62,
+    "age_h": 29.0,
+    "views_per_h": 33.7,
+    "like_rate_pct": 0.61,
     "comment_rate_pct": 0.31
    },
    {
@@ -340,25 +384,25 @@
     "title": "Don't fall in. It's just pencil.",
     "type": "tunnel",
     "posted": "2026-12-08",
-    "views": 1197,
-    "likes": 20,
-    "comments": 0,
-    "age_h": 6.3,
-    "views_per_h": 188.6,
-    "like_rate_pct": 1.67,
-    "comment_rate_pct": 0.0
+    "views": 1281,
+    "likes": 22,
+    "comments": 1,
+    "age_h": 31.0,
+    "views_per_h": 41.3,
+    "like_rate_pct": 1.72,
+    "comment_rate_pct": 0.08
    },
    {
     "idea_id": "2026-12-07-a",
     "title": "Only straight lines. Spot the curve.",
     "type": "stringfan",
     "posted": "2026-12-07",
-    "views": 1081,
-    "likes": 8,
+    "views": 1093,
+    "likes": 9,
     "comments": 0,
-    "age_h": 30.3,
-    "views_per_h": 35.6,
-    "like_rate_pct": 0.74,
+    "age_h": 55.0,
+    "views_per_h": 19.9,
+    "like_rate_pct": 0.82,
     "comment_rate_pct": 0.0
    },
    {
@@ -366,12 +410,12 @@
     "title": "Count the pyramids. Then count again.",
     "type": "stringfan",
     "posted": "2026-12-07",
-    "views": 526,
-    "likes": 6,
+    "views": 565,
+    "likes": 8,
     "comments": 0,
-    "age_h": 33.3,
-    "views_per_h": 15.8,
-    "like_rate_pct": 1.14,
+    "age_h": 58.0,
+    "views_per_h": 9.7,
+    "like_rate_pct": 1.42,
     "comment_rate_pct": 0.0
    },
    {
@@ -379,12 +423,12 @@
     "title": "Is this paper bent? Look again.",
     "type": "bulge",
     "posted": "2026-12-06",
-    "views": 1449,
+    "views": 1456,
     "likes": 13,
     "comments": 2,
-    "age_h": 46.3,
-    "views_per_h": 31.3,
-    "like_rate_pct": 0.9,
+    "age_h": 71.0,
+    "views_per_h": 20.5,
+    "like_rate_pct": 0.89,
     "comment_rate_pct": 0.14
    },
    {
@@ -392,25 +436,25 @@
     "title": "Not one curved line on this page",
     "type": "stringfan",
     "posted": "2026-12-06",
-    "views": 1076,
-    "likes": 5,
+    "views": 1112,
+    "likes": 6,
     "comments": 3,
-    "age_h": 52.3,
-    "views_per_h": 20.6,
-    "like_rate_pct": 0.46,
-    "comment_rate_pct": 0.28
+    "age_h": 77.0,
+    "views_per_h": 14.4,
+    "like_rate_pct": 0.54,
+    "comment_rate_pct": 0.27
    },
    {
     "idea_id": "2026-12-05-d",
     "title": "3 steps to a 3D illusion with just lines",
     "type": "tubes",
     "posted": "2026-12-06",
-    "views": 1458,
+    "views": 1537,
     "likes": 18,
     "comments": 0,
-    "age_h": 57.3,
-    "views_per_h": 25.4,
-    "like_rate_pct": 1.23,
+    "age_h": 82.0,
+    "views_per_h": 18.7,
+    "like_rate_pct": 1.17,
     "comment_rate_pct": 0.0
    },
    {
@@ -418,12 +462,12 @@
     "title": "Illusion #4: Try to see them flip back",
     "type": "cubes",
     "posted": "2026-12-05",
-    "views": 1478,
-    "likes": 11,
+    "views": 1547,
+    "likes": 12,
     "comments": 0,
-    "age_h": 70.3,
-    "views_per_h": 21.0,
-    "like_rate_pct": 0.74,
+    "age_h": 95.0,
+    "views_per_h": 16.3,
+    "like_rate_pct": 0.78,
     "comment_rate_pct": 0.0
    },
    {
@@ -431,11 +475,11 @@
     "title": "Straight lines. One bend. Instant 3D.",
     "type": "ripple",
     "posted": "2026-12-05",
-    "views": 1329,
+    "views": 1330,
     "likes": 7,
     "comments": 1,
-    "age_h": 73.3,
-    "views_per_h": 18.1,
+    "age_h": 98.0,
+    "views_per_h": 13.6,
     "like_rate_pct": 0.53,
     "comment_rate_pct": 0.08
    },
@@ -444,12 +488,12 @@
     "title": "A hole in my paper? Just pencil.",
     "type": "tunnel",
     "posted": "2026-12-05",
-    "views": 1349,
-    "likes": 10,
+    "views": 1371,
+    "likes": 11,
     "comments": 1,
-    "age_h": 78.3,
-    "views_per_h": 17.2,
-    "like_rate_pct": 0.74,
+    "age_h": 103.0,
+    "views_per_h": 13.3,
+    "like_rate_pct": 0.8,
     "comment_rate_pct": 0.07
    },
    {
@@ -457,11 +501,11 @@
     "title": "These lines are flat. Your brain disagrees.",
     "type": "bulge",
     "posted": "2026-12-04",
-    "views": 6352,
+    "views": 6368,
     "likes": 75,
     "comments": 2,
-    "age_h": 94.9,
-    "views_per_h": 66.9,
+    "age_h": 119.7,
+    "views_per_h": 53.2,
     "like_rate_pct": 1.18,
     "comment_rate_pct": 0.03
    }
@@ -469,27 +513,32 @@
   "vph_trend": [
    {
     "date": "2026-12-04",
-    "value": 66.9,
+    "value": 53.2,
     "n": 1
    },
    {
     "date": "2026-12-05",
-    "value": 18.77,
+    "value": 14.4,
     "n": 3
    },
    {
     "date": "2026-12-06",
-    "value": 25.77,
+    "value": 17.87,
     "n": 3
    },
    {
     "date": "2026-12-07",
-    "value": 25.7,
+    "value": 14.8,
     "n": 2
    },
    {
     "date": "2026-12-08",
-    "value": 206.1,
+    "value": 37.5,
+    "n": 2
+   },
+   {
+    "date": "2026-12-09",
+    "value": 173.0,
     "n": 2
    }
   ],
@@ -501,28 +550,33 @@
    },
    {
     "date": "2026-12-05",
-    "value": 0.67,
+    "value": 0.7,
     "n": 3
    },
    {
     "date": "2026-12-06",
-    "value": 0.86,
+    "value": 0.87,
     "n": 3
    },
    {
     "date": "2026-12-07",
-    "value": 0.94,
+    "value": 1.12,
     "n": 2
    },
    {
     "date": "2026-12-08",
-    "value": 1.15,
+    "value": 1.17,
+    "n": 2
+   },
+   {
+    "date": "2026-12-09",
+    "value": 0.9,
     "n": 2
    }
   ]
  },
  "reports": {
-  "latest_daily": "learning/reports/daily-2026-12-08.md",
+  "latest_daily": "learning/reports/daily-2026-12-09.md",
   "latest_weekly": null,
   "weekly_summary": []
  },
