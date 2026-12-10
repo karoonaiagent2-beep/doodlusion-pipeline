@@ -106,6 +106,19 @@ style; end with a zoom-out reveal. renderer/render.py now supports `render.style
 set it on every new candidate (and mention it in the morning mail).
 Illusion types: tubes, bulge, tunnel, ripple, cubes, stringfan (cols 4-5, lines 11-15, variant 0-2; ink only).
 The user likes stringfan best (matches their reference reel): include 1 stringfan per day (of the 2).
+New types (since 2026-12-10, user approved the samples in /mnt/project-files/illusion-styles/samples_contact_sheet.jpg):
+spiral (3D tubes twisting into a centre), sunburst (rays converging on an off-centre apex), zigzag (chevron vortex),
+contour (wavy topographic rings), coils (springs radiating from a centre), well (checker grid sucked into a black hole),
+orbs (striped balls in flowing lines), umbrella (fan of string-art wedges). Every random parameter has a default, so
+`illusion_type` + `seed` is enough. For the second clip of the day, rotate through these and the older types, and
+don't repeat the type of the previous day's second clip.
+Ink colour `render.ink` (any type): `black` (default) | a colour name: blue, navy, purple, violet, red, crimson, green,
+teal, pink, magenta, orange, brown | `#rrggbb` | a palette: rainbow, sunset, ocean, candy, fire, forest, berry,
+optionally with `:angle`, `:radial` or `:rows` (e.g. `ocean:radial`, `rainbow:rows`). The shading follows the ink
+colour; set `render.shade = "pencil"` to keep grey pencil shading under coloured lines. Mix black and colour
+across the week (about half the clips in colour), and match the captions to the colour when it helps ("Count the
+blue rings"). Good pairs from the samples: spiral+blue/sunset, zigzag+rainbow, contour+ocean, coils+berry:radial,
+orbs+red, umbrella+rainbow, stringfan+rainbow:rows, tunnel+candy, tubes+pink.
 
 ## Clip format (since 2026-12-05, user approved the review fixes 1, 2, 4, 6)
 - `duration_sec`: 30 (allowed 25-35). Renderer output is 1080x1920; the first 1 s is the FINISHED drawing
