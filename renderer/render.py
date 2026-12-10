@@ -118,7 +118,7 @@ proc=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_f
 grains=[rng.normal(0,2.6,(H,W,1)).astype(np.float32) for _ in range(4)]
 fno=[0]; GR=np.array([52,52,58],np.float32)
 STYLE=str(RP.get('style','stopmotion')); STOP=STYLE=='stopmotion'
-HOLDN=int(RP.get('hold_frames',3)); LAST=[None]; ZOOM=[float(RP.get('zoom',1.32)) if STOP else 1.0]; SMOOTH=[False]; JIT=[0.0,0.0,0.0]
+HOLDN=int(RP.get('hold_frames',2)); LAST=[None]; ZOOM=[float(RP.get('zoom',1.32)) if STOP else 1.0]; SMOOTH=[False]; JIT=[0.0,0.0,0.0]
 def emit(extra,tip,extraF=None):
     i=fno[0]; fno[0]+=1
     if STOP:
@@ -483,14 +483,15 @@ if STOP:
     _bh=(PH+30)*abs(math.cos(TH0))+PW*abs(math.sin(TH0))
     Z0=float(RP.get('zoom',min(float(RP.get('fill',0.9))*W/_bw,0.86*H/_bh))); C0=(bx+PW/2-14,by+PH/2)
     ZC=Z0*float(RP.get('closeup',2.0))                              # ending starts this close, then pulls out
-    HANDBLK=[-1,False]
+    HANDBLK=[-1,False]; JS=[0.0,0.0,0.0,0.0]
     def emit(extra,tip,extraF=None):
         i=fno[0]
         if i>=CUT[0] or LAST[0] is None:
             CUT[0]=i+HOLDN
             blk=i//45
             if blk!=HANDBLK[0]: HANDBLK[:]=[blk,(tip is not None and blk>=2 and rw.random()<0.3)]   # no hand over the hook text
-            jit=((C0[0]+rw.normal(0,0.6),C0[1]+rw.normal(0,0.6)),Z0*(1+rw.normal(0,0.002)),TH0+math.radians(rw.normal(0,0.08)))
+            for q_,sd in enumerate((0.35,0.35,0.0012,0.05)): JS[q_]=0.75*JS[q_]+rw.normal(0,sd)   # correlated drift, not white noise
+            jit=((C0[0]+JS[0],C0[1]+JS[1]),Z0*(1+JS[2]),TH0+math.radians(JS[3]))
             LAST[0]=render_view(jit,tip,HANDBLK[1] and tip is not None,extra,extraF)
         fno[0]+=1; proc.stdin.write(LAST[0])
     def emit_cam(cam,blank=False):
@@ -531,11 +532,26 @@ def anim_marker(pts,nf,w):
     for f in range(1,nf+1):
         k=max(2,int(len(pts)*f/nf)); tmp=Image.new('L',ink.size,0); marker(ImageDraw.Draw(tmp),pts[:k],w); emit(tmp,pts[k-1])
     marker(idr,pts,w)
-ACC=[0.0]
+TPOS=[0.0]
+def prefix(p,f):
+    L=plen(p)*f; out=[p[0]]; acc=0.0
+    for a,b in zip(p[:-1],p[1:]):
+        d=math.hypot(b[0]-a[0],b[1]-a[1])
+        if acc+d>=L:
+            t=(L-acc)/max(d,1e-6); out.append((a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)); return out
+        out.append(b); acc+=d
+    return out
 def stop_stroke(p,w,nf):
-    marker(idr,p,w); ACC[0]+=nf
-    while ACC[0]>=1:
-        emit(None,p[-1]); ACC[0]-=1
+    t0=TPOS[0]; t1=t0+nf
+    while fno[0]+1<=t1:
+        fr=(fno[0]+1-t0)/nf
+        if nf>=2: fr=fr*fr*(3-2*fr)                     # pen accelerates and slows down on long strokes
+        if fno[0]>=CUT[0] or LAST[0] is None:           # only build the partial stroke on frames that are rendered
+            q=prefix(p,fr); tmp=Image.new('L',ink.size,0)
+            if len(q)>1: marker(ImageDraw.Draw(tmp),q,w)
+            emit(tmp,q[-1])
+        else: emit(None,p[-1])
+    marker(idr,p,w); TPOS[0]=t1
 for si,((p,w),nf) in enumerate(zip(strokes,lf)):
     if si in STAGE_AT: STAGES.append({'name':STAGE_AT[si],'start':round(fno[0]/FPS,2)})
     if STOP: stop_stroke(p,w,nf); continue
