@@ -134,6 +134,23 @@ def run_renderer(spec, raw, raw_sec):
         "--assets", os.path.join(ROOT, "renderer")], env=env)
 
 
+MUSIC_ROTATION = ["synthwave", "house", "jazz"]  # genres the user approved (2026-12-10)
+
+
+def music_genre(spec):
+    """spec["music_genre"] wins. Otherwise rotate by clip slot: ids look like 2026-12-10-a / -b, so
+    slot = day*2 + (a=0, b=1). Consecutive clips never share a genre and each genre returns every 3 slots."""
+    if spec.get("music_genre"):
+        return spec["music_genre"]
+    import datetime, re, zlib
+    m = re.match(r"(\d{4}-\d{2}-\d{2})-([a-z])", str(spec.get("id", "")))
+    if m:
+        slot = datetime.date.fromisoformat(m.group(1)).toordinal() * 2 + (ord(m.group(2)) - ord("a"))
+    else:
+        slot = zlib.crc32(str(spec.get("id", "")).encode())
+    return MUSIC_ROTATION[slot % len(MUSIC_ROTATION)]
+
+
 def make_audio(spec, tmp, total):
     tracks = sorted(glob.glob(os.path.join(ROOT, "music", "*.mp3")) + glob.glob(os.path.join(ROOT, "music", "*.m4a"))
                     + glob.glob(os.path.join(ROOT, "music", "*.wav")))
@@ -147,8 +164,10 @@ def make_audio(spec, tmp, total):
         pre = ["-stream_loop", "-1"]
     else:
         src = os.path.join(tmp, "gen.wav")
-        sh([sys.executable, os.path.join(ROOT, "renderer", "music.py"), src, f"{total:.2f}",
-            str(int(spec.get("render", {}).get("seed", 1)))])
+        genre = music_genre(spec)
+        print("music genre:", genre)
+        sh([sys.executable, os.path.join(ROOT, "renderer", "music_genres.py"), src, f"{total:.2f}",
+            str(int(spec.get("render", {}).get("seed", 1))), genre])
         pre = []
     sh(["ffmpeg", "-y", "-loglevel", "error", *pre, "-i", src, "-t", f"{total:.2f}",
         "-af", f"afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.2):.2f}:d=1.2,loudnorm=I=-14:TP=-1.5",

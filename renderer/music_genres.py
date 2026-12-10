@@ -240,33 +240,65 @@ def g_lofi(dur, rng, out):
     finish(main + M.get("drums"), dur, out, 1.5, crackle=0.06, rng=rng); return bpm
 
 
+def organ(notes, length):
+    t = tt(length); s = np.zeros_like(t)
+    for nn in notes:
+        fr = f(nn); s += sine(fr, t) + 0.5 * sine(2 * fr, t) + 0.3 * sine(3 * fr, t) + 0.15 * sine(4 * fr, t)
+    return s / len(notes) * env_adsr(len(t), 0.005, 0.05, 0.8, 0.03)
+
+
+def pick(rng, xs): return xs[int(rng.integers(len(xs)))]
+
+
 def g_synthwave(dur, rng, out):
-    bpm = rng.uniform(100, 112); beat = 60 / bpm; bar = 4 * beat; key = 45 + int(rng.choice([0, 2, 4, 5, -2]))
-    prog = [(0, "m"), (8, "M"), (3, "M"), (10, "M")] if rng.random() < 0.6 else [(0, "m"), (5, "m"), (8, "M"), (10, "M")]
+    """Variation axes: tempo/feel, progression, arp pattern, bass pattern, lead voice, drum pattern."""
+    feel = pick(rng, ["drive", "drive", "chill"])  # chill = slower half-time
+    bpm = rng.uniform(100, 114) if feel == "drive" else rng.uniform(84, 94)
+    beat = 60 / bpm; bar = 4 * beat; key = 45 + int(rng.choice([0, 1, 2, 4, 5, -2, -3]))
+    prog = pick(rng, [[(0, "m"), (8, "M"), (3, "M"), (10, "M")], [(0, "m"), (5, "m"), (8, "M"), (10, "M")],
+                      [(0, "m"), (10, "M"), (8, "M"), (7, "M")], [(8, "M"), (10, "M"), (0, "m"), (0, "m")],
+                      [(0, "m"), (3, "M"), (10, "M"), (5, "m")]])
     chords = [chord(key + r, q) for r, q in prog]; M = Mix(dur); nb = int(dur / bar) + 2
+    arp_kind = pick(rng, ["up", "updown", "octave", "eighths"]); bass_kind = pick(rng, ["octave8", "roll16", "pulse"])
+    lead_kind = pick(rng, ["saw", "bell", "pulse"]); pad_cut = rng.uniform(1300, 2600)
+    four = feel == "drive" and rng.random() < 0.6; lead_from = int(pick(rng, [4, 8]))
     for b in range(nb):
         st = b * bar; ch = chords[b % 4]
-        M.add(pad([n + 12 for n in ch], bar + 0.4, "saw", 1800, 0.25, 0.4), st, 0.5, 0.35)
-        for k in range(8): M.add(sub_bass(ch[0] - 12 + (12 if k % 2 else 0), beat * 0.45, "saw", 700), st + k * beat / 2, 0.5, 0.42)
-        arp = [ch[0] + 24, ch[1] + 24, ch[2] + 24, ch[1] + 24 + 12 * (b % 2)]
-        for k in range(16):
-            t = tt(beat / 4 * 0.9); nn = arp[k % 4]
-            s = lp(saw(f(nn), t), 3500 * (0.5 + 0.5 * np.sin(np.pi * b / 8) ** 2) + 600) * np.exp(-t * 10)
-            M.add(s, st + k * beat / 4, 0.35 if k % 2 else 0.65, 0.10, "arp")
+        M.add(pad([n + 12 for n in ch], bar + 0.4, "saw", pad_cut, 0.25, 0.4), st, 0.5, 0.35)
+        if bass_kind == "octave8":
+            for k in range(8): M.add(sub_bass(ch[0] - 12 + (12 if k % 2 else 0), beat * 0.45, "saw", 700), st + k * beat / 2, 0.5, 0.42)
+        elif bass_kind == "roll16":
+            for k in range(16): M.add(sub_bass(ch[0] - 12, beat * 0.22, "saw", 600), st + k * beat / 4, 0.5, 0.36 if k % 4 else 0.46)
+        else:
+            for pos, ln in ((0, 1.4), (1.5, 0.4), (2, 1.4), (3.5, 0.4)): M.add(sub_bass(ch[0] - 12, beat * ln, "saw", 800), st + pos * beat, 0.5, 0.45)
+        c = [ch[0] + 24, ch[1] + 24, ch[2] + 24]
+        pat = {"up": c + [c[1] + 12 * (b % 2)], "updown": c + [c[1]], "octave": [c[0], c[0] + 12, c[2], c[0] + 12],
+               "eighths": c + [c[0] + 12]}[arp_kind]
+        steps, div = (8, 2) if arp_kind == "eighths" else (16, 4)
+        for k in range(steps):
+            t = tt(beat / div * 0.9); nn = pat[k % len(pat)]
+            s_ = lp(saw(f(nn), t), 3500 * (0.5 + 0.5 * np.sin(np.pi * b / 8) ** 2) + 600) * np.exp(-t * 10)
+            M.add(s_, st + k * beat / div, 0.35 if k % 2 else 0.65, 0.10, "arp")
         if b >= 1:
-            for k in range(4): M.add(kick(0.8, 0.4, 48, 130), st + k * beat, 0.5, 0.75, "drums")
-            for pos in (1, 3): M.add(snare(0.45, 180, 1.2), st + pos * beat, 0.5, 0.45, "snare")
+            kicks = range(4) if four else ((0, 2.5) if feel == "chill" else (0, 2))
+            for k in kicks: M.add(kick(0.8, 0.4, 48, 130), st + k * beat, 0.5, 0.75, "drums")
+            for pos in ((2,) if feel == "chill" else (1, 3)): M.add(snare(0.45, 180, 1.2), st + pos * beat, 0.5, 0.45, "snare")
             for k in range(8): M.add(hat(0.04), st + k * beat / 2 + beat / 4, 0.6, 0.07, "drums")
-    mel = melody(rng, key + 12, MIN, chords, nb, density=0.4, lo=69, hi=86)
+    mel = melody(rng, key + 12, MIN, chords, nb, density=rng.uniform(0.3, 0.5), lo=69, hi=86)
     for s, l, n in mel:
-        if s >= 8 * 4:
-            t = tt(l * beat + 0.1); M.add(lp(pulse(f(n), t, 0.35) * 0.5 + saw(f(n + 0.07), t) * 0.5, 4000) * env_adsr(len(t), 0.01, 0.1, 0.8, 0.08), s * beat, 0.5, 0.12, "lead")
-    n = M.N; dk = duck(n, beat, 0.65)
+        if s >= lead_from * 4:
+            t = tt(l * beat + 0.1)
+            if lead_kind == "bell": v = bell(n, l * beat + 0.6) * 0.8; g = 0.14
+            else:
+                v = lp(pulse(f(n), t, 0.35) * 0.5 + saw(f(n + 0.07), t) * (0.5 if lead_kind == "saw" else 0.1), 4000) * env_adsr(len(t), 0.01, 0.1, 0.8, 0.08); g = 0.12
+            M.add(v, s * beat, 0.5, g, "lead")
+    n = M.N; dk = duck(n, beat, 0.65, 1 if four else 2)
     main = (M.get("main") + M.get("arp")) * dk
     lead = M.get("lead"); lead = lead + 0.45 * np.stack([delay(lead[0], beat * 0.75, 0.35), delay(lead[1], beat * 0.5, 0.35)])
     sn = M.get("snare"); sn = sn + 0.8 * np.stack([reverb(sn[0], 1.3), reverb(sn[1], 1.3)])
     wet = main + lead; wet = wet + 0.25 * np.stack([reverb(wet[0], 1.2), reverb(wet[1], 1.2)])
-    finish(wet + sn + M.get("drums"), dur, out, 1.6); return bpm
+    finish(wet + sn + M.get("drums"), dur, out, 1.6)
+    return f"{bpm:.0f} {feel} arp={arp_kind} bass={bass_kind} lead={lead_kind}"
 
 
 def g_chiptune(dur, rng, out):
@@ -317,29 +349,54 @@ def g_ambient(dur, rng, out):
 
 
 def g_house(dur, rng, out):
-    bpm = rng.uniform(118, 124); beat = 60 / bpm; bar = 4 * beat; key = 48 + int(rng.choice([0, 2, 3, 5, -2]))
-    prog = [(0, "m7"), (5, "m7"), (10, "7"), (3, "M7")] if rng.random() < 0.5 else [(2, "m7"), (7, "7"), (0, "M7"), (0, "M7")]
+    """Variation axes: progression, chord instrument, stab rhythm, bass pattern, lead voice, percussion."""
+    bpm = rng.uniform(116, 126); beat = 60 / bpm; bar = 4 * beat; key = 48 + int(rng.choice([0, 1, 2, 3, 5, -2, -4]))
+    prog = pick(rng, [[(0, "m7"), (5, "m7"), (10, "7"), (3, "M7")], [(2, "m7"), (7, "7"), (0, "M7"), (0, "M7")],
+                      [(0, "m9"), (0, "m9"), (8, "M7"), (10, "7")], [(5, "M7"), (7, "7"), (4, "m7"), (9, "m7")],
+                      [(0, "M7"), (9, "m7"), (2, "m7"), (7, "7")]])
     chords = [chord(key + r, q) for r, q in prog]; M = Mix(dur); nb = int(dur / bar) + 2
-    stab = [p for p in ([0.5, 1.75, 2.5, 3.25], [0.75, 1.5, 2.75, 3.5])[rng.integers(2)]]
+    stab = pick(rng, [[0.5, 1.75, 2.5, 3.25], [0.75, 1.5, 2.75, 3.5], [0.5, 1.5, 2.5, 3.5], [0, 0.75, 2.25, 3]])
+    keys_kind = pick(rng, ["saw", "organ", "piano"]); bass_kind = pick(rng, ["offbeat", "roll", "octave"])
+    lead_kind = pick(rng, ["marimba", "pluck", "bell", "none"]); perc = pick(rng, ["shaker", "rim", "none"])
     for b in range(nb):
         st = b * bar; ch = chords[b % 4]
         for pos in stab:
-            for k, v in enumerate([n + 12 for n in ch]):
-                t = tt(beat * 0.35); s = lp(saw(f(v), t) + 0.6 * pulse(f(v + 12), t, 0.5) * 0.3, 2600) * np.exp(-t * 9)
-                M.add(s, st + pos * beat, 0.35 + 0.1 * k, 0.07)
-        for k in range(4):
-            M.add(sub_bass(ch[0] - 12 + (12 if k == 3 else 0), beat * 0.4, "saw", 500), st + (k + 0.5) * beat, 0.5, 0.55)
+            vs = [n + 12 for n in ch]
+            if keys_kind == "organ": M.add(lp(organ(vs, beat * 0.4), 3500), st + pos * beat, 0.45, 0.16)
+            else:
+                for k, v in enumerate(vs):
+                    if keys_kind == "piano": sig = rhodes(v, beat * 0.6, 0.9)
+                    else: t = tt(beat * 0.35); sig = lp(saw(f(v), t) + 0.3 * pulse(f(v + 12), t, 0.5), 2600) * np.exp(-t * 9)
+                    M.add(sig, st + pos * beat, 0.35 + 0.1 * k, 0.07 if keys_kind == "saw" else 0.09)
+        r = ch[0] - 12
+        if bass_kind == "offbeat":
+            for k in range(4): M.add(sub_bass(r + (12 if k == 3 else 0), beat * 0.4, "saw", 500), st + (k + 0.5) * beat, 0.5, 0.55)
+        elif bass_kind == "roll":
+            for k in range(16):
+                if k % 4: M.add(sub_bass(r, beat * 0.2, "saw", 450), st + k * beat / 4, 0.5, 0.42)
+        else:
+            for k in range(8): M.add(sub_bass(r + (12 if k % 2 else 0), beat * 0.35, "saw", 600), st + k * beat / 2, 0.5, 0.40 if k % 2 else 0.5)
         if b >= 1:
             for k in range(4): M.add(kick(1.0, 0.35, 50, 120), st + k * beat, 0.5, 0.85, "drums")
             for pos in (1, 3): M.add(clap(), st + pos * beat, 0.5, 0.35, "drums")
             for k in range(4): M.add(hat(open_=True), st + (k + 0.5) * beat, 0.6, 0.12, "drums")
             for k in range(16): M.add(hat(0.03), st + k * beat / 4, 0.4, 0.04 if k % 2 else 0.06, "drums")
-    mel = melody(rng, key + 12, PENT_MIN, chords, nb, density=0.45, lo=72, hi=88)
-    for s, l, n in mel:
-        if s >= 8 * 4: M.add(marimba(n, l * beat + 0.3) * 0.9 + 0.3 * marimba(n + 12, l * beat + 0.3), s * beat, 0.55, 0.16)
+            if perc == "shaker":
+                for k in range(8): M.add(shaker(0.1), st + k * beat / 2, 0.7, 0.05)
+            elif perc == "rim":
+                for pos in (0.75, 2.25, 3.75): M.add(rim(), st + pos * beat, 0.3, 0.12, "drums")
+    if lead_kind != "none":
+        mel = melody(rng, key + 12, PENT_MIN, chords, nb, density=rng.uniform(0.35, 0.55), lo=72, hi=88)
+        for s, l, n in mel:
+            if s >= 8 * 4:
+                if lead_kind == "marimba": v = marimba(n, l * beat + 0.3) * 0.9 + 0.3 * marimba(n + 12, l * beat + 0.3)
+                elif lead_kind == "pluck": v = lp(pluck(n, l * beat + 0.3, 0.7, 0.994, rng), 5000) * 0.8
+                else: v = bell(n, l * beat + 0.8) * 0.7
+                M.add(v, s * beat, 0.55, 0.16)
     n = M.N; m = M.get("main") * duck(n, beat, 0.7)
     m = m + 0.2 * np.stack([reverb(m[0]), reverb(m[1])])
-    finish(m + M.get("drums"), dur, out, 1.7); return bpm
+    finish(m + M.get("drums"), dur, out, 1.7)
+    return f"{bpm:.0f} keys={keys_kind} bass={bass_kind} lead={lead_kind} perc={perc}"
 
 
 def g_marimba(dur, rng, out):
@@ -368,9 +425,9 @@ def g_marimba(dur, rng, out):
 
 
 def g_jazz(dur, rng, out, seed=1):
-    subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "music.py"), out, str(dur), str(seed)],
-                   check=True, stdout=subprocess.DEVNULL)
-    return 0
+    r = subprocess.run([sys.executable, os.path.join(os.path.dirname(os.path.abspath(__file__)), "music.py"), out, str(dur), str(seed)],
+                       check=True, capture_output=True, text=True)
+    return " ".join(r.stdout.split()[2:])
 
 
 def render(out, dur, seed=1, genre=None):
@@ -385,4 +442,4 @@ def render(out, dur, seed=1, genre=None):
 if __name__ == "__main__":
     out = sys.argv[1]; dur = float(sys.argv[2]); seed = int(sys.argv[3]) if len(sys.argv) > 3 else 1
     g = sys.argv[4] if len(sys.argv) > 4 else None
-    genre, bpm = render(out, dur, seed, g); print("ok", genre, dur, round(bpm))
+    genre, bpm = render(out, dur, seed, g); print("ok", genre, dur, bpm)
