@@ -397,6 +397,246 @@ def pat_stringfan(P):
 PATTERNS={'stringfan':pat_stringfan,'tubes':pat_tubes,'bulge':pat_bulge,'tunnel':pat_tunnel,'ripple':pat_ripple,'cubes':pat_cubes}
 
 
+# ======================= more patterns (2026-12) =======================
+CF={}          # colour hints a pattern can leave for the ink colour field: centre, sectors, rot
+def _P(c): return np.array(c,np.float32)
+def polar(cx,cy):
+    dx=XS-cx; dy=YS_-cy; return np.sqrt(dx*dx+dy*dy)+1e-6, np.arctan2(dy,dx)
+def addrun(st,pts,w,flip=False,amp=0.3,jump=30):
+    segs=[[]]                                  # split where the curve jumps (e.g. a line passing through a singular centre)
+    for p in pts:
+        if segs[-1] and math.hypot(p[0]-segs[-1][-1][0],p[1]-segs[-1][-1][1])>jump: segs.append([])
+        segs[-1].append(p)
+    for sg in segs:
+        for r_ in clip_runs(sg): st.append((tremor(r_[::-1] if flip else r_,amp),w))
+def far_r(cx,cy): return max(math.hypot(cx-x,cy-y) for x in (0,PW) for y in (0,PH))
+def centre(jx=60,jy=110): return PW/2+rng.uniform(-jx,jx), PH/2+rng.uniform(-jy,jy)
+
+def pat_spiral(P):
+    """3D swirl: N ribbed tubes twisting into a centre (log spirals)"""
+    N=int(P.get('arms',rng.integers(9,13))); k=float(P.get('twist',rng.uniform(1.1,1.7)))*rng.choice([-1,1])
+    q=float(P.get('rib_ratio',1.085)); cx,cy=centre(); R=far_r(cx,cy); r0=5.0; th0=rng.uniform(0,6.28)
+    CF.update(center=(cx,cy),sectors=N,rot=th0)
+    rr,aa=polar(cx,cy); w=2*math.pi/N
+    t=np.mod(aa-th0-k*np.log(rr/r0),w)/w
+    edge=np.abs(2*t-1)**1.6
+    lr=np.log(np.maximum(rr,r0)/r0)/math.log(q)-0.35*np.sin(np.pi*t)
+    ss=lr-np.floor(lr); rib=np.exp(-ss/0.22)
+    D=0.04+0.5*edge+0.28*np.clip(t-0.3,0,1)+0.25*rib*(0.5+0.5*edge)
+    D=np.where(rr<14,0.95,D); D=np.where(INSIDE,np.clip(D,0,0.93),0).astype(np.float32)
+    st=[]; rs=np.geomspace(3,R,900)
+    for i in range(N):
+        a0=th0+i*w; addrun(st,[(cx+r*math.cos(a0+k*math.log(r/r0)),cy+r*math.sin(a0+k*math.log(r/r0))) for r in rs],MW,i%2==1)
+    rj=16.0; j=0
+    while rj<R:
+        for i in (range(N) if j%2==0 else range(N-1,-1,-1)):
+            a0=th0+i*w+k*math.log(rj/r0); bul=0.22*rj*w
+            pts=[(cx+(rj+bul*math.sin(math.pi*u))*math.cos(a0+w*u),cy+(rj+bul*math.sin(math.pi*u))*math.sin(a0+w*u)) for u in np.linspace(0,1,max(6,int(rj*w/4)))]
+            addrun(st,pts,MW*0.7,amp=0.2)
+        rj*=q; j+=1
+    return st,D,bands(D,9),'rows'
+
+def pat_sunburst(P):
+    """a circle of rays converging on an off-centre apex (a cone/hole), rays flip colour outside the circle"""
+    N=int(P.get('rays',rng.choice([28,32,36]))); cx,cy=PW/2+rng.uniform(-25,25),PH*rng.uniform(0.42,0.55)
+    Rc=float(P.get('radius',rng.uniform(205,240))); ang=rng.uniform(0,6.28); off=float(P.get('apex',rng.uniform(0.55,0.72)))*Rc
+    ax,ay=cx+off*math.cos(ang),cy+off*math.sin(ang); rot=rng.uniform(0,2*math.pi/N); w=2*math.pi/N
+    CF.update(center=(cx,cy),sectors=N,rot=rot)
+    dx=XS-ax; dy=YS_-ay; L=np.sqrt(dx*dx+dy*dy)+1e-6; ux,uy=dx/L,dy/L
+    bx_,by_=ax-cx,ay-cy; b=bx_*ux+by_*uy; c=bx_*bx_+by_*by_-Rc*Rc; tq=-b+np.sqrt(np.maximum(b*b-c,0))
+    phi_in=np.arctan2(ay+tq*uy-cy,ax+tq*ux-cx)
+    rr,phi_out=polar(cx,cy); inside=rr<Rc
+    phi=np.where(inside,phi_in,phi_out); sec=np.floor(np.mod(phi-rot,2*math.pi)/w)
+    dark=((sec%2==0)^(~inside))
+    depth=np.where(inside,np.clip(1-L/(tq+1e-3),0,1),0)
+    D=np.where(dark,0.93,0.0)+np.where(inside&~dark,0.35*depth**2,0)
+    D=np.where(INSIDE,np.clip(D,0,0.93),0).astype(np.float32)
+    st=[]; R=far_r(cx,cy)
+    addrun(st,[(cx+Rc*math.cos(t),cy+Rc*math.sin(t)) for t in np.linspace(0,2*math.pi,260)],MW*1.2)
+    for j in range(N):
+        a=rot+j*w; ex,ey=cx+Rc*math.cos(a),cy+Rc*math.sin(a)
+        addrun(st,[(ex+(ax-ex)*u,ey+(ay-ey)*u) for u in np.linspace(0,1,30)],MW*0.85,amp=0.2)
+    for j in range(N):
+        a=rot+j*w; addrun(st,[(cx+r*math.cos(a),cy+r*math.sin(a)) for r in np.linspace(Rc,R,60)],MW*0.85,j%2==1,0.2)
+    return st,D,bands(D,9),'rows'
+
+def pat_zigzag(P):
+    """chevron vortex: zig-zag spokes, alternate stripes filled, slight twist"""
+    N=int(P.get('spokes',rng.choice([20,24,28]))); q=float(P.get('band_ratio',rng.uniform(1.17,1.24)))
+    tw=float(P.get('twist',rng.uniform(0.04,0.09)))*rng.choice([-1,1]); w=2*math.pi/N; dl=float(P.get('zig',0.55))*w
+    cx,cy=centre(); R=far_r(cx,cy); r_in=10.0; th0=rng.uniform(0,6.28)
+    CF.update(center=(cx,cy),sectors=N,rot=th0)
+    def off(lb):
+        b=np.floor(lb); f=lb-b; even=(np.mod(b,2)==0)
+        return tw*lb+dl*np.where(even,f,1-f)
+    rr,aa=polar(cx,cy); lb=np.log(np.maximum(rr,r_in)/r_in)/math.log(q)
+    sec=np.floor(np.mod(aa-th0-off(lb),2*math.pi)/w)
+    D=np.where(sec%2==0,0.93,0.0); D=np.where(rr<r_in*1.6,0.93,D)
+    D=np.where(INSIDE,D,0).astype(np.float32)
+    nb=math.log(R/r_in)/math.log(q); lbs=np.linspace(0,nb+1,int((nb+1)*14))
+    st=[]
+    for j in range(N):
+        th=th0+j*w+off(lbs); r=r_in*q**lbs
+        pts=list(zip(cx+r*np.cos(th),cy+r*np.sin(th))); addrun(st,pts,MW*0.9,j%2==1,0.2)
+    addrun(st,[(cx+r_in*1.6*math.cos(t),cy+r_in*1.6*math.sin(t)) for t in np.linspace(0,2*math.pi,30)],MW)
+    return st,D,bands(D,9),'rows'
+
+def pat_contour(P):
+    """wavy topographic rings around a centre, terraced shading (reads as a stepped hill/hole)"""
+    gap=float(P.get('gap',rng.uniform(17,22))); cx,cy=centre(80,140); R=far_r(cx,cy); r_in=gap*1.2
+    H=[(n,rng.uniform(0.035,0.09)*(3/n)**0.3,rng.uniform(0,6.28),rng.uniform(-0.12,0.12)) for n in (2,3,5,7)]
+    CF.update(center=(cx,cy))
+    def wob(th,k): return sum(a*np.minimum(1,k/6)*np.sin(n*th+ph+k*dr) for n,a,ph,dr in H)
+    rr,aa=polar(cx,cy); kk=(rr-r_in)/gap
+    for _ in range(8): kk=(rr/(1+wob(aa,np.maximum(kk,0)))-r_in)/gap
+    f=kk-np.floor(kk); alt=(np.floor(kk)%2==0)
+    lit=0.5+0.5*np.cos(aa-math.radians(-130))
+    D=np.where(alt,0.25+0.6*(1-f)**1.5*(1.2-0.6*lit),0.02+0.25*(1-f)**2*(1.2-0.6*lit))
+    D=np.where(kk<0,0.9,D); D=np.where(INSIDE,np.clip(D,0,0.93),0).astype(np.float32)
+    st=[]; K=int((R-r_in)/gap*1.15)+2
+    for k in range(K):
+        th=np.linspace(0,2*math.pi,max(40,int((r_in+k*gap)*0.6))); r=(r_in+k*gap)*(1+wob(th,k))
+        addrun(st,list(zip(cx+r*np.cos(th),cy+r*np.sin(th))),MW*0.9,k%2==1)
+    return st,D,bands(D,9),'rows'
+
+def pat_coils(P):
+    """springs radiating from a centre: rings shrinking toward the middle, black gaps between"""
+    K=int(P.get('rays',rng.integers(12,17))); q=float(P.get('ring_ratio',rng.uniform(1.11,1.15))); w=2*math.pi/K
+    cx,cy=centre(40,90); R=far_r(cx,cy); th0=rng.uniform(0,6.28); rs=24.0
+    CF.update(center=(cx,cy),sectors=K,rot=th0-w/2)
+    hw=math.asin(0.86*math.sin(math.pi/K))
+    rr,aa=polar(cx,cy); da=np.mod(aa-th0+w/2,w)-w/2; e=np.abs(da)/hw; tube=e<1
+    jj=np.round(np.log(np.maximum(rr,rs)/rs)/math.log(q)); rc=rs*q**jj
+    a_=rc*math.sin(hw); b_=0.36*a_
+    along=rr*np.cos(da)-rc; perp=rr*np.sin(da); d=np.sqrt((along/b_)**2+(perp/a_)**2)
+    D=np.where(tube,0.04+0.5*e**2.2+np.where(d<0.55,0.35+0.3*(1-d/0.55),0),0.93)
+    D=np.where(rr<rs*0.8,0.93,D); D=np.where(INSIDE,np.clip(D,0,0.93),0).astype(np.float32)
+    st=[]
+    for i in range(K):
+        a0=th0+i*w; ux,uy=math.cos(a0),math.sin(a0); vx,vy=-uy,ux; r=rs
+        while r<R+20:
+            A=r*math.sin(hw); B=0.36*A; ex,ey=cx+r*ux,cy+r*uy
+            for sc,wd in ((1.0,MW*0.8),(0.55,MW*0.6)):
+                pts=[(ex+sc*(B*math.cos(t)*ux+A*math.sin(t)*vx),ey+sc*(B*math.cos(t)*uy+A*math.sin(t)*vy)) for t in np.linspace(0,2*math.pi,max(14,int(A*0.7)))]
+                addrun(st,pts,wd,amp=0.15)
+            r*=q
+    addrun(st,[(cx+rs*0.8*math.cos(t),cy+rs*0.8*math.sin(t)) for t in np.linspace(0,2*math.pi,30)],MW)
+    return st,D,bands(D,9),'rows'
+
+def pat_well(P):
+    """a square grid sucked into a swirling black hole"""
+    g=float(P.get('cell',rng.uniform(34,42))); cx,cy=centre(60,120)
+    s=float(P.get('pull',0.62)); L=float(P.get('reach',rng.uniform(150,200))); tw=float(P.get('swirl',rng.uniform(0.8,1.4)))*rng.choice([-1,1]); h=float(P.get('hole',rng.uniform(26,36)))
+    CF.update(center=(cx,cy))
+    def fw(x,y):
+        dx,dy=x-cx,y-cy; r=math.hypot(dx,dy)+1e-6; a=math.atan2(dy,dx); e=math.exp(-r/L)
+        r2=h+r*(1-s*e); a2=a+tw*e; return (cx+r2*math.cos(a2),cy+r2*math.sin(a2))
+    rr,aa=polar(cx,cy); r0=np.maximum(rr-h,0)
+    for _ in range(14): r0=np.maximum(rr-h,0)/(1-s*np.exp(-r0/L))
+    a0=aa-tw*np.exp(-r0/L); ox=cx+r0*np.cos(a0); oy=cy+r0*np.sin(a0)
+    par=((np.floor((ox-cx)/g)+np.floor((oy-cy)/g))%2==0)
+    depth=np.exp(-np.maximum(rr-h,0)/(L*0.55))
+    D=np.where(par,0.55+0.4*depth,0.03+0.75*depth**1.4); D=np.where(rr<h,0.95,D)
+    D=np.where(INSIDE,np.clip(D,0,0.95),0).astype(np.float32)
+    st=[]; ext=max(PW,PH)
+    for j,x in enumerate(np.arange(cx-g*int(ext/g),cx+ext,g)):
+        addrun(st,[fw(x,y) for y in np.arange(-ext*0.6,PH+ext*0.6,3)],MW*0.85,j%2==1)
+    for j,y in enumerate(np.arange(cy-g*int(ext/g),cy+ext,g)):
+        addrun(st,[fw(x,y) for x in np.arange(-ext*0.6,PW+ext*0.6,3)],MW*0.85,j%2==1)
+    addrun(st,[(cx+h*math.cos(t),cy+h*math.sin(t)) for t in np.linspace(0,2*math.pi,60)],MW*1.2)
+    return st,D,bands(D,9),'rows'
+
+def pat_orbs(P):
+    """striped balls sitting in a field of flowing lines that wrap around them"""
+    n=int(P.get('orbs',rng.integers(5,9))); gap=float(P.get('gap',rng.uniform(11,14))); nb=int(P.get('stripes',rng.integers(5,8)))
+    tilt=math.radians(float(P.get('tilt',rng.uniform(20,35))))
+    O=[]
+    for _ in range(400):
+        if len(O)>=n: break
+        R=rng.uniform(48,78); x=rng.uniform(m+R+8,PW-m-R-8); y=rng.uniform(m+R+8,PH-m-R-8)
+        if all(math.hypot(x-a,y-b)>R+c+40 for a,b,c in O): O.append((x,y,R))
+    CF.update(center=(PW/2,PH/2))
+    def fw(x,y):
+        for a,b,R in O:
+            dx,dy=x-a,y-b; r=math.hypot(dx,dy)+1e-6; k=math.sqrt(r*r+(R*1.12)**2)/r; x,y=a+dx*k,b+dy*k
+        return x,y
+    st=[]; wave=rng.uniform(0,6.28)
+    for j,y in enumerate(np.arange(m-gap*4,PH-m+gap*4,gap)):
+        pts=[fw(x,y+9*math.sin(x/95+wave+y/160)) for x in np.arange(m-40,PW-m+40,3)]
+        addrun(st,pts,MW*0.55,j%2==1,0.2)
+    D=np.zeros((PH*S,PW*S),np.float32); regs=[]
+    for a,b,R in O:
+        dx=XS-a; dy=YS_-b; r2=dx*dx+dy*dy; ins_=r2<R*R
+        z=np.sqrt(np.clip(R*R-r2,0,None)); yb=(dy*math.cos(tilt)+z*math.sin(tilt))/R
+        lat=np.arcsin(np.clip(yb,-1,1)); band=np.floor((lat+math.pi/2)/(math.pi/nb))
+        lam=lamb(dx/R,dy/R,z/R)
+        sh=np.clip(1-np.sqrt((XS-a-R*0.25)**2+(YS_-b-R*0.32)**2)/(R*1.18),0,1)**0.7*(~ins_)
+        d=np.where(band%2==0,0.62+0.33*(1-lam),0.02+0.55*(1-lam)**1.6)
+        D=np.where(ins_,d,np.maximum(D,0.45*sh)); regs.append((ins_|(sh>0.02))&INSIDE)
+        addrun(st,[(a+R*math.cos(t),b+R*math.sin(t)) for t in np.linspace(0,2*math.pi,120)],MW*1.05)
+        for k in range(1,nb):
+            be=-math.pi/2+k*math.pi/nb; pts=[]
+            for t in np.linspace(0,math.pi,40):      # front half of each latitude circle
+                X=R*math.cos(be)*math.cos(t); Yb=R*math.sin(be); Z=R*math.cos(be)*math.sin(t)
+                yv=Yb*math.cos(tilt)-Z*math.sin(tilt); zv=Yb*math.sin(tilt)+Z*math.cos(tilt)
+                if zv>=0: pts.append((a+X,b+yv))
+            if len(pts)>2: addrun(st,pts,MW*0.8,k%2==1,0.15)
+    D=np.where(INSIDE,np.clip(D,0,0.93),0).astype(np.float32)
+    return st,D,regs,'rows'
+
+def pat_umbrella(P):
+    """a fan of wedges from a low apex with a scalloped rim; each wedge filled with string-art lines"""
+    N=int(P.get('wedges',rng.integers(9,13))); L=int(P.get('lines',rng.integers(9,13)))
+    ax,ay=PW/2+rng.uniform(-15,15),PH*rng.uniform(0.7,0.74); R=float(P.get('radius',rng.uniform(470,520)))
+    a_lo,a_hi=math.radians(-185),math.radians(5); w=(a_hi-a_lo)/N
+    CF.update(center=(ax,ay),sectors=N,rot=a_lo,span=a_hi-a_lo)
+    rim=lambda a: (ax+R*math.cos(a),ay+R*math.sin(a))
+    st=[]
+    for i in range(N):
+        a0=a_lo+i*w; p0,p1=rim(a0),rim(a0+w); mx,my=rim(a0+w/2); dep=0.18*R*w
+        sc=[(p0[0]+(p1[0]-p0[0])*u-(mx-ax)/R*dep*math.sin(math.pi*u),p0[1]+(p1[1]-p0[1])*u-(my-ay)/R*dep*math.sin(math.pi*u)) for u in np.linspace(0,1,30)]
+        addrun(st,[(ax+(p0[0]-ax)*u,ay+(p0[1]-ay)*u) for u in np.linspace(0,1,40)],MW,i%2==1)
+        addrun(st,sc,MW)
+        for k in range(1,L):
+            q_=sc[int(k/L*29)]; addrun(st,[(ax+(q_[0]-ax)*u,ay+(q_[1]-ay)*u) for u in np.linspace(0.12,1,30)],MW*0.4,k%2==1,0.15)
+    p=rim(a_hi); addrun(st,[(ax+(p[0]-ax)*u,ay+(p[1]-ay)*u) for u in np.linspace(0,1,40)],MW)
+    addrun(st,[(ax,ay+u) for u in np.linspace(0,PH*0.2,40)],MW*1.3)    # handle
+    rr,aa=polar(ax,ay); t=np.mod(aa-a_lo,2*math.pi); sec=np.floor(t/w)
+    wedge=(t<a_hi-a_lo)&(rr<R*0.97)&(rr>R*0.1)
+    D=np.where(wedge,0.16+0.22*(rr/R)**2,0).astype(np.float32); D=np.where(INSIDE,D,0).astype(np.float32)
+    regs=[wedge&(sec==i)&INSIDE for i in range(N)]
+    return st,D,regs,'rows'
+
+PATTERNS.update(spiral=pat_spiral,sunburst=pat_sunburst,zigzag=pat_zigzag,contour=pat_contour,coils=pat_coils,well=pat_well,orbs=pat_orbs,umbrella=pat_umbrella)
+
+# ======================= ink colour =======================
+NAMED_INK={'black':(10,10,13),'blue':(28,62,190),'navy':(24,34,105),'purple':(92,48,165),'violet':(125,60,205),'red':(200,28,36),
+           'crimson':(150,18,40),'green':(18,120,62),'teal':(0,118,128),'pink':(222,50,132),'magenta':(190,30,150),'orange':(232,108,18),'brown':(105,58,30)}
+PALETTES={'rainbow':None,'sunset':[(92,48,165),(222,50,132),(240,120,40)],'ocean':[(24,34,105),(28,62,190),(0,150,170)],
+          'candy':[(222,60,150),(125,70,220),(50,130,232)],'fire':[(150,18,40),(225,60,25),(240,160,20)],'forest':[(18,80,50),(18,130,70),(120,160,30)],
+          'berry':[(80,20,120),(170,30,110),(222,50,132)]}
+def _hex(s): s=s.lstrip('#'); return tuple(int(s[i:i+2],16) for i in (0,2,4))
+def _hsv(h):
+    h=np.mod(h,1.0)[...,None]; k=np.mod(np.array([5,3,1],np.float32)+h*6,6)
+    return 255*(0.92-0.78*np.clip(np.minimum(k,4-k),0,1))       # saturated, slightly deep marker hues
+def ink_field(spec):
+    """(PH*S,PW*S,3) or (3,) colour for 'black' / 'blue' / '#1e3cbe' / 'sunset' / 'ocean:radial' / 'rainbow' / 'rainbow:rows'"""
+    name,_,mode=str(spec).lower().partition(':')
+    if name.startswith('#'): return _P(_hex(name))
+    if name in NAMED_INK: return _P(NAMED_INK[name])
+    if name not in PALETTES: print('unknown ink',spec,'-> black'); return _P(NAMED_INK['black'])
+    cx,cy=CF.get('center',(PW/2,PH/2)); rr,aa=polar(cx,cy)
+    if not mode: mode='angle' if name=='rainbow' else 'rows'
+    if mode=='angle':
+        span=CF.get('span',2*math.pi); t=np.mod(aa-CF.get('rot',0),2*math.pi)/span
+        if CF.get('sectors'): n=CF['sectors']; t=(np.floor(np.clip(t,0,0.9999)*n)+0.5)/n*(1 if span<6.2 else (n-0.0)/n)
+    elif mode=='radial': t=np.clip(rr/far_r(cx,cy),0,1)
+    else: t=np.clip((YS_+0*XS-m)/(PH-2*m),0,1)
+    if name=='rainbow': return _hsv(t*(0.83 if mode!='angle' or CF.get('span',6.3)<6.2 else 1.0)).astype(np.float32)
+    cs=np.array(PALETTES[name],np.float32); x=t*(len(cs)-1); i=np.clip(np.floor(x).astype(int),0,len(cs)-2); f=(x-i)[...,None]
+    return (cs[i]*(1-f)+cs[i+1]*f).astype(np.float32)
+
+
 # ======================= stop-motion v2 (sketchbook, rotating camera, jump cuts) =======================
 if STOP:
     MG=np.array([560,680])                                  # world margin around the paper (paper units)
@@ -463,7 +703,7 @@ if STOP:
             Fc=F if extraF is None else 1-(1-F)*(1-extraF)
             ag=np.clip(Fc+np.asarray(Image.fromarray((SM*255).astype(np.uint8)).resize((PW*S,PH*S)),np.float32)/255,0,0.95)[...,None]
             am=np.clip(lay/255*0.97,0,1)[...,None]
-            P=PAPER_S*(1-ag)+GR*ag; P=P*(1-am)+INKC*am
+            P=PAPER_S*(1-ag)+SHADEC*ag; P=P*(1-am)+INKC*am
             pim=punch(P)
         wv=world.copy(); wv.paste(pim,(bx*S,by*S)); coils(wv)
         if hand and tip is not None and len(HANDS):
@@ -497,6 +737,11 @@ if STOP:
         fno[0]+=1; b_=render_view(cam,None,False,blank=blank); LAST[0]=b_; proc.stdin.write(b_)
 # ======================= driver =======================
 strokes,D,regions,mode=PATTERNS[KIND](RP)
+INK=str(RP.get('ink','black'))
+if STOP:
+    INKC=ink_field(INK)
+    # shading follows the ink colour (marker fill) unless shade='pencil'; black ink keeps the grey pencil
+    SHADEC=GR if (str(RP.get('shade','ink'))=='pencil' or INK.lower()=='black') else (INKC*0.92+GR*0.08).astype(np.float32)
 TEXN=np.clip(TEXA/TEXA.mean(),0.35,1.7)
 SHADE=np.clip(D*TEXN,0,0.95).astype(np.float32)
 def marker(dr,pts,w):
@@ -611,4 +856,4 @@ if STOP:
     while fno[0]<TOTAL: emit_cam((C0,Z0,TH0))   # same framing as the drawing (and the hook frame) -> clean loop
 while fno[0]<TOTAL: emit(None,None)
 proc.stdin.close(); proc.wait(); print('frames',fno[0],'sec',round(fno[0]/FPS,1))
-json.dump({'stages':STAGES,'out_size':[OW,OH],'duration':round(fno[0]/FPS,2),'illusion_type':KIND,'style':STYLE,'ending':str(RP.get('ending','pullout'))},open(out+'.stages.json','w'),indent=1)
+json.dump({'stages':STAGES,'out_size':[OW,OH],'duration':round(fno[0]/FPS,2),'illusion_type':KIND,'style':STYLE,'ending':str(RP.get('ending','pullout')),'ink':INK},open(out+'.stages.json','w'),indent=1)
