@@ -118,7 +118,7 @@ proc=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_f
 grains=[rng.normal(0,2.6,(H,W,1)).astype(np.float32) for _ in range(4)]
 fno=[0]; GR=np.array([52,52,58],np.float32)
 STYLE=str(RP.get('style','stopmotion')); STOP=STYLE=='stopmotion'
-HOLDN=int(RP.get('hold_frames',3)); LAST=[None]; ZOOM=[float(RP.get('zoom',1.32)) if STOP else 1.0]; SMOOTH=[False]; JIT=[0.0,0.0,0.0]
+HOLDN=int(RP.get('hold_frames',2)); LAST=[None]; ZOOM=[float(RP.get('zoom',1.32)) if STOP else 1.0]; SMOOTH=[False]; JIT=[0.0,0.0,0.0]
 def emit(extra,tip,extraF=None):
     i=fno[0]; fno[0]+=1
     if STOP:
@@ -664,6 +664,9 @@ if STOP:
     # paper at S res
     PAPER_S=np.asarray(Image.fromarray(np.clip(paper,0,255).astype(np.uint8)).resize((PW*S,PH*S),Image.BILINEAR),np.float32)
     PAPER_S+=rw.normal(0,1.6,(PH*S,PW*S,1)).astype(np.float32)
+    _fib=np.asarray(Image.fromarray(rw.integers(0,256,(PH*S//5,PW*S//2),dtype=np.uint8)).resize((PW*S,PH*S),Image.BICUBIC),np.float32)/255-0.5
+    PAPER_S+=(_fib*5.0)[...,None]; del _fib                                  # paper fibre, visible in close-ups
+    INKT=(0.86+0.14*np.clip(LG,0,1.25)/1.25)[...,None].astype(np.float32)   # ink takes the paper tooth (not flat black)
     HOLES=[(bx+13,y) for y in np.arange(by+22,by+PH-14,23.5)]
     def punch(arr):
         im=Image.fromarray(np.clip(arr,0,255).astype(np.uint8)); d=ImageDraw.Draw(im)
@@ -695,20 +698,30 @@ if STOP:
             z=rw.uniform(1.45,2.3); c=(bx+tip[0]+rw.normal(0,40),by+tip[1]+rw.normal(0,60))
         th=math.radians(rw.choice([-38,-26,-14,-6,0,8,18,30,42])+rw.normal(0,4))
         return (c,z,th)
-    def render_view(cam,tip,hand,extra=None,extraF=None,blank=False):
+    _gy,_gx=np.mgrid[0:OH,0:OW].astype(np.float32)
+    SHB=np.exp(-(((_gx-OW)/(OW*0.55))**2+((_gy-OH)/(OH*0.42))**2)).astype(np.float32); del _gy,_gx   # soft shadow blob, bottom-right
+    LIT=[1.0,0.0]; HOFF=[0.0,0.0]
+    SHEV=[(rw.uniform(0.18,0.4),rw.uniform(1.8,2.8)),(rw.uniform(0.5,0.75),rw.uniform(1.8,2.8))]   # (start share of drawing, seconds)
+    def shadow_at(i,work):
+        for st_,dur in SHEV:
+            u=(i-st_*work)/(dur*FPS)
+            if 0<u<1:
+                a=math.sin(math.pi*u); return a,(int(-OW*0.25*a),int(-OH*0.18*a))
+        return 0,(0,0)
+    def render_view(cam,tip,hand,extra=None,extraF=None,blank=False,live=False):
         (cx,cy),z,th=cam
         if blank: pim=BLANK
         else:
             lay=np.asarray(ink,np.float32) if extra is None else np.maximum(np.asarray(ink,np.float32),np.asarray(extra,np.float32))
             Fc=F if extraF is None else 1-(1-F)*(1-extraF)
             ag=np.clip(Fc+np.asarray(Image.fromarray((SM*255).astype(np.uint8)).resize((PW*S,PH*S)),np.float32)/255,0,0.95)[...,None]
-            am=np.clip(lay/255*0.97,0,1)[...,None]
+            am=np.clip(lay/255*0.97,0,1)[...,None]*INKT
             P=PAPER_S*(1-ag)+SHADEC*ag; P=P*(1-am)+INKC*am
             pim=punch(P)
         wv=world.copy(); wv.paste(pim,(bx*S,by*S)); coils(wv)
         if hand and tip is not None and len(HANDS):
             j=pick(px0+tip[0],py0+tip[1]); him,hsh=hand_world(j); htx,hty=HANDS[j][1]
-            ox=int(round((bx+tip[0]-htx)*S)); oy=int(round((by+tip[1]-hty)*S))
+            ox=int(round((bx+tip[0]-htx+HOFF[0])*S)); oy=int(round((by+tip[1]-hty+HOFF[1])*S))
             sm_=Image.new('L',WS,0); sm_.paste(hsh,(ox+18*S,oy+26*S))
             wa=np.asarray(wv,np.float32)*(1-0.42*np.asarray(sm_,np.float32)[...,None]/255)
             wv=Image.fromarray(wa.astype(np.uint8)); wv.paste(him,(ox,oy),him)
@@ -716,24 +729,46 @@ if STOP:
         k=k/OS; a=k*ct*S; b=k*st_*S; d=-k*st_*S; e=k*ct*S
         c=cx*S-a*OW/2-b*OH/2; f_=cy*S-d*OW/2-e*OH/2
         img=wv.transform((OW,OH),Image.AFFINE,(a,b,c,d,e,f_),Image.BICUBIC)
-        fr_=np.asarray(img,np.float32)*LIGHT_O+GRAINS_O[fno[0]%4]
+        fr_=np.asarray(img,np.float32)*LIGHT_O
+        if live:                                                  # daylight drifts a little, a shadow passes now and then
+            LIT[1]=0.9*LIT[1]+rw.normal(0,0.004); fr_*=1+LIT[1]
+            a,(dx_,dy_)=shadow_at(fno[0],DRAWN[0])
+            if a>0.01: fr_*=(1-0.16*a*np.roll(np.roll(SHB,dy_,0),dx_,1))[...,None]
+        fr_+=GRAINS_O[fno[0]%4]
         return np.clip(fr_,0,255).astype(np.uint8).tobytes()
-    TH0=math.radians(float(RP.get('tilt',rw.choice([-1,1])*rw.uniform(2,4))))
+    TH0=math.radians(float(RP.get('tilt',rw.choice([-1,1])*rw.uniform(1.5,7))))
     _bw=(PW+36)*abs(math.cos(TH0))+PH*abs(math.sin(TH0))          # rotated width incl. spiral coils
     _bh=(PH+30)*abs(math.cos(TH0))+PW*abs(math.sin(TH0))
     Z0=float(RP.get('zoom',min(float(RP.get('fill',0.9))*W/_bw,0.86*H/_bh))); C0=(bx+PW/2-14,by+PH/2)
     ZC=Z0*float(RP.get('closeup',2.0))                              # ending starts this close, then pulls out
-    HANDBLK=[-1,False]
+    HANDBLK=[-1,False,0]; JS=[0.0,0.0,0.0,0.0]; CAMBLK=[-1,None,False]; DRAWN=[1]
+    CLOSE_P=float(RP.get('closeups',0.28))
     def emit(extra,tip,extraF=None):
         i=fno[0]
         if i>=CUT[0] or LAST[0] is None:
             CUT[0]=i+HOLDN
             blk=i//45
-            if blk!=HANDBLK[0]: HANDBLK[:]=[blk,(tip is not None and blk>=2 and rw.random()<0.3)]   # no hand over the hook text
-            jit=((C0[0]+rw.normal(0,0.6),C0[1]+rw.normal(0,0.6)),Z0*(1+rw.normal(0,0.002)),TH0+math.radians(rw.normal(0,0.08)))
-            LAST[0]=render_view(jit,tip,HANDBLK[1] and tip is not None,extra,extraF)
+            if blk!=HANDBLK[0]:
+                on=(tip is not None and blk>=2 and rw.random()<0.3)                # no hand over the hook text
+                HANDBLK[:]=[blk,on,3 if on and not HANDBLK[1] else 0]
+            if HANDBLK[2]>0:                                                       # hand slides in from bottom-right
+                k_=HANDBLK[2]/3; HOFF[:]=[150*k_,230*k_]; HANDBLK[2]-=1
+            else: HOFF[:]=[0.0,0.0]
+            cb=i//60                                                               # 2 s camera shots: wide, sometimes a close-up cut
+            if cb!=CAMBLK[0]:
+                close=cb>=1 and tip is not None and not CAMBLK[2] and rw.random()<CLOSE_P
+                if close:
+                    ccx=min(max(bx+tip[0]+rw.normal(0,30),bx+PW*0.3),bx+PW*0.7); ccy=min(max(by+tip[1]+rw.normal(0,40),by+PH*0.28),by+PH*0.72)
+                    CAMBLK[:]=[cb,((ccx,ccy),Z0*rw.uniform(1.6,2.1),TH0+math.radians(rw.normal(0,3))),True]
+                else: CAMBLK[:]=[cb,((C0[0],C0[1]),Z0,TH0),False]
+            for q_,sd in enumerate((0.35,0.35,0.0012,0.05)): JS[q_]=0.75*JS[q_]+rw.normal(0,sd)   # correlated drift, not white noise
+            (c_,z_,t_)=CAMBLK[1]
+            jit=((c_[0]+JS[0],c_[1]+JS[1]),z_*(1+JS[2]),t_+math.radians(JS[3]))
+            LAST[0]=render_view(jit,tip,HANDBLK[1] and tip is not None,extra,extraF,live=True)
         fno[0]+=1; proc.stdin.write(LAST[0])
     def emit_cam(cam,blank=False):
+        if LAST[0] is not None and fno[0]%HOLDN!=0:                            # ending moves on the same 15 fps beat
+            fno[0]+=1; proc.stdin.write(LAST[0]); return
         fno[0]+=1; b_=render_view(cam,None,False,blank=blank); LAST[0]=b_; proc.stdin.write(b_)
 # ======================= driver =======================
 strokes,D,regions,mode=PATTERNS[KIND](RP)
@@ -749,6 +784,16 @@ def marker(dr,pts,w):
     if len(pts)>1:
         dr.line(pts,fill=255,width=int(w*S),joint='curve')
         for p in (pts[0],pts[-1]): r=w*S/2; dr.ellipse([p[0]-r,p[1]-r,p[0]+r,p[1]+r],fill=255)
+def pmarker(dr,pts,w,L=None,ph=0.0):
+    """marker with pen pressure: lands with a small ink blob, steadies, eases off at the end, slight wobble"""
+    if len(pts)<2: return
+    L=L or plen(pts); d=0.0
+    def pw(d): return w*(0.82+0.18*min(1,d/12))*(1-0.14*max(0,min(1,(d-(L-10))/10)))*(1+0.06*math.sin(d/31+ph))
+    r=w*0.6*S; x,y=pts[0][0]*S,pts[0][1]*S; dr.ellipse([x-r,y-r,x+r,y+r],fill=255)
+    for a,b in zip(pts[:-1],pts[1:]):
+        d+=math.hypot(b[0]-a[0],b[1]-a[1]); ww=pw(d)*S
+        A=(a[0]*S,a[1]*S); B=(b[0]*S,b[1]*S); dr.line([A,B],fill=255,width=max(1,int(round(ww))))
+        r=ww/2; dr.ellipse([B[0]-r,B[1]-r,B[0]+r,B[1]+r],fill=255)
 def plen(p): return sum(math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]) for i in range(len(p)-1))
 TOTAL=int(DUR*FPS); HOLD=int(FPS*(float(RP.get('end_sec',4.0)) if STOP else 3.5))
 border=[(m,m),(PW-m,m),(PW-m,PH-m),(m,PH-m),(m,m)]
@@ -764,7 +809,14 @@ if STG:
     for gi in range(len(marks)-1):
         a_,b_=marks[gi],marks[gi+1]; cur=sum(lf[a_:b_]) or 1; want=tot*WT.get(names[gi],1/len(names))
         for t in range(a_,b_): lf[t]=lf[t]*want/cur
-shade_frames=max(60,work-int(sum(lf)))
+PZ=[0.0]*len(lf)
+if STOP and len(lf)>1:
+    tot=sum(lf); a_=0.0; sp=[]
+    for _ in lf: a_=0.97*a_+rw.normal(0,0.08); sp.append(math.exp(max(-0.4,min(0.4,a_))))   # slower and faster passages
+    jw=[0.0]+[math.hypot(strokes[i][0][0][0]-strokes[i-1][0][-1][0],strokes[i][0][0][1]-strokes[i-1][0][-1][1])**0.6 for i in range(1,len(strokes))]
+    PB=float(RP.get('pause_share',0.12))*tot; js=sum(jw) or 1
+    lf=[l*s for l,s in zip(lf,sp)]; k_=(tot-PB)/sum(lf); lf=[l*k_ for l in lf]; PZ=[PB*j/js for j in jw]
+shade_frames=max(60,work-int(sum(lf)+sum(PZ)))
 area=np.array([r.sum() for r in regions],np.float64)+1
 rf=np.maximum(12,(area/area.sum()*shade_frames).astype(int)) if regions else np.array([],int)
 if os.environ.get('PREVIEW'):
@@ -776,14 +828,32 @@ def anim_marker(pts,nf,w):
     for f in range(1,nf+1):
         k=max(2,int(len(pts)*f/nf)); tmp=Image.new('L',ink.size,0); marker(ImageDraw.Draw(tmp),pts[:k],w); emit(tmp,pts[k-1])
     marker(idr,pts,w)
-ACC=[0.0]
-def stop_stroke(p,w,nf):
-    marker(idr,p,w); ACC[0]+=nf
-    while ACC[0]>=1:
-        emit(None,p[-1]); ACC[0]-=1
+TPOS=[0.0]
+def prefix(p,f):
+    L=plen(p)*f; out=[p[0]]; acc=0.0
+    for a,b in zip(p[:-1],p[1:]):
+        d=math.hypot(b[0]-a[0],b[1]-a[1])
+        if acc+d>=L:
+            t=(L-acc)/max(d,1e-6); out.append((a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t)); return out
+        out.append(b); acc+=d
+    return out
+def stop_stroke(p,w,nf,pz=0.0,ph=0.0):
+    TPOS[0]+=pz                                          # pen lifted, moving to the next stroke: nothing new on the page
+    while fno[0]+1<=TPOS[0]: emit(None,p[0])
+    L=plen(p); t0=TPOS[0]; t1=t0+nf
+    while fno[0]+1<=t1:
+        fr=(fno[0]+1-t0)/nf
+        if nf>=2: fr=fr*fr*(3-2*fr)                     # pen accelerates and slows down on long strokes
+        if fno[0]>=CUT[0] or LAST[0] is None:           # only build the partial stroke on frames that are rendered
+            q=prefix(p,fr); tmp=Image.new('L',ink.size,0)
+            if len(q)>1: pmarker(ImageDraw.Draw(tmp),q,w,L,ph)
+            emit(tmp,q[-1])
+        else: emit(None,p[-1])
+    pmarker(idr,p,w,L,ph); TPOS[0]=t1
+if STOP: DRAWN[0]=max(1,int(sum(lf)+sum(PZ)+shade_frames))
 for si,((p,w),nf) in enumerate(zip(strokes,lf)):
     if si in STAGE_AT: STAGES.append({'name':STAGE_AT[si],'start':round(fno[0]/FPS,2)})
-    if STOP: stop_stroke(p,w,nf); continue
+    if STOP: stop_stroke(p,w,nf,PZ[si],si*1.7); continue
     # densify so the tip moves smoothly
     q=[p[0]]
     for a_,b_ in zip(p[:-1],p[1:]):
