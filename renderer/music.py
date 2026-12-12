@@ -5,7 +5,7 @@ from scipy.signal import lfilter, butter
 out=sys.argv[1]; dur=float(sys.argv[2]); seed=int(sys.argv[3]) if len(sys.argv)>3 else 1
 rng=np.random.default_rng(seed); SR=44100; N=int(SR*(dur+2))
 L=np.zeros(N); R=np.zeros(N)
-bpm=rng.uniform(84,100); beat=60/bpm; bar=4*beat; SW=2/3   # swing: off-beat at 2/3 of beat
+TEMPO=rng.choice(['ballad','medium','medium','up']); bpm={'ballad':rng.uniform(70,80),'medium':rng.uniform(84,100),'up':rng.uniform(108,120)}[TEMPO]; beat=60/bpm; bar=4*beat; SW=2/3   # swing: off-beat at 2/3 of beat
 def f(n): return 440*2**((n-69)/12)
 def add(sig,start,pan=0.5,g=1.0):
     i=int(start*SR)
@@ -20,8 +20,12 @@ KEYS=[0,3,5,-2,-4]; key=48+int(rng.choice(KEYS))
 m9=[3,7,10,14]; d13=[4,10,14,21]; M9=[4,7,11,14]; d7b9=[4,10,13,19]; m7=[3,7,10,14]
 PROGS=[[(2,m9),(7,d13),(0,M9),(9,d7b9)],       # ii V I VI
        [(0,M9),(9,m7),(2,m9),(7,d13)],         # I vi ii V
-       [(4,m7),(9,d7b9),(2,m9),(7,d13)]]       # iii VI ii V
+       [(4,m7),(9,d7b9),(2,m9),(7,d13)],       # iii VI ii V
+       [(2,[3,7,10,13]),(7,d7b9),(0,m9),(0,m9)],   # minor ii-V-i
+       [(0,M9),(0,M9),(2,m9),(7,d13)],         # I I ii V (bossa-ish)
+       [(5,M9),(4,m7),(2,m9),(7,d13)]]         # IV iii ii V
 prog=PROGS[rng.integers(len(PROGS))]
+LEAD=rng.choice(['vibes','rhodes','horn']); MEL_EVERY=int(rng.choice([1,2]))  # melody every bar-group or B-bars only
 def rhodes(note,length,vel=1.0):
     n=int(length*SR); t=np.arange(n)/SR; fr=f(note)
     idx=(1.8*vel)*np.exp(-t*3.5)+0.25
@@ -38,6 +42,13 @@ def vibes(note,length):
     n=int(length*SR); t=np.arange(n)/SR; fr=f(note)
     s=np.sin(2*np.pi*fr*t)+0.2*np.sin(2*np.pi*4*fr*t)*np.exp(-t*8)
     return s*np.exp(-t*1.6)*np.minimum(1,t/0.002)*(1+0.3*np.sin(2*np.pi*5.5*t))
+def horn(note,length):  # soft muted-trumpet-ish: filtered saw with delayed vibrato
+    n=int(length*SR); t=np.arange(n)/SR; fr=f(note)
+    vib=1+0.006*np.sin(2*np.pi*5.2*t)*np.clip((t-0.15)/0.2,0,1)
+    ph=np.cumsum(fr*vib)/SR; s=np.zeros(n)
+    for k in range(1,12): s+=np.sin(2*np.pi*k*ph)/k**1.3
+    env=np.minimum(1,t/0.05)*np.exp(-t*0.8); env[-int(0.08*SR):]*=np.linspace(1,0,int(0.08*SR))
+    return lp(s*env,1800)*0.7
 def noise(n): return rng.normal(0,1,n)
 def ride(length=0.5,acc=1.0):
     n=int(length*SR); t=np.arange(n)/SR
@@ -84,13 +95,13 @@ for b in range(nb):
         if k%2: add(brush_hit(),st+k*beat,0.45,0.10)
         else: add(kick(),st+k*beat,0.5,0.12)
     # sparse vibes melody in the 'B' bars
-    if b>=4 and (b//4)%2==1:
+    if b>=4 and (b//4)%2==1 or (MEL_EVERY==1 and b>=4 and b%4<2):
         pos=0.0
         while pos<4:
             if rng.random()<0.6:
                 nn=key+24+int(rng.choice(mel_scale))+ (root if rng.random()<0.3 else 0)
                 ln=beat*rng.choice([0.66,1.0,1.33])
-                add(vibes(nn,ln+0.4),st+pos*beat,0.6,0.10)
+                add({'vibes':vibes,'rhodes':lambda a,b_:rhodes(a,b_,0.8),'horn':horn}[LEAD](nn-(12 if LEAD=='horn' else 0),ln+0.4),st+pos*beat,0.6,{'vibes':0.10,'rhodes':0.12,'horn':0.16}[LEAD])
             pos+=rng.choice([SW,1-SW,1.0])
 # room reverb (Schroeder)
 def reverb(x):
@@ -106,4 +117,4 @@ n=len(st_); fade=np.ones(n); fi=int(1.0*SR); fo=int(3.0*SR); fade[:fi]=np.linspa
 st_*=fade[:,None]; st_=lp(st_.T,12000).T
 st_=np.tanh(st_/np.max(np.abs(st_))*1.3)/np.tanh(1.3)*0.5
 w=wave.open(out,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
-w.writeframes((st_*32767).astype(np.int16).tobytes()); w.close(); print('ok',dur,round(bpm))
+w.writeframes((st_*32767).astype(np.int16).tobytes()); w.close(); print('ok',dur,round(bpm),TEMPO,LEAD)

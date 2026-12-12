@@ -53,6 +53,8 @@ read everything from state.json and this repo. Keep light runs short. Never ment
    `learning/experiments.jsonl` as the playbook says (one clip test, one control), and commit that file.
    Write exactly 2 new ideas for TOMORROW
    (mix illusion types, 30 s (25-35), never repeat state.history) and dispatch render.yml for both right away
+   Music: leave `music_genre` out of the spec (the renderer rotates synthwave / house / jazz by clip slot,
+   see music/README.txt) unless the brief or the user asks for a genre; note the genre in the preview mail.
    (~8 min each, done overnight). Status `candidate`.
 - GitHub minutes: 2 renders/day ~ 500 min/month of the 2,000 free private-repo minutes.
 
