@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-12T17:55:03Z",
+ "updated_at": "2026-12-12T17:55:22Z",
  "agents": [
   {
    "id": "orch",
@@ -36,11 +36,11 @@
    "name": "Idea",
    "th": "นักคิดไอเดีย",
    "covers": "Content Strategist / Scriptwriter",
-   "status": "idle",
-   "days_since": 4,
-   "last_learned": "2026-12-09",
+   "status": "learning_today",
+   "days_since": 1,
+   "last_learned": "2026-12-12",
    "current_topic": "Hooks and loop endings for 30 s illusion Shorts",
-   "kb_entries": 1,
+   "kb_entries": 2,
    "kb_validated": 1,
    "experiments_open": 1,
    "experiments_done": 0,
@@ -51,12 +51,12 @@
    "name": "Renderer",
    "th": "ช่างเรนเดอร์",
    "covers": "Graphic Designer / Visual + Video Editor / Production",
-   "status": "idle",
-   "days_since": 3,
-   "last_learned": "2026-12-10",
+   "status": "learning_today",
+   "days_since": 1,
+   "last_learned": "2026-12-12",
    "current_topic": "Why pro drawing Shorts feel varied: pacing, camera, sound",
-   "kb_entries": 3,
-   "kb_validated": 2,
+   "kb_entries": 4,
+   "kb_validated": 3,
    "experiments_open": 0,
    "experiments_done": 0,
    "improvements_implemented": 1
@@ -78,8 +78,8 @@
   }
  ],
  "knowledge": {
-  "total": 18,
-  "validated": 17,
+  "total": 20,
+  "validated": 18,
   "recent": [
    {
     "date": "2026-12-12",
@@ -88,6 +88,22 @@
     "credibility": "medium",
     "status": "new",
     "source_url": "https://www.overseeros.com/blog/good-like-to-view-ratio-youtube-shorts"
+   },
+   {
+    "date": "2026-12-12",
+    "agent": "render",
+    "topic": "Cut style and cut frequency vs like intent and rewatch intent in a ~20 s short video (controlled experiment)",
+    "credibility": "medium",
+    "status": "hypothesis",
+    "source_url": "https://archives.marketing-trends-congress.com/2026/pages/PDF/paper_professor_DOST_HUANG.pdf"
+   },
+   {
+    "date": "2026-12-12",
+    "agent": "idea",
+    "topic": "Seamless loop endings: plan the end to flow into the start, match first and last frames, join the audio",
+    "credibility": "low",
+    "status": "validated",
+    "source_url": "https://vidiq.com/blog/post/double-youtube-watch-time-looping-shorts"
    },
    {
     "date": "2026-12-10",
@@ -112,22 +128,6 @@
     "credibility": "medium",
     "status": "hypothesis",
     "source_url": "https://arxiv.org/html/2410.00289v1"
-   },
-   {
-    "date": "2026-12-10",
-    "agent": "render",
-    "topic": "Pencil or drawing sounds (foley) vs music: no usable evidence found",
-    "credibility": "medium",
-    "status": "rejected",
-    "source_url": "https://shaadalam9.github.io/publications/alam2026ASMR.pdf"
-   },
-   {
-    "date": "2026-12-10",
-    "agent": "render",
-    "topic": "Shorts length: creators say under 30 s performs best (survey)",
-    "credibility": "low",
-    "status": "validated",
-    "source_url": "https://www.adobe.com/express/learn/blog/youtube-shorts-length-study"
    }
   ]
  },
@@ -138,7 +138,7 @@
    "title": "Explain-why caption",
    "status": "running",
    "metric": "like rate and comment rate at the next Analyst run; views only as context",
-   "result": "RUNNING (set by the learning run 2026-12-11; the 19:40 run of 10 Dec applied it in the spec but did not commit this file). Test clip 1/4: 2026-12-11-b stringfan, step caption 3 'Your brain reads spacing as depth', posts 12 Dec if approved. Control per this entry: the previous 2 stringfan clips without it (2026-12-09-b 'Pyramids or holes?', 2026-12-10-b 'No shading'). Note: the test clip also changes title angle (count) vs 2026-12-10-b, so compare against 2026-12-09-b first (same count angle). | 2026-12-12 18:08 BKK (analyst): test 1/4 'How many triangles? Count twice.' age 4.4 h: 902 views, like 10/902 = 1.11% [Wilson 0.60-2.03], comments 0. Control 2026-12-09-b 'Pyramids or holes?' age 52 h: 0.72% [0.35-1.49], 0 comments; 2026-12-10-b 'No shading' 1.40% [0.82-2.38], 0 comments. Ranges overlap; too early."
+   "result": "RUNNING (set by the learning run 2026-12-11; the 19:40 run of 10 Dec applied it in the spec but did not commit this file). Test clip 1/4: 2026-12-11-b stringfan, step caption 3 'Your brain reads spacing as depth', posts 12 Dec if approved. Control per this entry: the previous 2 stringfan clips without it (2026-12-09-b 'Pyramids or holes?', 2026-12-10-b 'No shading'). Note: the test clip also changes title angle (count) vs 2026-12-10-b, so compare against 2026-12-09-b first (same count angle). | 2026-12-12 18:08 BKK (analyst): test 1/4 'How many triangles? Count twice.' age 4.4 h: 902 views, like 10/902 = 1.11% [Wilson 0.60-2.03], comments 0. Control 2026-12-09-b 'Pyramids or holes?' age 52 h: 0.72% [0.35-1.49], 0 comments; 2026-12-10-b 'No shading' 1.40% [0.82-2.38], 0 comments. Ranges overlap; too early. | 2026-12-13 00:53 BKK (learning run): test 2/4 = 2026-12-13-b stringfan rainbow:rows (step 3 'Tight lines read as slopes'), posts 13 Dec if approved. Confound: it also changes the title angle (statement, no count) and ink (rainbow), so caption and title effects cannot be separated; compare each test clip with the control of the same title angle at min_n=4."
   }
  ],
  "experiments_closed": 1,
