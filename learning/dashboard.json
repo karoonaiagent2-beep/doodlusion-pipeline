@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-10T17:56:02Z",
+ "updated_at": "2026-12-12T17:55:03Z",
  "agents": [
   {
    "id": "orch",
@@ -7,7 +7,7 @@
    "th": "ผู้คุมทีม",
    "covers": "Head Agent / Creative Director + QA & Compliance",
    "status": "idle",
-   "days_since": 2,
+   "days_since": 4,
    "last_learned": "2026-12-09",
    "current_topic": "YouTube inauthentic-content policy vs our templated renderer",
    "kb_entries": 4,
@@ -23,10 +23,10 @@
    "covers": "Research Agent + Data Analyst",
    "status": "learning_today",
    "days_since": 1,
-   "last_learned": "2026-12-10",
+   "last_learned": "2026-12-12",
    "current_topic": "Metrics that survive the Shorts replay-count change",
-   "kb_entries": 5,
-   "kb_validated": 5,
+   "kb_entries": 6,
+   "kb_validated": 6,
    "experiments_open": 0,
    "experiments_done": 1,
    "improvements_implemented": 1
@@ -37,7 +37,7 @@
    "th": "นักคิดไอเดีย",
    "covers": "Content Strategist / Scriptwriter",
    "status": "idle",
-   "days_since": 2,
+   "days_since": 4,
    "last_learned": "2026-12-09",
    "current_topic": "Hooks and loop endings for 30 s illusion Shorts",
    "kb_entries": 1,
@@ -51,8 +51,8 @@
    "name": "Renderer",
    "th": "ช่างเรนเดอร์",
    "covers": "Graphic Designer / Visual + Video Editor / Production",
-   "status": "learning_today",
-   "days_since": 1,
+   "status": "idle",
+   "days_since": 3,
    "last_learned": "2026-12-10",
    "current_topic": "Why pro drawing Shorts feel varied: pacing, camera, sound",
    "kb_entries": 3,
@@ -66,8 +66,8 @@
    "name": "Publisher",
    "th": "คนโพสต์คลิป",
    "covers": "Publishing / Growth (incl. Mailer and Approval steps)",
-   "status": "learning_today",
-   "days_since": 1,
+   "status": "idle",
+   "days_since": 3,
    "last_learned": "2026-12-10",
    "current_topic": "Cross-posting hygiene for YouTube Shorts vs Facebook Reels",
    "kb_entries": 4,
@@ -78,9 +78,17 @@
   }
  ],
  "knowledge": {
-  "total": 17,
-  "validated": 16,
+  "total": 18,
+  "validated": 17,
   "recent": [
+   {
+    "date": "2026-12-12",
+    "agent": "ana",
+    "topic": "Shorts like-to-view benchmark (verifies the figure flagged in K-2026-12-10-01)",
+    "credibility": "medium",
+    "status": "new",
+    "source_url": "https://www.overseeros.com/blog/good-like-to-view-ratio-youtube-shorts"
+   },
    {
     "date": "2026-12-10",
     "agent": "ana",
@@ -120,14 +128,6 @@
     "credibility": "low",
     "status": "validated",
     "source_url": "https://www.adobe.com/express/learn/blog/youtube-shorts-length-study"
-   },
-   {
-    "date": "2026-12-09",
-    "agent": "ana",
-    "topic": "Shorts plateau around 1-2K views = seed audience tapering; no official view threshold",
-    "credibility": "medium",
-    "status": "hypothesis",
-    "source_url": "https://cut.pro/en/blog/youtube-shorts-stuck-low-views-2026"
    }
   ]
  },
@@ -138,7 +138,7 @@
    "title": "Explain-why caption",
    "status": "running",
    "metric": "like rate and comment rate at the next Analyst run; views only as context",
-   "result": "RUNNING (set by the learning run 2026-12-11; the 19:40 run of 10 Dec applied it in the spec but did not commit this file). Test clip 1/4: 2026-12-11-b stringfan, step caption 3 'Your brain reads spacing as depth', posts 12 Dec if approved. Control per this entry: the previous 2 stringfan clips without it (2026-12-09-b 'Pyramids or holes?', 2026-12-10-b 'No shading'). Note: the test clip also changes title angle (count) vs 2026-12-10-b, so compare against 2026-12-09-b first (same count angle)."
+   "result": "RUNNING (set by the learning run 2026-12-11; the 19:40 run of 10 Dec applied it in the spec but did not commit this file). Test clip 1/4: 2026-12-11-b stringfan, step caption 3 'Your brain reads spacing as depth', posts 12 Dec if approved. Control per this entry: the previous 2 stringfan clips without it (2026-12-09-b 'Pyramids or holes?', 2026-12-10-b 'No shading'). Note: the test clip also changes title angle (count) vs 2026-12-10-b, so compare against 2026-12-09-b first (same count angle). | 2026-12-12 18:08 BKK (analyst): test 1/4 'How many triangles? Count twice.' age 4.4 h: 902 views, like 10/902 = 1.11% [Wilson 0.60-2.03], comments 0. Control 2026-12-09-b 'Pyramids or holes?' age 52 h: 0.72% [0.35-1.49], 0 comments; 2026-12-10-b 'No shading' 1.40% [0.82-2.38], 0 comments. Ranges overlap; too early."
   }
  ],
  "experiments_closed": 1,
@@ -328,6 +328,34 @@
     "score": 9,
     "of": 9,
     "failed": []
+   },
+   {
+    "idea_id": "2026-12-10-a",
+    "posted": "2026-12-11",
+    "score": 9,
+    "of": 9,
+    "failed": []
+   },
+   {
+    "idea_id": "2026-12-10-b",
+    "posted": "2026-12-11",
+    "score": 9,
+    "of": 9,
+    "failed": []
+   },
+   {
+    "idea_id": "2026-12-11-a",
+    "posted": "2026-12-12",
+    "score": 9,
+    "of": 9,
+    "failed": []
+   },
+   {
+    "idea_id": "2026-12-11-b",
+    "posted": "2026-12-12",
+    "score": 9,
+    "of": 9,
+    "failed": []
    }
   ],
   "trend": [
@@ -360,6 +388,16 @@
     "date": "2026-12-10",
     "value": 100.0,
     "n": 2
+   },
+   {
+    "date": "2026-12-11",
+    "value": 100.0,
+    "n": 2
+   },
+   {
+    "date": "2026-12-12",
+    "value": 100.0,
+    "n": 2
    }
   ]
  },
@@ -367,16 +405,68 @@
   "method": "YouTube only, stats/latest.json; views/hour = views / hours since posting (older clips are naturally lower). Shorts views count every start and replay since 31 Mar 2025.",
   "clips": [
    {
+    "idea_id": "2026-12-11-b",
+    "title": "How many triangles? Count twice.",
+    "type": "stringfan",
+    "posted": "2026-12-12",
+    "views": 902,
+    "likes": 10,
+    "comments": 0,
+    "age_h": 4.4,
+    "views_per_h": 202.9,
+    "like_rate_pct": 1.11,
+    "comment_rate_pct": 0.0
+   },
+   {
+    "idea_id": "2026-12-11-a",
+    "title": "How many red balls? Count twice.",
+    "type": "orbs",
+    "posted": "2026-12-12",
+    "views": 925,
+    "likes": 1,
+    "comments": 1,
+    "age_h": 6.5,
+    "views_per_h": 143.4,
+    "like_rate_pct": 0.11,
+    "comment_rate_pct": 0.11
+   },
+   {
+    "idea_id": "2026-12-10-b",
+    "title": "No shading. So why is it dark?",
+    "type": "stringfan",
+    "posted": "2026-12-11",
+    "views": 929,
+    "likes": 13,
+    "comments": 0,
+    "age_h": 28.4,
+    "views_per_h": 32.7,
+    "like_rate_pct": 1.4,
+    "comment_rate_pct": 0.0
+   },
+   {
+    "idea_id": "2026-12-10-a",
+    "title": "How to draw 3D tubes with only lines",
+    "type": "tubes",
+    "posted": "2026-12-11",
+    "views": 1046,
+    "likes": 3,
+    "comments": 0,
+    "age_h": 30.4,
+    "views_per_h": 34.4,
+    "like_rate_pct": 0.29,
+    "comment_rate_pct": 0.0
+   },
+   {
     "idea_id": "2026-12-09-b",
     "title": "Pyramids or holes? Count each.",
     "type": "stringfan",
     "posted": "2026-12-10",
-    "views": 958,
+    "views": 966,
     "likes": 7,
     "comments": 0,
-    "age_h": 5.1,
-    "views_per_h": 188.4,
-    "like_rate_pct": 0.73,
+    "age_h": 52.4,
+    "views_per_h": 18.4,
+    "like_rate_pct": 0.72,
     "comment_rate_pct": 0.0
    },
    {
@@ -384,12 +474,12 @@
     "title": "How deep does it go?",
     "type": "tunnel",
     "posted": "2026-12-10",
-    "views": 1006,
-    "likes": 9,
+    "views": 1554,
+    "likes": 14,
     "comments": 0,
-    "age_h": 7.1,
-    "views_per_h": 141.9,
-    "like_rate_pct": 0.89,
+    "age_h": 54.4,
+    "views_per_h": 28.5,
+    "like_rate_pct": 0.9,
     "comment_rate_pct": 0.0
    },
    {
@@ -397,12 +487,12 @@
     "title": "Spot the circle. None were drawn.",
     "type": "stringfan",
     "posted": "2026-12-09",
-    "views": 972,
-    "likes": 11,
+    "views": 1023,
+    "likes": 12,
     "comments": 1,
-    "age_h": 29.1,
-    "views_per_h": 33.4,
-    "like_rate_pct": 1.13,
+    "age_h": 76.4,
+    "views_per_h": 13.4,
+    "like_rate_pct": 1.17,
     "comment_rate_pct": 0.1
    },
    {
@@ -410,12 +500,12 @@
     "title": "Only straight lines. Find the bump.",
     "type": "bulge",
     "posted": "2026-12-09",
-    "views": 1413,
-    "likes": 10,
+    "views": 1458,
+    "likes": 11,
     "comments": 0,
-    "age_h": 31.1,
-    "views_per_h": 45.4,
-    "like_rate_pct": 0.71,
+    "age_h": 78.4,
+    "views_per_h": 18.6,
+    "like_rate_pct": 0.75,
     "comment_rate_pct": 0.0
    },
    {
@@ -423,12 +513,12 @@
     "title": "How many cubes? Count twice.",
     "type": "stringfan",
     "posted": "2026-12-08",
-    "views": 1206,
+    "views": 1210,
     "likes": 9,
     "comments": 3,
-    "age_h": 53.1,
-    "views_per_h": 22.7,
-    "like_rate_pct": 0.75,
+    "age_h": 100.4,
+    "views_per_h": 12.0,
+    "like_rate_pct": 0.74,
     "comment_rate_pct": 0.25
    },
    {
@@ -436,12 +526,12 @@
     "title": "Don't fall in. It's just pencil.",
     "type": "tunnel",
     "posted": "2026-12-08",
-    "views": 1287,
+    "views": 1294,
     "likes": 22,
     "comments": 1,
-    "age_h": 55.1,
-    "views_per_h": 23.4,
-    "like_rate_pct": 1.71,
+    "age_h": 102.4,
+    "views_per_h": 12.6,
+    "like_rate_pct": 1.7,
     "comment_rate_pct": 0.08
    },
    {
@@ -449,11 +539,11 @@
     "title": "Only straight lines. Spot the curve.",
     "type": "stringfan",
     "posted": "2026-12-07",
-    "views": 1096,
+    "views": 1102,
     "likes": 9,
     "comments": 0,
-    "age_h": 79.1,
-    "views_per_h": 13.9,
+    "age_h": 126.4,
+    "views_per_h": 8.7,
     "like_rate_pct": 0.82,
     "comment_rate_pct": 0.0
    },
@@ -462,12 +552,12 @@
     "title": "Count the pyramids. Then count again.",
     "type": "stringfan",
     "posted": "2026-12-07",
-    "views": 585,
+    "views": 598,
     "likes": 8,
     "comments": 0,
-    "age_h": 82.1,
-    "views_per_h": 7.1,
-    "like_rate_pct": 1.37,
+    "age_h": 129.4,
+    "views_per_h": 4.6,
+    "like_rate_pct": 1.34,
     "comment_rate_pct": 0.0
    },
    {
@@ -475,24 +565,24 @@
     "title": "Is this paper bent? Look again.",
     "type": "bulge",
     "posted": "2026-12-06",
-    "views": 1479,
+    "views": 1494,
     "likes": 14,
     "comments": 2,
-    "age_h": 95.1,
-    "views_per_h": 15.6,
-    "like_rate_pct": 0.95,
-    "comment_rate_pct": 0.14
+    "age_h": 142.4,
+    "views_per_h": 10.5,
+    "like_rate_pct": 0.94,
+    "comment_rate_pct": 0.13
    },
    {
     "idea_id": "2026-12-06-a",
     "title": "Not one curved line on this page",
     "type": "stringfan",
     "posted": "2026-12-06",
-    "views": 1151,
+    "views": 1152,
     "likes": 6,
     "comments": 3,
-    "age_h": 101.1,
-    "views_per_h": 11.4,
+    "age_h": 148.4,
+    "views_per_h": 7.8,
     "like_rate_pct": 0.52,
     "comment_rate_pct": 0.26
    },
@@ -501,11 +591,11 @@
     "title": "3 steps to a 3D illusion with just lines",
     "type": "tubes",
     "posted": "2026-12-06",
-    "views": 1553,
+    "views": 1554,
     "likes": 18,
     "comments": 0,
-    "age_h": 106.1,
-    "views_per_h": 14.6,
+    "age_h": 153.4,
+    "views_per_h": 10.1,
     "like_rate_pct": 1.16,
     "comment_rate_pct": 0.0
    },
@@ -514,11 +604,11 @@
     "title": "Illusion #4: Try to see them flip back",
     "type": "cubes",
     "posted": "2026-12-05",
-    "views": 1552,
+    "views": 1553,
     "likes": 12,
     "comments": 0,
-    "age_h": 119.1,
-    "views_per_h": 13.0,
+    "age_h": 166.4,
+    "views_per_h": 9.3,
     "like_rate_pct": 0.77,
     "comment_rate_pct": 0.0
    },
@@ -527,11 +617,11 @@
     "title": "Straight lines. One bend. Instant 3D.",
     "type": "ripple",
     "posted": "2026-12-05",
-    "views": 1330,
+    "views": 1332,
     "likes": 7,
     "comments": 1,
-    "age_h": 122.0,
-    "views_per_h": 10.9,
+    "age_h": 169.4,
+    "views_per_h": 7.9,
     "like_rate_pct": 0.53,
     "comment_rate_pct": 0.08
    },
@@ -540,11 +630,11 @@
     "title": "A hole in my paper? Just pencil.",
     "type": "tunnel",
     "posted": "2026-12-05",
-    "views": 1372,
+    "views": 1374,
     "likes": 11,
     "comments": 1,
-    "age_h": 127.1,
-    "views_per_h": 10.8,
+    "age_h": 174.4,
+    "views_per_h": 7.9,
     "like_rate_pct": 0.8,
     "comment_rate_pct": 0.07
    },
@@ -553,11 +643,11 @@
     "title": "These lines are flat. Your brain disagrees.",
     "type": "bulge",
     "posted": "2026-12-04",
-    "views": 6374,
+    "views": 6380,
     "likes": 75,
     "comments": 2,
-    "age_h": 143.7,
-    "views_per_h": 44.4,
+    "age_h": 191.1,
+    "views_per_h": 33.4,
     "like_rate_pct": 1.18,
     "comment_rate_pct": 0.03
    }
@@ -565,37 +655,47 @@
   "vph_trend": [
    {
     "date": "2026-12-04",
-    "value": 44.4,
+    "value": 33.4,
     "n": 1
    },
    {
     "date": "2026-12-05",
-    "value": 11.57,
+    "value": 8.37,
     "n": 3
    },
    {
     "date": "2026-12-06",
-    "value": 13.87,
+    "value": 9.47,
     "n": 3
    },
    {
     "date": "2026-12-07",
-    "value": 10.5,
+    "value": 6.65,
     "n": 2
    },
    {
     "date": "2026-12-08",
-    "value": 23.05,
+    "value": 12.3,
     "n": 2
    },
    {
     "date": "2026-12-09",
-    "value": 39.4,
+    "value": 16.0,
     "n": 2
    },
    {
     "date": "2026-12-10",
-    "value": 165.15,
+    "value": 23.45,
+    "n": 2
+   },
+   {
+    "date": "2026-12-11",
+    "value": 33.55,
+    "n": 2
+   },
+   {
+    "date": "2026-12-12",
+    "value": 173.15,
     "n": 2
    }
   ],
@@ -612,33 +712,43 @@
    },
    {
     "date": "2026-12-06",
-    "value": 0.88,
+    "value": 0.87,
     "n": 3
    },
    {
     "date": "2026-12-07",
-    "value": 1.09,
+    "value": 1.08,
     "n": 2
    },
    {
     "date": "2026-12-08",
-    "value": 1.23,
+    "value": 1.22,
     "n": 2
    },
    {
     "date": "2026-12-09",
-    "value": 0.92,
+    "value": 0.96,
     "n": 2
    },
    {
     "date": "2026-12-10",
     "value": 0.81,
     "n": 2
+   },
+   {
+    "date": "2026-12-11",
+    "value": 0.84,
+    "n": 2
+   },
+   {
+    "date": "2026-12-12",
+    "value": 0.61,
+    "n": 2
    }
   ]
  },
  "reports": {
-  "latest_daily": "learning/reports/daily-2026-12-10.md",
+  "latest_daily": "learning/reports/daily-2026-12-12.md",
   "latest_weekly": null,
   "weekly_summary": []
  },
