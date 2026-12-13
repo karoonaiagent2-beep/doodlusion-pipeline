@@ -13,7 +13,7 @@ Changes only via PR.
 6. No emoji in captions (the caption font has none).
 7. `render.style` = stopmotion.
 8. YouTube title max 60 characters.
-9. 3-8 hashtags.
+9. YouTube: 3-8 hashtags. Facebook caption: max 5 hashtags and no links (Meta for Creators, K-2026-12-10-02).
 
 ## Content (M)
 10. Facts are true: nothing claims a drawing is something it is not (no "real hole", no fake process).
@@ -32,5 +32,6 @@ Changes only via PR.
 ## Compliance (M)
 18. No third-party music, characters, logos or artwork. Music is the repo's own generated jazz.
 19. Post text never says the clip is hand-drawn or "I drew": the renderer draws it (3 YouTube descriptions and 1
-    Facebook caption from 4-5 Dec say so, K-2026-12-08-06).
+    Facebook caption from 4-5 Dec say so, K-2026-12-08-06). "Pencil lines" as a style word is allowed; "I drew",
+    "hand-drawn", "my paper" and "just pencil" are not (K-2026-12-09-03).
 20. Not "emotionally manipulative" or misleading (YouTube inauthentic-content policy, K-2026-12-08-01).
