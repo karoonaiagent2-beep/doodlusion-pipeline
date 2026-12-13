@@ -1,27 +1,128 @@
 {
  "_note": "Learning roster. Maps the user's role list (2026-12-08 mission) onto the agents that actually exist. Mailer and Approval are mechanical steps of the Publisher runs (Sonnet) and have no learning mission of their own.",
  "agents": [
-  {"id": "orch", "name": "Orchestrator", "th": "ผู้คุมทีม", "covers": "Head Agent / Creative Director + QA & Compliance",
-   "focus": "YouTube inauthentic-content policy vs our templated renderer",
-   "topics": ["creative direction", "content strategy", "AI agent orchestration", "workflow optimization", "data-driven decisions", "competitor analysis", "cost and quota management", "team standards",
-              "QA: video/audio quality standards", "QA: platform and AI-content policies", "QA: copyright", "QA: visual artifact detection", "QA: brand consistency", "QA: root cause of repeat errors"]},
-  {"id": "ana", "name": "Analyst", "th": "นักวิเคราะห์", "covers": "Research Agent + Data Analyst",
-   "focus": "Metrics that survive the Shorts replay-count change",
-   "topics": ["advanced research and source verification", "fact checking and primary sources", "emerging trends and social listening", "audience insights",
-              "content analytics", "performance benchmarking", "retention curve analysis (needs YouTube Analytics access)", "statistics for small samples", "experiment design", "root cause analysis"]},
-  {"id": "idea", "name": "Idea", "th": "นักคิดไอเดีย", "covers": "Content Strategist / Scriptwriter",
-   "focus": "Hooks and loop endings for 30 s illusion Shorts",
-   "topics": ["storytelling and structure", "hook design", "curiosity gap and open loops", "pattern interrupts", "emotional engagement", "retention writing for short-form", "original angles, avoiding AI-sounding or repeated lines"]},
-  {"id": "render", "name": "Renderer", "th": "ช่างเรนเดอร์", "covers": "Graphic Designer / Visual + Video Editor / Production",
-   "focus": "Why pro drawing Shorts feel varied: pacing, camera, sound",
-   "topics": ["visual storytelling and composition", "color and typography (captions)", "thumbnail/first-frame psychology", "brand visual identity", "editing rhythm and cut timing", "camera movement", "sound design, foley, mixing", "subtitle design", "procedural/AI generation techniques for the renderer"]},
-  {"id": "pub", "name": "Publisher", "th": "คนโพสต์คลิป", "covers": "Publishing / Growth (incl. Mailer and Approval steps)",
-   "focus": "Cross-posting hygiene for YouTube Shorts vs Facebook Reels",
-   "topics": ["YouTube recommendation system (official docs first)", "Facebook Reels distribution", "titles and SEO", "posting schedule", "A/B testing limits for Shorts", "monetization policies", "community building and comments"]}
+  {
+   "id": "orch",
+   "name": "Orchestrator",
+   "th": "ผู้คุมทีม",
+   "covers": "Head Agent / Creative Director + QA & Compliance",
+   "focus": "QA gaps found this week: same title/CTA template across one day (QA 11 is per type only), QA 18 music wording out of date after PR #13",
+   "topics": [
+    "creative direction",
+    "content strategy",
+    "AI agent orchestration",
+    "workflow optimization",
+    "data-driven decisions",
+    "competitor analysis",
+    "cost and quota management",
+    "team standards",
+    "QA: video/audio quality standards",
+    "QA: platform and AI-content policies",
+    "QA: copyright",
+    "QA: visual artifact detection",
+    "QA: brand consistency",
+    "QA: root cause of repeat errors"
+   ]
+  },
+  {
+   "id": "ana",
+   "name": "Analyst",
+   "th": "นักวิเคราะห์",
+   "covers": "Research Agent + Data Analyst",
+   "focus": "Wilson + Newcombe on the scoreboard (I-2026-12-09-01) and why like rate fell from 1.22% to 0.72% this week",
+   "topics": [
+    "advanced research and source verification",
+    "fact checking and primary sources",
+    "emerging trends and social listening",
+    "audience insights",
+    "content analytics",
+    "performance benchmarking",
+    "retention curve analysis (needs YouTube Analytics access)",
+    "statistics for small samples",
+    "experiment design",
+    "root cause analysis"
+   ]
+  },
+  {
+   "id": "idea",
+   "name": "Idea",
+   "th": "นักคิดไอเดีย",
+   "covers": "Content Strategist / Scriptwriter",
+   "focus": "Hooks for the weak new types (orbs 0.26%, tubes 0.28% like rate) and title angles that are not 'count twice'",
+   "topics": [
+    "storytelling and structure",
+    "hook design",
+    "curiosity gap and open loops",
+    "pattern interrupts",
+    "emotional engagement",
+    "retention writing for short-form",
+    "original angles, avoiding AI-sounding or repeated lines"
+   ]
+  },
+  {
+   "id": "render",
+   "name": "Renderer",
+   "th": "ช่างเรนเดอร์",
+   "covers": "Graphic Designer / Visual + Video Editor / Production",
+   "focus": "Pacing: more visual change per second (step captions every ~3 s, K-2026-12-12-02) after E-2026-12-08-01 ends",
+   "topics": [
+    "visual storytelling and composition",
+    "color and typography (captions)",
+    "thumbnail/first-frame psychology",
+    "brand visual identity",
+    "editing rhythm and cut timing",
+    "camera movement",
+    "sound design, foley, mixing",
+    "subtitle design",
+    "procedural/AI generation techniques for the renderer"
+   ]
+  },
+  {
+   "id": "pub",
+   "name": "Publisher",
+   "th": "คนโพสต์คลิป",
+   "covers": "Publishing / Growth (incl. Mailer and Approval steps)",
+   "focus": "Posting time for our audience (K-2026-12-13-01 is a hypothesis) and Facebook caption hygiene",
+   "topics": [
+    "YouTube recommendation system (official docs first)",
+    "Facebook Reels distribution",
+    "titles and SEO",
+    "posting schedule",
+    "A/B testing limits for Shorts",
+    "monetization policies",
+    "community building and comments"
+   ]
+  }
  ],
  "rotation": {
   "_note": "Daily learning run: deep study for the two roles of the day (weekday of the REPORT date = yesterday, Bangkok; the task runs at 00:53). Sunday = weekly review instead (the run at 00:53 Monday).",
-  "Mon": ["idea", "render"], "Tue": ["ana", "pub"], "Wed": ["orch", "idea"], "Thu": ["render", "pub"], "Fri": ["ana", "orch"], "Sat": ["idea", "render"], "Sun": ["weekly-review"]
+  "Mon": [
+   "idea",
+   "render"
+  ],
+  "Tue": [
+   "ana",
+   "pub"
+  ],
+  "Wed": [
+   "orch",
+   "idea"
+  ],
+  "Thu": [
+   "render",
+   "pub"
+  ],
+  "Fri": [
+   "ana",
+   "orch"
+  ],
+  "Sat": [
+   "idea",
+   "render"
+  ],
+  "Sun": [
+   "weekly-review"
+  ]
  },
  "limits": [
   "ไม่มี YouTube Analytics: ไม่มี retention curve, CTR, watch time จึงยังเรียนรู้เรื่อง retention จากข้อมูลจริงไม่ได้",
