@@ -1,0 +1,38 @@
+{
+  "status": "draft - waiting for owner approval of colors, fonts and subtitle style",
+  "brand": "DOODLUSION",
+  "tagline": "Doodle Your Mind.",
+  "source": "Colors sampled from brand/logo.png (median of each color region)",
+  "colors": {
+    "primary":   { "hex": "#000000", "name": "Black",         "use": "logo disc, dark backgrounds, text outlines" },
+    "secondary": { "hex": "#FFFFFF", "name": "White",         "use": "linework, main text" },
+    "accent":    { "hex": "#FCA003", "name": "Doodle Orange", "use": "underline swoosh, sparks, highlights, English subtitle line" }
+  },
+  "fonts": {
+    "heading":     { "family": "Kanit",  "weight": 800, "style": "italic", "file": "brand/fonts/Kanit-ExtraBoldItalic.ttf", "google_fonts": true, "thai": true },
+    "body":        { "family": "Prompt", "weight": 600, "style": "normal", "file": "brand/fonts/Prompt-SemiBold.ttf",      "google_fonts": true, "thai": true },
+    "subtitle":    { "family": "Prompt", "weight": 700, "style": "normal", "file": "brand/fonts/Prompt-Bold.ttf",          "google_fonts": true, "thai": true },
+    "handwritten": { "family": "Mali",   "weight": 600, "style": "normal", "file": "brand/fonts/Mali-SemiBold.ttf",        "google_fonts": true, "thai": true }
+  },
+  "logo": {
+    "file": "brand/logo.png",
+    "position": "top-right",
+    "width_pct_of_short_side": 0.12,
+    "margin_pct": 0.03,
+    "opacity": 1.0
+  },
+  "exports": {
+    "default": ["9:16", "16:9", "4:5"],
+    "on_request": ["1:1"],
+    "sizes": { "9:16": [1080, 1920], "16:9": [1920, 1080], "4:5": [1080, 1350], "1:1": [1080, 1080] }
+  },
+  "subtitles": {
+    "layout": "two-line",
+    "line1": { "lang": "th", "font": "subtitle", "color": "#FFFFFF" },
+    "line2": { "lang": "en", "font": "body", "color": "#FCA003" },
+    "style": null,
+    "style_options": ["outline", "box", "pop"],
+    "position": "bottom",
+    "safe_margin_pct": 0.1
+  }
+}
