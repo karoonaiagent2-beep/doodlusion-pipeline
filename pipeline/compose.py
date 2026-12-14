@@ -200,15 +200,15 @@ class Clip:
 
         def snap(t):
             return self.t_draw + round((t - self.t_draw) / (2 * P)) * 2 * P
-        if steps and len(draw_st) >= len(steps):
-            starts = sorted(snap(self.t_draw + s["start"] / rev_src * (self.t_rev - self.t_draw)) for s in draw_st[:len(steps)])
-        else:
+        starts = sorted(snap(self.t_draw + s["start"] / rev_src * (self.t_rev - self.t_draw)) for s in draw_st[:len(steps)])
+        # follow the renderer's stages only when they spread over the drawing; otherwise space the steps evenly
+        if not (steps and len(starts) == len(steps) and (len(steps) == 1 or starts[-1] - self.t_draw >= 0.5 * (self.t_rev - self.t_draw))):
             w = (self.t_rev - self.t_draw) / max(1, len(steps))
             starts = [snap(self.t_draw + i * w) for i in range(len(steps))]
         starts = [max(s, self.t_draw + 2 * P) if i == 0 else s for i, s in enumerate(starts)] + [self.t_rev]
         self.subs = []
         for i, text in enumerate(steps):
-            a, b = starts[i], min(starts[i + 1], starts[i] + 12 * P) - 0.12
+            a, b = starts[i], min(starts[i + 1], starts[i] + max(12 * P, 5.5)) - 0.12
             if b - a >= 0.9:
                 self.subs.append((text, a, b))
         half = self.t_rev + REVEAL_P // 2 * P
