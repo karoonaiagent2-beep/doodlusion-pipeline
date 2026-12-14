@@ -3,14 +3,16 @@
 
 Usage: python pipeline/render_clip.py --spec idea.json --out out/clip.mp4
 
-Steps
-1. Run the doodle renderer (renderer/render.py): 1080x1920 stop-motion drawing that ends with a
-   close-up pulling out to the same framing it was drawn in.
-2. Hook: open on the FINISHED drawing for HOOK_SEC (slow push-in), then cut to the blank page and draw.
-   The last frame equals the first frame, so the clip loops cleanly.
-3. Burn in captions (Montserrat Black, inside the Reels/Shorts/TikTok safe zone, pop-in).
+Design (owner-approved 2026-12-14, see pipeline/compose.py):
+1. Music first: an original track from renderer/music_genres.py; its exact BPM sets the edit grid.
+2. Run the doodle renderer (renderer/render.py): 1080x1920 stop-motion drawing that ends on a reveal.
+3. Compose on the beat grid: kinetic English hook over the finished drawing, drawing with a framing change
+   every 2 pulses (wide / ink-following close-up), English box subtitles, reveal, end card (logo, tagline,
+   follow line) that fades back to the first frame so the clip loops. Brand from brand/brand.json.
 4. Outputs, next to --out:
-   <id>.mp4          master, 1080x1920 H.264 high bitrate (direct YouTube / Facebook upload)
+   <id>.mp4          master 9:16, 1080x1920 H.264 high bitrate (direct YouTube / Facebook upload)
+   <id>_16x9.mp4     1920x1080
+   <id>_4x5.mp4      1080x1350
    <id>_make.mp4     <= MAX_BYTES 720x1280 copy for the Make free plan (5 MB) fallback
    <id>_preview.mp4  ~1.9 MB 432x768 for the approval email
    <id>.jpg          poster frame
@@ -19,13 +21,10 @@ import argparse, glob, json, os, random, shutil, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MAX_BYTES = int(os.environ.get("MAX_BYTES", 4_600_000))
-FONT_DIR = os.path.join(ROOT, "renderer", "fonts")
-FONT = os.environ.get("CAPTION_FONT", "Montserrat Black")
-HOOK_SEC = float(os.environ.get("HOOK_SEC", 1.0))
 MIN_SEC, MAX_SEC, DEFAULT_SEC = 20.0, 45.0, 30.0
-OW, OH = 1080, 1920
-# vertical safe band (fraction of height) clear of the platforms' top bar and bottom caption/username area
-SAFE_TOP, SAFE_BOTTOM = 0.14, 0.74
+DEFAULT_BPM = 120.0   # tracks from music/ have no known tempo: the grid then runs at 120 BPM
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import compose  # noqa: E402
 
 
 def sh(cmd, **kw):
@@ -51,74 +50,6 @@ def ts(t):
     t = max(0.0, t)
     h = int(t // 3600); m = int(t % 3600 // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
-
-
-POP = r"\fscx72\fscy72\t(0,130,\fscx108\fscy108)\t(130,230,\fscx100\fscy100)"
-
-
-def tags(c, total):
-    # frame 0 and the last frame must show the text fully (thumbnail, loop point): no pop/fade there
-    fin = 0 if c["start"] <= 0.05 else 120
-    fout = 0 if c["end"] >= total - 0.05 else 160
-    return "{" + f"\\fad({fin},{fout})" + (POP if fin else "") + "}"
-
-
-def write_ass(captions, path, total, w=OW, h=OH):
-    top = int(h * SAFE_TOP) + 20
-    bottom = int(h * (1 - SAFE_BOTTOM))
-    side = int(w * 0.13)          # keeps clear of the right-hand like/comment/share column
-    head = f"""[Script Info]
-ScriptType: v4.00+
-PlayResX: {w}
-PlayResY: {h}
-WrapStyle: 0
-ScaledBorderAndShadow: yes
-
-[V4+ Styles]
-Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Cap,{FONT},76,&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,7,3,2,{side},{side},{bottom},1
-Style: Hook,{FONT},98,&H0000E6FF,&H00FFFFFF,&H00000000,&H64000000,0,0,0,0,100,100,0,0,1,9,4,8,{side},{side},{top},1
-
-[Events]
-Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-"""
-    lines = []
-    for c in captions:
-        if c["end"] - c["start"] < 0.4:
-            continue
-        style = "Hook" if c.get("style") == "hook" else "Cap"
-        text = c["text"].replace("\n", "\\N")
-        lines.append(f"Dialogue: 0,{ts(c['start'])},{ts(c['end'])},{style},,0,0,0,,{tags(c, total)}{text}")
-    open(path, "w", encoding="utf-8").write(head + "\n".join(lines) + "\n")
-
-
-def plan_captions(captions, stages, raw_dur, hook):
-    """Place captions on the final timeline (hook still + drawing).
-    Order convention: [hook, step..., reveal-hook, cta]."""
-    total = hook + raw_dur
-    caps = [dict(c) for c in captions]
-    if len(caps) < 3:
-        for c in caps:
-            c["start"] += hook; c["end"] = min(total, c["end"] + hook)
-        return caps
-    hook_c, steps, (rv, cta) = caps[0], caps[1:-2], caps[-2:]
-    draw = [x for x in stages if x["name"] != "reveal"]
-    reveal = next((x["start"] for x in stages if x["name"] == "reveal"), raw_dur - 4)
-    hook_c.update(start=0.0, end=round(hook + 1.8, 2))
-    bounds = [x["start"] for x in draw] + [reveal]
-    if steps:
-        if bounds and len(steps) <= len(bounds) - 1:
-            slots = [(bounds[i], bounds[i + 1]) for i in range(len(steps))]
-        else:
-            w = reveal / len(steps)
-            slots = [(i * w, (i + 1) * w) for i in range(len(steps))]
-        for c, (a, b) in zip(steps, slots):
-            a = max(a + hook, hook_c["end"] + 0.2)
-            c.update(start=round(a + 0.2, 2), end=round(min(b + hook - 0.2, a + 4.5), 2))
-    rv.update(start=round(reveal + hook + 0.3, 2), end=round(total, 2), style="hook")
-    cta.update(start=round(max(rv["start"] + 0.8, total - 2.6), 2), end=round(total, 2))
-    cta.pop("style", None)
-    return [hook_c] + steps + [rv, cta]
 
 
 def run_renderer(spec, raw, raw_sec):
@@ -151,26 +82,32 @@ def music_genre(spec):
     return MUSIC_ROTATION[slot % len(MUSIC_ROTATION)]
 
 
-def make_audio(spec, tmp, total):
+def make_music(spec, tmp, length):
+    """-> (source wav/mp3 or None, bpm). Generated tracks report their exact tempo; beat 1 is at 0 s."""
+    if not spec.get("music", True):
+        return None, DEFAULT_BPM
     tracks = sorted(glob.glob(os.path.join(ROOT, "music", "*.mp3")) + glob.glob(os.path.join(ROOT, "music", "*.m4a"))
                     + glob.glob(os.path.join(ROOT, "music", "*.wav")))
-    if not spec.get("music", True):
-        return None
-    out = os.path.join(tmp, "music.wav")
     if tracks:
         pick = random.Random(str(spec.get("id"))).choice(tracks)
-        print("music track:", os.path.basename(pick))
-        src = pick
-        pre = ["-stream_loop", "-1"]
-    else:
-        src = os.path.join(tmp, "gen.wav")
-        genre = music_genre(spec)
-        print("music genre:", genre)
-        sh([sys.executable, os.path.join(ROOT, "renderer", "music_genres.py"), src, f"{total:.2f}",
-            str(int(spec.get("render", {}).get("seed", 1))), genre])
-        pre = []
-    sh(["ffmpeg", "-y", "-loglevel", "error", *pre, "-i", src, "-t", f"{total:.2f}",
-        "-af", f"afade=t=in:d=0.3,afade=t=out:st={max(0, total - 1.2):.2f}:d=1.2,loudnorm=I=-14:TP=-1.5",
+        print("music track:", os.path.basename(pick), "(tempo unknown, grid at", DEFAULT_BPM, "BPM)")
+        return pick, DEFAULT_BPM
+    sys.path.insert(0, os.path.join(ROOT, "renderer"))
+    import music_genres
+    src = os.path.join(tmp, "gen.wav")
+    genre = music_genre(spec)
+    _, info = music_genres.render(src, length, int(spec.get("render", {}).get("seed", 1)), genre)
+    bpm = float(str(info).split()[0])
+    print(f"music genre: {genre}, {bpm:.3f} BPM ({info})")
+    return src, bpm
+
+
+def finish_audio(src, tmp, total):
+    if not src:
+        return None
+    out = os.path.join(tmp, "music.wav")
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", src, "-t", f"{total:.3f}",
+        "-af", f"afade=t=in:d=0.03,afade=t=out:st={max(0, total - 0.6):.3f}:d=0.6,loudnorm=I=-14:TP=-1.5",
         "-ar", "48000", "-ac", "2", out])
     return out
 
@@ -180,54 +117,36 @@ def main():
     ap.add_argument("--spec", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--raw", help="skip rendering and use this existing raw clip (for tests)")
+    ap.add_argument("--stills", help="comma-separated times: write PNG stills of every ratio and stop (for checks)")
     a = ap.parse_args()
     spec = json.load(open(a.spec, encoding="utf-8"))
     target = float(spec.get("duration_sec", DEFAULT_SEC))
     target = max(MIN_SEC, min(MAX_SEC, target))
-    hook = HOOK_SEC if spec.get("hook_first", True) else 0.0
 
     tmp = tempfile.mkdtemp(prefix="clip_")
+    src, bpm = make_music(spec, tmp, target + 8)
+    pulse, draw_p = compose.plan(bpm, target)
     raw = a.raw or os.path.join(tmp, "raw.mp4")
     if not a.raw:
-        run_renderer(spec, raw, target - hook)
-    d = duration(raw)
-    total = d + hook
-    st_path = raw + ".stages.json"
-    stages = json.load(open(st_path)).get("stages", []) if os.path.exists(st_path) else []
-    print(f"raw {d:.1f}s + hook {hook:.1f}s = {total:.1f}s; stages {[(x['name'], x['start']) for x in stages]}")
-
-    ass = os.path.join(tmp, "cap.ass")
-    write_ass(plan_captions(spec.get("captions", []), stages, d, hook), ass, total)
-    shutil.copy(ass, os.path.splitext(a.out)[0] + ".ass") if os.environ.get("KEEP_ASS") else None
-
-    # finished drawing = last raw frame (the renderer ends on the drawing framing)
-    last = os.path.join(tmp, "last.png")
-    sh(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.2", "-i", raw, "-update", "1", "-frames:v", "1", last])
-    nh = max(1, int(round(hook * 30)))
-    scale = f"scale={OW}:{OH}:flags=lanczos,setsar=1"
-    if hook > 0:
-        fc = (f"[1:v]{scale},zoompan=z='1.0+0.035*on/{nh}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-              f":d={nh}:s={OW}x{OH}:fps=30,trim=end_frame={nh},setpts=PTS-STARTPTS[h];"
-              f"[0:v]{scale},fps=30,setpts=PTS-STARTPTS[r];[h][r]concat=n=2:v=1:a=0[c];")
-        inputs = ["-i", raw, "-loop", "1", "-framerate", "30", "-i", last]
-    else:
-        fc = f"[0:v]{scale},fps=30[c];"
-        inputs = ["-i", raw]
-    fc += f"[c]subtitles='{ass}':fontsdir='{FONT_DIR}'[v]"
-
-    audio = make_audio(spec, tmp, total)
-    ain = ["-i", audio] if audio else []
-    amap = ["-map", f"{inputs.count('-i')}:a"] if audio else []
-    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
-    # master: 1080x1920, high quality (YouTube recommends ~8-12 Mbps for 1080p30 SDR uploads)
-    sh(["ffmpeg", "-y", "-loglevel", "error", *inputs, *ain, "-filter_complex", fc, "-map", "[v]", *amap,
-        "-c:v", "libx264", "-preset", "slow", "-crf", "18", "-maxrate", "12M", "-bufsize", "24M",
-        "-profile:v", "high", "-level", "4.2", "-pix_fmt", "yuv420p", "-r", "30", "-g", "60",
-        *(["-c:a", "aac", "-b:a", "192k", "-ar", "48000"] if audio else ["-an"]),
-        "-t", f"{total:.3f}", "-movflags", "+faststart", a.out])
-    print(f"master {a.out}: {os.path.getsize(a.out)/1e6:.1f} MB, {duration(a.out):.1f}s")
-
+        run_renderer(spec, raw, (draw_p + compose.REVEAL_P) * pulse)
+    clip = compose.Clip(raw, raw + ".stages.json", spec.get("captions", []), bpm, target)
+    total = clip.total
+    print(f"{bpm:.2f} BPM, pulse {pulse:.3f}s, cut every {2 * pulse:.2f}s; {total:.2f}s; subs "
+          f"{[(t, round(x, 2), round(y, 2)) for t, x, y in clip.subs]}")
     base = os.path.splitext(a.out)[0]
+    os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
+    if a.stills:
+        for r in compose.RATIOS:
+            for t in a.stills.split(","):
+                clip.still(r, float(t)).save(f"{base}_{r.replace(':', 'x')}_{float(t):05.2f}.png")
+        return
+    audio = finish_audio(src, tmp, total)
+    clip.render({"9:16": a.out, "16:9": base + "_16x9.mp4", "4:5": base + "_4x5.mp4"}, audio)
+    for f in (a.out, base + "_16x9.mp4", base + "_4x5.mp4"):
+        print(f"{f}: {os.path.getsize(f)/1e6:.1f} MB, {duration(f):.2f}s")
+    last = os.path.join(tmp, "last.png")
+    sh(["ffmpeg", "-y", "-loglevel", "error", "-sseof", "-0.2", "-i", a.out, "-update", "1", "-frames:v", "1", last])
+
     # Make free-plan fallback (<= 5 MB): 720x1280 two-pass
     mk = base + "_make.mp4"
     a_k = 64 if audio else 0

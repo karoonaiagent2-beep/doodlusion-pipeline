@@ -117,4 +117,4 @@ n=len(st_); fade=np.ones(n); fi=int(1.0*SR); fo=int(3.0*SR); fade[:fi]=np.linspa
 st_*=fade[:,None]; st_=lp(st_.T,12000).T
 st_=np.tanh(st_/np.max(np.abs(st_))*1.3)/np.tanh(1.3)*0.5
 w=wave.open(out,'wb'); w.setnchannels(2); w.setsampwidth(2); w.setframerate(SR)
-w.writeframes((st_*32767).astype(np.int16).tobytes()); w.close(); print('ok',dur,round(bpm),TEMPO,LEAD)
+w.writeframes((st_*32767).astype(np.int16).tobytes()); w.close(); print('ok',dur,round(bpm,4),TEMPO,LEAD)

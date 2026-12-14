@@ -122,22 +122,26 @@ across the week (about half the clips in colour), and match the captions to the 
 blue rings"). Good pairs from the samples: spiral+blue/sunset, zigzag+rainbow, contour+ocean, coils+berry:radial,
 orbs+red, umbrella+rainbow, stringfan+rainbow:rows, tunnel+candy, tubes+pink.
 
-## Clip format (since 2026-12-05, user approved the review fixes 1, 2, 4, 6)
-- `duration_sec`: 30 (allowed 25-35). Renderer output is 1080x1920; the first 1 s is the FINISHED drawing
-  (hook), then a cut to the blank page; the ending pulls out from a close-up to the same framing, so it loops.
-- Captions, in this order (times are placed automatically from the renderer's stages):
-  1. hook (style "hook"): a question or dare that matches what is on screen in second 0, max ~6 words
-     (the finished drawing is visible, so "Count the cubes" is fine now).
-  2. 2-4 step captions, 2-6 words each ("Rings shrink to one point").
-  3. reveal line (style "hook"), max ~6 words.
+## Clip format (design approved by the owner 2026-12-14; replaces the 2026-12-05 format)
+- `duration_sec`: 30 (allowed 25-35); the clip snaps to the music's beat grid, so it ends within ~1 s of it.
+- Layout (pipeline/compose.py): hook over the FINISHED drawing (4 pulses, ~2 s) -> the drawing, framing changes
+  every 2 pulses (wide / close-up on the newest ink) -> reveal (8 pulses) -> end card (logo, "Doodle Your Mind.",
+  "Follow for the next illusion"), which fades back to the first frame so the clip loops.
+- All on-screen text is ENGLISH ONLY (owner, 2026-12-14): no Thai in captions, hook or end card.
+- Captions, in this order (times are placed automatically on the beat grid):
+  1. hook (style "hook"): a question or dare that matches the finished drawing, max ~6 words. It is shown as
+     kinetic text, one line per beat; the last line/word is in the accent orange, so end on the key word
+     ("Try to see it flat", "Count the cubes").
+  2. 2-4 step captions, 2-6 words each ("Rings shrink to one point"), shown as orange box subtitles.
+  3. reveal line, max ~6 words (box subtitle).
   4. CTA that asks for a COMMENT, not a follow: "Hole or flat? Tell me below", "How many pyramids?".
-     No emoji (the caption font has none).
+     No emoji. The end card already carries the follow line.
 - `render.ending` (since 2026-12-08, user-approved variety): `pullout` | `sweep` | `orbit` | `push`. All four end on the
   same wide framing as the hook, so the loop and the zoom-out reveal stay. Give the 2 clips of a day different endings
   and never repeat the ending of the previous posted clip of the same illusion type (YouTube does not monetize
   template-made videos with little variation, learning K-2026-12-08-01). Older specs without it render as `pullout`.
 - Facebook posts drop `#shorts` (title and hashtags) automatically in publish_direct.py / publish.yml; YouTube keeps it.
-- Files in each release: `<id>.mp4` (1080p master, ~45 MB, for direct upload), `<id>_make.mp4` (<= 5 MB, Make
-  fallback), `<id>_preview.mp4` (email), `<id>.jpg`.
+- Files in each release: `<id>.mp4` (9:16 1080p master, ~45 MB, for direct upload), `<id>_16x9.mp4` and
+  `<id>_4x5.mp4` (other platform sizes), `<id>_make.mp4` (<= 5 MB, Make fallback), `<id>_preview.mp4` (email), `<id>.jpg`.
 - Publishing: publish.yml uploads the master straight to YouTube / Facebook when the API secrets exist
   (README, "Direct upload"); without them it still sends `<id>_make.mp4` through Make as before.

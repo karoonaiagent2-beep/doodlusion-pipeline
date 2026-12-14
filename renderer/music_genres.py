@@ -298,7 +298,7 @@ def g_synthwave(dur, rng, out):
     sn = M.get("snare"); sn = sn + 0.8 * np.stack([reverb(sn[0], 1.3), reverb(sn[1], 1.3)])
     wet = main + lead; wet = wet + 0.25 * np.stack([reverb(wet[0], 1.2), reverb(wet[1], 1.2)])
     finish(wet + sn + M.get("drums"), dur, out, 1.6)
-    return f"{bpm:.0f} {feel} arp={arp_kind} bass={bass_kind} lead={lead_kind}"
+    return f"{bpm:.4f} {feel} arp={arp_kind} bass={bass_kind} lead={lead_kind}"
 
 
 def g_chiptune(dur, rng, out):
@@ -396,7 +396,7 @@ def g_house(dur, rng, out):
     n = M.N; m = M.get("main") * duck(n, beat, 0.7)
     m = m + 0.2 * np.stack([reverb(m[0]), reverb(m[1])])
     finish(m + M.get("drums"), dur, out, 1.7)
-    return f"{bpm:.0f} keys={keys_kind} bass={bass_kind} lead={lead_kind} perc={perc}"
+    return f"{bpm:.4f} keys={keys_kind} bass={bass_kind} lead={lead_kind} perc={perc}"
 
 
 def g_marimba(dur, rng, out):
