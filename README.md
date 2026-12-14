@@ -3,9 +3,12 @@
 Daily 3D-illusion doodle clips, fully in the cloud (no computer needs to be on).
 
 1. A Claude scheduled task writes 2 ideas a day and emails them for approval (2 posts a day: 11:40, 13:40).
-2. `render-clip` (GitHub Actions) renders the idea: stop-motion doodle, 1080x1920, ~30 s, finished drawing as
-   the 1 s hook, close-up pull-out ending that loops, jazz, English captions in the platform safe zone.
-   Stored as a private GitHub release: master `<id>.mp4`, `<id>_make.mp4` (<= 5 MB), `<id>_preview.mp4`.
+2. `render-clip` (GitHub Actions) renders the idea in the approved design (2026-12-14, `pipeline/compose.py`):
+   stop-motion doodle, kinetic English hook over the finished drawing, cuts on the music's beat grid
+   (wide / ink-following close-up), English box subtitles, end card (logo, "Doodle Your Mind.") that fades back to the
+   first frame so it loops. Original synthesized music. Brand from `brand/brand.json`. Exported in 9:16, 16:9 and 4:5.
+   Stored as a private GitHub release: master `<id>.mp4` (9:16), `<id>_16x9.mp4`, `<id>_4x5.mp4`,
+   `<id>_make.mp4` (<= 5 MB), `<id>_preview.mp4`.
 3. Claude emails the preview with the clip attached (reply `POST`).
 4. `publish-clip` uploads the 1080p master directly to YouTube and Facebook Reels when their API secrets are
    set; otherwise it sends the 5 MB copy to the Make webhook (YouTube DOODLUSION + Facebook Reels doodlusion).

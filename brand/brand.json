@@ -90,17 +90,15 @@
     }
   },
   "subtitles": {
-    "layout": "two-line",
-    "line1": {
-      "lang": "th",
-      "font": "subtitle",
-      "color": "#FFFFFF"
-    },
-    "line2": {
-      "lang": "en",
-      "font": "body",
-      "color": "#FCA003"
-    },
+    "language": "en",
+    "layout": "one-line",
+    "lines": [
+      {
+        "lang": "en",
+        "font": "subtitle",
+        "color": "#FCA003"
+      }
+    ],
     "style": "box",
     "style_options": [
       "outline",
@@ -118,6 +116,14 @@
         16
       ],
       "one_box_per_line": true
-    }
+    },
+    "note": "English only (owner decision 2026-12-14): no Thai text on clips"
+  },
+  "clip_design": {
+    "approved": "2026-12-14",
+    "hook": "kinetic, heading font, one line per beat, last line in accent",
+    "cuts": "framing change every 2 beats (half-beat pulse under 95 BPM), wide / ink-following close-up",
+    "end_card": "logo, tagline with accent swoosh, follow line in accent; fades back to frame 0 for the loop",
+    "code": "pipeline/compose.py"
   }
 }
