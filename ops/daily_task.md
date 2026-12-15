@@ -143,5 +143,8 @@ orbs+red, umbrella+rainbow, stringfan+rainbow:rows, tunnel+candy, tubes+pink.
 - Facebook posts drop `#shorts` (title and hashtags) automatically in publish_direct.py / publish.yml; YouTube keeps it.
 - Files in each release: `<id>.mp4` (9:16 1080p master, ~45 MB, for direct upload), `<id>_16x9.mp4` and
   `<id>_4x5.mp4` (other platform sizes), `<id>_make.mp4` (<= 5 MB, Make fallback), `<id>_preview.mp4` (email), `<id>.jpg`.
+- Storage (user, 2026-12-15): once posted, publish.yml deletes `<id>.mp4`, `_16x9` and `_4x5`; cleanup.yml deletes
+  `_make` and `_preview` 3 days after posting. A posted clip's videos may therefore be gone: never re-download them.
+  `<id>.json`, `<id>.jpg` and the release notes stay. Unposted clips are never touched.
 - Publishing: publish.yml uploads the master straight to YouTube / Facebook when the API secrets exist
   (README, "Direct upload"); without them it still sends `<id>_make.mp4` through Make as before.
