@@ -9,6 +9,8 @@ Daily 3D-illusion doodle clips, fully in the cloud (no computer needs to be on).
    first frame so it loops. Original synthesized music. Brand from `brand/brand.json`. Exported in 9:16, 16:9 and 4:5.
    Stored as a private GitHub release: master `<id>.mp4` (9:16), `<id>_16x9.mp4`, `<id>_4x5.mp4`,
    `<id>_make.mp4` (<= 5 MB), `<id>_preview.mp4`.
+   After posting, `publish-clip` deletes the master, 16:9 and 4:5 files; `cleanup-posted-clips` (daily 03:20 Bangkok)
+   deletes the remaining videos 3 days after posting. The release, its notes (post ids), `<id>.json` and `<id>.jpg` stay.
 3. Claude emails the preview with the clip attached (reply `POST`).
 4. `publish-clip` uploads the 1080p master directly to YouTube and Facebook Reels when their API secrets are
    set; otherwise it sends the 5 MB copy to the Make webhook (YouTube DOODLUSION + Facebook Reels doodlusion).

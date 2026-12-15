@@ -79,3 +79,15 @@ jobs:
         env: {GH_TOKEN: "${{ github.token }}", ID: "${{ inputs.idea_id }}", ROUTE: "${{ steps.route.outputs.route }}"}
         run: |
           gh release edit "clip-$ID" -R "$GITHUB_REPOSITORY" --notes "status: posted $(date -u +%FT%TZ) via $ROUTE $(head -c 500 out/make_response.txt)"
+      - name: Delete the posted clip's large videos (saves storage)
+        # Runs only when every step above succeeded, i.e. the post went out and the release is marked posted.
+        # Deletes the 1080p master and the 16:9 / 4:5 exports. Keeps the release, its notes (post ids),
+        # <id>.json (spec + post text), <id>.jpg, <id>_make.mp4 (<= 5 MB, enough to re-post if Make fails later)
+        # and <id>_preview.mp4 (for the learning run's QA). cleanup.yml removes those last two videos after KEEP_DAYS.
+        env: {GH_TOKEN: "${{ github.token }}", ID: "${{ inputs.idea_id }}"}
+        run: |
+          for f in "$ID.mp4" "${ID}_16x9.mp4" "${ID}_4x5.mp4"; do
+            if gh release view "clip-$ID" -R "$GITHUB_REPOSITORY" --json assets --jq '.assets[].name' | grep -qxF "$f"; then
+              gh release delete-asset "clip-$ID" "$f" -R "$GITHUB_REPOSITORY" -y && echo "deleted $f"
+            fi
+          done
