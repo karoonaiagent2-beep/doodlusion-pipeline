@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-15T17:56:22Z",
+ "updated_at": "2026-12-16T09:26:16Z",
  "agents": [
   {
    "id": "orch",
@@ -29,7 +29,7 @@
    "kb_validated": 11,
    "experiments_open": 0,
    "experiments_done": 1,
-   "improvements_implemented": 1
+   "improvements_implemented": 2
   },
   {
    "id": "idea",
@@ -159,13 +159,6 @@
    "pr": null
   },
   {
-   "id": "I-2026-12-09-01",
-   "agent": "ana",
-   "title": "Analyst scoreboard shows a Wilson 95% interval for like rate and only calls a difference real when the Newcombe interval excludes 0",
-   "risk": "low",
-   "pr": "#19"
-  },
-  {
    "id": "I-2026-12-10-01",
    "agent": "orch",
    "title": "QA item 19 wording: 'pencil lines' as a style word is allowed; 'I drew', 'hand-drawn', 'my paper', 'just pencil' are not",
@@ -215,6 +208,13 @@
    "title": "Renderer variety step 1: 4 reveal camera moves (render.ending pullout/sweep/orbit/push), rotated by the evening run",
    "date": "2026-12-08",
    "pr": "#9"
+  },
+  {
+   "id": "I-2026-12-09-01",
+   "agent": "ana",
+   "title": "Analyst scoreboard shows a Wilson 95% interval for like rate and only calls a difference real when the Newcombe interval excludes 0",
+   "date": "2026-12-08",
+   "pr": "#19"
   }
  ],
  "quality": {
@@ -406,6 +406,20 @@
     "score": 9,
     "of": 9,
     "failed": []
+   },
+   {
+    "idea_id": "2026-12-16-a",
+    "posted": "2026-12-16",
+    "score": 9,
+    "of": 9,
+    "failed": []
+   },
+   {
+    "idea_id": "2026-12-16-b",
+    "posted": "2026-12-16",
+    "score": 9,
+    "of": 9,
+    "failed": []
    }
   ],
   "trend": [
@@ -461,6 +475,11 @@
    },
    {
     "date": "2026-12-15",
+    "value": 100.0,
+    "n": 2
+   },
+   {
+    "date": "2026-12-16",
     "value": 100.0,
     "n": 2
    }
