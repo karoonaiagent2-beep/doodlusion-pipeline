@@ -30,7 +30,8 @@ Changes only via PR.
 17. Music starts and ends cleanly, no clipping; no audio silence gaps.
 
 ## Compliance (M)
-18. No third-party music, characters, logos or artwork. Music is the repo's own generated jazz.
+18. No third-party music, characters, logos or artwork. Music is the repo's own procedural track (synthwave, house or jazz, rotated by slot,
+    PR #13), or a file the user put in `music/`; never a commercial or library track.
 19. Post text never says the clip is hand-drawn or "I drew": the renderer draws it (3 YouTube descriptions and 1
     Facebook caption from 4-5 Dec say so, K-2026-12-08-06).
 20. Not "emotionally manipulative" or misleading (YouTube inauthentic-content policy, K-2026-12-08-01).
