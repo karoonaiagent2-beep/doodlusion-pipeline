@@ -6,7 +6,7 @@
    "name": "Orchestrator",
    "th": "ผู้คุมทีม",
    "covers": "Head Agent / Creative Director + QA & Compliance",
-   "focus": "QA gaps found this week: same title/CTA template across one day (QA 11 is per type only), QA 18 music wording out of date after PR #13",
+   "focus": "Get PR #15 (QA 9/19) and PR #20 (QA 18) decided so repeat wording errors stop; same CTA template across one day (QA 11 is per type only)",
    "topics": [
     "creative direction",
     "content strategy",
@@ -48,7 +48,7 @@
    "name": "Idea",
    "th": "นักคิดไอเดีย",
    "covers": "Content Strategist / Scriptwriter",
-   "focus": "Hooks for the weak new types (orbs 0.26%, tubes 0.28% like rate) and title angles that are not 'count twice'",
+   "focus": "Hooks for the weak types (orbs, tubes) and informative statement or number titles instead of yes/no questions (K-2026-12-16-04); never \"just pencil\"",
    "topics": [
     "storytelling and structure",
     "hook design",

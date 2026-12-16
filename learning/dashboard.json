@@ -1,17 +1,17 @@
 {
- "updated_at": "2026-12-16T09:26:16Z",
+ "updated_at": "2026-12-16T17:56:12Z",
  "agents": [
   {
    "id": "orch",
    "name": "Orchestrator",
    "th": "ผู้คุมทีม",
    "covers": "Head Agent / Creative Director + QA & Compliance",
-   "status": "idle",
-   "days_since": 7,
-   "last_learned": "2026-12-09",
-   "current_topic": "QA gaps found this week: same title/CTA template across one day (QA 11 is per type only), QA 18 music wording out of date after PR #13",
-   "kb_entries": 4,
-   "kb_validated": 4,
+   "status": "learning_today",
+   "days_since": 1,
+   "last_learned": "2026-12-16",
+   "current_topic": "Get PR #15 (QA 9/19) and PR #20 (QA 18) decided so repeat wording errors stop; same CTA template across one day (QA 11 is per type only)",
+   "kb_entries": 6,
+   "kb_validated": 6,
    "experiments_open": 0,
    "experiments_done": 0,
    "improvements_implemented": 2
@@ -21,8 +21,8 @@
    "name": "Analyst",
    "th": "นักวิเคราะห์",
    "covers": "Research Agent + Data Analyst",
-   "status": "learning_today",
-   "days_since": 1,
+   "status": "idle",
+   "days_since": 2,
    "last_learned": "2026-12-15",
    "current_topic": "Wilson + Newcombe on the scoreboard (I-2026-12-09-01) and why like rate fell from 1.22% to 0.72% this week",
    "kb_entries": 11,
@@ -36,14 +36,14 @@
    "name": "Idea",
    "th": "นักคิดไอเดีย",
    "covers": "Content Strategist / Scriptwriter",
-   "status": "idle",
-   "days_since": 2,
-   "last_learned": "2026-12-14",
-   "current_topic": "Hooks for the weak new types (orbs 0.26%, tubes 0.28% like rate) and title angles that are not 'count twice'",
-   "kb_entries": 3,
-   "kb_validated": 1,
-   "experiments_open": 2,
-   "experiments_done": 0,
+   "status": "learning_today",
+   "days_since": 1,
+   "last_learned": "2026-12-16",
+   "current_topic": "Hooks for the weak types (orbs, tubes) and informative statement or number titles instead of yes/no questions (K-2026-12-16-04); never \"just pencil\"",
+   "kb_entries": 4,
+   "kb_validated": 2,
+   "experiments_open": 1,
+   "experiments_done": 1,
    "improvements_implemented": 0
   },
   {
@@ -52,7 +52,7 @@
    "th": "ช่างเรนเดอร์",
    "covers": "Graphic Designer / Visual + Video Editor / Production",
    "status": "idle",
-   "days_since": 2,
+   "days_since": 3,
    "last_learned": "2026-12-14",
    "current_topic": "Pacing: more visual change per second (step captions every ~3 s, K-2026-12-12-02) after E-2026-12-08-01 ends",
    "kb_entries": 5,
@@ -66,8 +66,8 @@
    "name": "Publisher",
    "th": "คนโพสต์คลิป",
    "covers": "Publishing / Growth (incl. Mailer and Approval steps)",
-   "status": "learning_today",
-   "days_since": 1,
+   "status": "idle",
+   "days_since": 2,
    "last_learned": "2026-12-15",
    "current_topic": "Posting time for our audience (K-2026-12-13-01 is a hypothesis) and Facebook caption hygiene",
    "kb_entries": 5,
@@ -78,9 +78,33 @@
   }
  ],
  "knowledge": {
-  "total": 28,
-  "validated": 25,
+  "total": 31,
+  "validated": 28,
   "recent": [
+   {
+    "date": "2026-12-16",
+    "agent": "orch",
+    "topic": "QA: YouTube auto-labels realistic AI video; animated or clearly unrealistic content keeps the disclosure only in the description",
+    "credibility": "medium",
+    "status": "validated",
+    "source_url": "https://www.musicbusinessworldwide.com/youtube-will-now-automatically-detect-and-label-ai-videos/"
+   },
+   {
+    "date": "2026-12-16",
+    "agent": "idea",
+    "topic": "Question titles reduce engagement vs statement titles (large archival + A/B study); our own titles show no like-rate gap",
+    "credibility": "high",
+    "status": "hypothesis",
+    "source_url": "https://www.gsb.stanford.edu/index%2ephp/faculty-research/publications/titles-framed-questions-reduce-reader-engagement"
+   },
+   {
+    "date": "2026-12-16",
+    "agent": "orch",
+    "topic": "QA root cause: the 'just pencil' wording repeats because the rule sits in an unmerged PR and the Analyst brief recommends the pattern",
+    "credibility": "high",
+    "status": "validated",
+    "source_url": "repo: pipeline/ideas/2026-12-16-a.json"
+   },
    {
     "date": "2026-12-15",
     "agent": "pub",
@@ -104,42 +128,10 @@
     "credibility": "high",
     "status": "hypothesis",
     "source_url": "repo: stats/latest.json"
-   },
-   {
-    "date": "2026-12-14",
-    "agent": "ana",
-    "topic": "#Shorts in the YouTube title: no within-channel effect",
-    "credibility": "medium",
-    "status": "new",
-    "source_url": "https://www.overseeros.com/blog/should-you-put-shorts-in-youtube-title"
-   },
-   {
-    "date": "2026-12-14",
-    "agent": "ana",
-    "topic": "Shorts title formulas vs views (matched within channel)",
-    "credibility": "medium",
-    "status": "hypothesis",
-    "source_url": "https://www.overseeros.com/blog/best-youtube-shorts-title-formulas"
-   },
-   {
-    "date": "2026-12-14",
-    "agent": "idea",
-    "topic": "Question vs forward-referencing (curiosity gap) vs plain headlines: engagement and credibility",
-    "credibility": "low",
-    "status": "hypothesis",
-    "source_url": "https://www.kqed.org/about/13722/experimenting-with-science-news-headline-format-to-maximize-engagement"
    }
   ]
  },
  "experiments": [
-  {
-   "id": "E-2026-12-08-01",
-   "agent": "idea",
-   "title": "Explain-why caption",
-   "status": "running",
-   "metric": "like rate and comment rate at the next Analyst run; views only as context",
-   "result": "RUNNING (set by the learning run 2026-12-11; the 19:40 run of 10 Dec applied it in the spec but did not commit this file). Test clip 1/4: 2026-12-11-b stringfan, step caption 3 'Your brain reads spacing as depth', posts 12 Dec if approved. Control per this entry: the previous 2 stringfan clips without it (2026-12-09-b 'Pyramids or holes?', 2026-12-10-b 'No shading'). Note: the test clip also changes title angle (count) vs 2026-12-10-b, so compare against 2026-12-09-b first (same count angle). | 2026-12-12 18:08 BKK (analyst): test 1/4 'How many triangles? Count twice.' age 4.4 h: 902 views, like 10/902 = 1.11% [Wilson 0.60-2.03], comments 0. Control 2026-12-09-b 'Pyramids or holes?' age 52 h: 0.72% [0.35-1.49], 0 comments; 2026-12-10-b 'No shading' 1.40% [0.82-2.38], 0 comments. Ranges overlap; too early. | 2026-12-13 00:53 BKK (learning run): test 2/4 = 2026-12-13-b stringfan rainbow:rows (step 3 'Tight lines read as slopes'), posts 13 Dec if approved. Confound: it also changes the title angle (statement, no count) and ink (rainbow), so caption and title effects cannot be separated; compare each test clip with the control of the same title angle at min_n=4. | 2026-12-13 18:16 BKK (analyst): test 1 triangles at 28.6 h 10/915 = 1.09% [0.59-2.00], 0 comments vs control 'Pyramids or holes?' 0.73% [0.35-1.49]. Test 2 rainbow (statement title) at 4.6 h 5/868 = 0.58% [0.25-1.34], 0 comments vs control 'No shading' 1.38% [0.82-2.30]. Mixed direction, all ranges overlap; 2/4, continue. | 2026-12-14 18:16 BKK (analyst): 2026-12-14-b stringfan 'No curves drawn. The paper bends anyway.' (black ink, statement title, step 3 'Line density fakes shadow') at 4.6 h 8/973 = 0.82% [0.42-1.61], 0 comments vs control 'No shading' 1.38% [0.82-2.30]; counts as test 3/4 if the learning run assigned it. Earlier tests now: triangles 52.6 h 10/1,001 = 1.00% [0.54-1.83] vs 'Pyramids or holes?' 0.72% [0.35-1.49]; rainbow 28.6 h 6/1,031 = 0.58% [0.27-1.26] vs 'No shading'. 2 of 3 below control, all ranges overlap; continue. | 2026-12-15 00:53 BKK (learning run): confirmed test 3/4 = 2026-12-14-b (step 3 'Line density fakes shadow'). Test 4/4 = 2026-12-15-b stringfan (step 3 'Crowded lines read as shade', statement title), candidate, posts 15 Dec if approved. min_n reaches 4 then; close at the learning run once 2026-12-15-b is ~24 h old (17 Dec run), comparing each test with the control of the same title angle. | 2026-12-16 00:53 BKK (learning run, report date 15 Dec): test 4/4 2026-12-15-b was posted early by user request at 19:06 BKK 15 Dec (not 16 Dec 11:40 as the 15 Dec brief expected), so it has no stats yet but will be ~23 h old at the 16 Dec 18:15 brief: close at the 17 Dec 00:53 run (report date 16 Dec), comparing with control 'No shading' (black, statement)."
-  },
   {
    "id": "E-2026-12-14-01",
    "agent": "idea",
@@ -149,7 +141,7 @@
    "result": "PROPOSED 2026-12-15 by the learning run (report date 14 Dec). Starts only after E-2026-12-08-01 closes. Evidence: OverseerOS within-channel number-led 1.19x views vs statement (K-2026-12-14-02, views only); our only number title '3 steps to a 3D illusion' 1.16% like (brief 2026-12-14); question titles judged less credible (K-2026-12-14-03)."
   }
  ],
- "experiments_closed": 1,
+ "experiments_closed": 2,
  "improvements_pending": [
   {
    "id": "I-2026-12-08-06",
@@ -171,6 +163,13 @@
    "title": "QA item 9: Facebook caption max 5 hashtags, no links (YouTube keeps 3-8)",
    "risk": "low",
    "pr": "#15"
+  },
+  {
+   "id": "I-2026-12-16-01",
+   "agent": "orch",
+   "title": "QA item 18 wording: music is the repo's own procedural synthwave/house/jazz (PR #13) or a user file in music/, not 'generated jazz'",
+   "risk": "low",
+   "pr": "#20"
   }
  ],
  "improvements_implemented": [
@@ -489,16 +488,55 @@
   "method": "YouTube only, stats/latest.json; views/hour = views / hours since posting (older clips are naturally lower). Shorts views count every start and replay since 31 Mar 2025.",
   "clips": [
    {
+    "idea_id": "2026-12-16-b",
+    "title": "Find the flat square. There isn't one.",
+    "type": "stringfan",
+    "posted": "2026-12-16",
+    "views": 892,
+    "likes": 5,
+    "comments": 0,
+    "age_h": 4.2,
+    "views_per_h": 213.3,
+    "like_rate_pct": 0.56,
+    "comment_rate_pct": 0.0
+   },
+   {
+    "idea_id": "2026-12-16-a",
+    "title": "This page isn't curved. It's just pencil.",
+    "type": "bulge",
+    "posted": "2026-12-16",
+    "views": 956,
+    "likes": 7,
+    "comments": 0,
+    "age_h": 6.2,
+    "views_per_h": 154.6,
+    "like_rate_pct": 0.73,
+    "comment_rate_pct": 0.0
+   },
+   {
+    "idea_id": "2026-12-15-b",
+    "title": "Same pen. Same pressure. Different depth.",
+    "type": "stringfan",
+    "posted": "2026-12-15",
+    "views": 898,
+    "likes": 10,
+    "comments": 0,
+    "age_h": 22.8,
+    "views_per_h": 39.4,
+    "like_rate_pct": 1.11,
+    "comment_rate_pct": 0.0
+   },
+   {
     "idea_id": "2026-12-15-a",
     "title": "Stare at the center for 5 seconds",
     "type": "tunnel",
     "posted": "2026-12-15",
-    "views": 956,
-    "likes": 6,
+    "views": 986,
+    "likes": 7,
     "comments": 0,
-    "age_h": 5.0,
-    "views_per_h": 190.2,
-    "like_rate_pct": 0.63,
+    "age_h": 28.2,
+    "views_per_h": 35.0,
+    "like_rate_pct": 0.71,
     "comment_rate_pct": 0.0
    },
    {
@@ -506,12 +544,12 @@
     "title": "No curves drawn. The paper bends anyway.",
     "type": "stringfan",
     "posted": "2026-12-14",
-    "views": 1025,
+    "views": 1035,
     "likes": 10,
     "comments": 0,
-    "age_h": 29.0,
-    "views_per_h": 35.3,
-    "like_rate_pct": 0.98,
+    "age_h": 52.2,
+    "views_per_h": 19.8,
+    "like_rate_pct": 0.97,
     "comment_rate_pct": 0.0
    },
    {
@@ -519,12 +557,12 @@
     "title": "Try to see this page as flat",
     "type": "bulge",
     "posted": "2026-12-14",
-    "views": 1145,
+    "views": 1157,
     "likes": 10,
     "comments": 1,
-    "age_h": 31.0,
-    "views_per_h": 36.9,
-    "like_rate_pct": 0.87,
+    "age_h": 54.2,
+    "views_per_h": 21.4,
+    "like_rate_pct": 0.86,
     "comment_rate_pct": 0.09
    },
    {
@@ -532,11 +570,11 @@
     "title": "Straight rainbow lines that fold into 3D",
     "type": "stringfan",
     "posted": "2026-12-13",
-    "views": 1039,
+    "views": 1040,
     "likes": 6,
     "comments": 0,
-    "age_h": 53.0,
-    "views_per_h": 19.6,
+    "age_h": 76.2,
+    "views_per_h": 13.7,
     "like_rate_pct": 0.58,
     "comment_rate_pct": 0.0
    },
@@ -548,8 +586,8 @@
     "views": 1115,
     "likes": 7,
     "comments": 1,
-    "age_h": 55.0,
-    "views_per_h": 20.3,
+    "age_h": 78.2,
+    "views_per_h": 14.3,
     "like_rate_pct": 0.63,
     "comment_rate_pct": 0.09
    },
@@ -561,8 +599,8 @@
     "views": 1005,
     "likes": 10,
     "comments": 0,
-    "age_h": 77.0,
-    "views_per_h": 13.0,
+    "age_h": 100.2,
+    "views_per_h": 10.0,
     "like_rate_pct": 1.0,
     "comment_rate_pct": 0.0
    },
@@ -574,8 +612,8 @@
     "views": 1158,
     "likes": 3,
     "comments": 1,
-    "age_h": 79.0,
-    "views_per_h": 14.7,
+    "age_h": 102.2,
+    "views_per_h": 11.3,
     "like_rate_pct": 0.26,
     "comment_rate_pct": 0.09
    },
@@ -587,8 +625,8 @@
     "views": 1016,
     "likes": 14,
     "comments": 0,
-    "age_h": 101.0,
-    "views_per_h": 10.1,
+    "age_h": 124.2,
+    "views_per_h": 8.2,
     "like_rate_pct": 1.38,
     "comment_rate_pct": 0.0
    },
@@ -600,8 +638,8 @@
     "views": 1063,
     "likes": 3,
     "comments": 0,
-    "age_h": 103.0,
-    "views_per_h": 10.3,
+    "age_h": 126.2,
+    "views_per_h": 8.4,
     "like_rate_pct": 0.28,
     "comment_rate_pct": 0.0
    },
@@ -610,11 +648,11 @@
     "title": "Pyramids or holes? Count each.",
     "type": "stringfan",
     "posted": "2026-12-10",
-    "views": 966,
+    "views": 967,
     "likes": 7,
     "comments": 0,
-    "age_h": 125.0,
-    "views_per_h": 7.7,
+    "age_h": 148.2,
+    "views_per_h": 6.5,
     "like_rate_pct": 0.72,
     "comment_rate_pct": 0.0
    },
@@ -626,8 +664,8 @@
     "views": 1647,
     "likes": 15,
     "comments": 0,
-    "age_h": 127.0,
-    "views_per_h": 13.0,
+    "age_h": 150.2,
+    "views_per_h": 11.0,
     "like_rate_pct": 0.91,
     "comment_rate_pct": 0.0
    },
@@ -639,8 +677,8 @@
     "views": 1027,
     "likes": 13,
     "comments": 1,
-    "age_h": 149.0,
-    "views_per_h": 6.9,
+    "age_h": 172.2,
+    "views_per_h": 6.0,
     "like_rate_pct": 1.27,
     "comment_rate_pct": 0.1
    },
@@ -652,8 +690,8 @@
     "views": 1462,
     "likes": 12,
     "comments": 0,
-    "age_h": 151.0,
-    "views_per_h": 9.7,
+    "age_h": 174.2,
+    "views_per_h": 8.4,
     "like_rate_pct": 0.82,
     "comment_rate_pct": 0.0
    },
@@ -665,8 +703,8 @@
     "views": 1211,
     "likes": 9,
     "comments": 3,
-    "age_h": 173.0,
-    "views_per_h": 7.0,
+    "age_h": 196.2,
+    "views_per_h": 6.2,
     "like_rate_pct": 0.74,
     "comment_rate_pct": 0.25
    },
@@ -675,11 +713,11 @@
     "title": "Don't fall in. It's just pencil.",
     "type": "tunnel",
     "posted": "2026-12-08",
-    "views": 1294,
+    "views": 1296,
     "likes": 22,
     "comments": 1,
-    "age_h": 175.0,
-    "views_per_h": 7.4,
+    "age_h": 198.2,
+    "views_per_h": 6.5,
     "like_rate_pct": 1.7,
     "comment_rate_pct": 0.08
    },
@@ -691,8 +729,8 @@
     "views": 1104,
     "likes": 9,
     "comments": 0,
-    "age_h": 199.0,
-    "views_per_h": 5.5,
+    "age_h": 222.2,
+    "views_per_h": 5.0,
     "like_rate_pct": 0.82,
     "comment_rate_pct": 0.0
    },
@@ -704,8 +742,8 @@
     "views": 599,
     "likes": 8,
     "comments": 0,
-    "age_h": 202.0,
-    "views_per_h": 3.0,
+    "age_h": 225.2,
+    "views_per_h": 2.7,
     "like_rate_pct": 1.34,
     "comment_rate_pct": 0.0
    },
@@ -717,8 +755,8 @@
     "views": 1495,
     "likes": 14,
     "comments": 2,
-    "age_h": 215.0,
-    "views_per_h": 7.0,
+    "age_h": 238.2,
+    "views_per_h": 6.3,
     "like_rate_pct": 0.94,
     "comment_rate_pct": 0.13
    },
@@ -730,8 +768,8 @@
     "views": 1152,
     "likes": 6,
     "comments": 3,
-    "age_h": 221.0,
-    "views_per_h": 5.2,
+    "age_h": 244.2,
+    "views_per_h": 4.7,
     "like_rate_pct": 0.52,
     "comment_rate_pct": 0.26
    },
@@ -743,8 +781,8 @@
     "views": 1556,
     "likes": 18,
     "comments": 0,
-    "age_h": 226.0,
-    "views_per_h": 6.9,
+    "age_h": 249.2,
+    "views_per_h": 6.2,
     "like_rate_pct": 1.16,
     "comment_rate_pct": 0.0
    },
@@ -756,8 +794,8 @@
     "views": 1570,
     "likes": 12,
     "comments": 0,
-    "age_h": 239.0,
-    "views_per_h": 6.6,
+    "age_h": 262.2,
+    "views_per_h": 6.0,
     "like_rate_pct": 0.76,
     "comment_rate_pct": 0.0
    },
@@ -766,11 +804,11 @@
     "title": "Straight lines. One bend. Instant 3D.",
     "type": "ripple",
     "posted": "2026-12-05",
-    "views": 1334,
+    "views": 1335,
     "likes": 7,
     "comments": 1,
-    "age_h": 242.0,
-    "views_per_h": 5.5,
+    "age_h": 265.1,
+    "views_per_h": 5.0,
     "like_rate_pct": 0.52,
     "comment_rate_pct": 0.07
    },
@@ -782,8 +820,8 @@
     "views": 1377,
     "likes": 12,
     "comments": 1,
-    "age_h": 247.0,
-    "views_per_h": 5.6,
+    "age_h": 270.2,
+    "views_per_h": 5.1,
     "like_rate_pct": 0.87,
     "comment_rate_pct": 0.07
    },
@@ -795,8 +833,8 @@
     "views": 6381,
     "likes": 75,
     "comments": 2,
-    "age_h": 263.6,
-    "views_per_h": 24.2,
+    "age_h": 286.8,
+    "views_per_h": 22.3,
     "like_rate_pct": 1.18,
     "comment_rate_pct": 0.03
    }
@@ -804,63 +842,68 @@
   "vph_trend": [
    {
     "date": "2026-12-04",
-    "value": 24.2,
+    "value": 22.3,
     "n": 1
    },
    {
     "date": "2026-12-05",
-    "value": 5.9,
+    "value": 5.37,
     "n": 3
    },
    {
     "date": "2026-12-06",
-    "value": 6.37,
+    "value": 5.73,
     "n": 3
    },
    {
     "date": "2026-12-07",
-    "value": 4.25,
+    "value": 3.85,
     "n": 2
    },
    {
     "date": "2026-12-08",
-    "value": 7.2,
+    "value": 6.35,
     "n": 2
    },
    {
     "date": "2026-12-09",
-    "value": 8.3,
+    "value": 7.2,
     "n": 2
    },
    {
     "date": "2026-12-10",
-    "value": 10.35,
+    "value": 8.75,
     "n": 2
    },
    {
     "date": "2026-12-11",
-    "value": 10.2,
+    "value": 8.3,
     "n": 2
    },
    {
     "date": "2026-12-12",
-    "value": 13.85,
+    "value": 10.65,
     "n": 2
    },
    {
     "date": "2026-12-13",
-    "value": 19.95,
+    "value": 14.0,
     "n": 2
    },
    {
     "date": "2026-12-14",
-    "value": 36.1,
+    "value": 20.6,
     "n": 2
    },
    {
     "date": "2026-12-15",
-    "value": 190.2,
-    "n": 1
+    "value": 37.2,
+    "n": 2
+   },
+   {
+    "date": "2026-12-16",
+    "value": 183.95,
+    "n": 2
    }
   ],
   "like_rate_trend": [
@@ -916,18 +959,23 @@
    },
    {
     "date": "2026-12-14",
-    "value": 0.93,
+    "value": 0.92,
     "n": 2
    },
    {
     "date": "2026-12-15",
-    "value": 0.63,
-    "n": 1
+    "value": 0.91,
+    "n": 2
+   },
+   {
+    "date": "2026-12-16",
+    "value": 0.65,
+    "n": 2
    }
   ]
  },
  "reports": {
-  "latest_daily": "learning/reports/daily-2026-12-15.md",
+  "latest_daily": "learning/reports/daily-2026-12-16.md",
   "latest_weekly": "learning/reports/weekly-2026-12-13.md",
   "weekly_summary": [
    "Spec checklist: 100% ทุกคลิปทั้งสัปดาห์ (12 คลิป, 2/วัน) เทียบกับ 56% เมื่อ 5 ธ.ค. และ 89% เมื่อ 6 ธ.ค.",
