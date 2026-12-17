@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-17T09:45:32Z",
+ "updated_at": "2026-12-17T09:47:25Z",
  "agents": [
   {
    "id": "orch",
@@ -14,7 +14,7 @@
    "kb_validated": 6,
    "experiments_open": 0,
    "experiments_done": 0,
-   "improvements_implemented": 3
+   "improvements_implemented": 4
   },
   {
    "id": "ana",
@@ -149,13 +149,6 @@
    "title": "Remove 'hand-drawn' / 'I drew' from 3 live YouTube descriptions and 1 Facebook caption",
    "risk": "medium",
    "pr": null
-  },
-  {
-   "id": "I-2026-12-16-01",
-   "agent": "orch",
-   "title": "QA item 18 wording: music is the repo's own procedural synthwave/house/jazz (PR #13) or a user file in music/, not 'generated jazz'",
-   "risk": "low",
-   "pr": "#20"
   }
  ],
  "improvements_implemented": [
@@ -214,6 +207,13 @@
    "title": "QA item 9: Facebook caption max 5 hashtags, no links (YouTube keeps 3-8)",
    "date": "2026-12-10",
    "pr": "#15"
+  },
+  {
+   "id": "I-2026-12-16-01",
+   "agent": "orch",
+   "title": "QA item 18 wording: music is the repo's own procedural synthwave/house/jazz (PR #13) or a user file in music/, not 'generated jazz'",
+   "date": "2026-12-16",
+   "pr": "#20"
   }
  ],
  "quality": {
