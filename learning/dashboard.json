@@ -1,13 +1,13 @@
 {
- "updated_at": "2026-12-18T17:55:55Z",
+ "updated_at": "2026-12-19T17:55:27Z",
  "agents": [
   {
    "id": "orch",
    "name": "Orchestrator",
    "th": "ผู้คุมทีม",
    "covers": "Head Agent / Creative Director + QA & Compliance",
-   "status": "learning_today",
-   "days_since": 1,
+   "status": "idle",
+   "days_since": 2,
    "last_learned": "2026-12-18",
    "current_topic": "Get PR #15 (QA 9/19) and PR #20 (QA 18) decided so repeat wording errors stop; same CTA template across one day (QA 11 is per type only)",
    "kb_entries": 8,
@@ -21,8 +21,8 @@
    "name": "Analyst",
    "th": "นักวิเคราะห์",
    "covers": "Research Agent + Data Analyst",
-   "status": "learning_today",
-   "days_since": 1,
+   "status": "idle",
+   "days_since": 2,
    "last_learned": "2026-12-18",
    "current_topic": "Wilson + Newcombe on the scoreboard (I-2026-12-09-01) and why like rate fell from 1.22% to 0.72% this week",
    "kb_entries": 12,
@@ -36,13 +36,13 @@
    "name": "Idea",
    "th": "นักคิดไอเดีย",
    "covers": "Content Strategist / Scriptwriter",
-   "status": "idle",
-   "days_since": 3,
-   "last_learned": "2026-12-16",
+   "status": "learning_today",
+   "days_since": 1,
+   "last_learned": "2026-12-19",
    "current_topic": "Hooks for the weak types (orbs, tubes) and informative statement or number titles instead of yes/no questions (K-2026-12-16-04); never \"just pencil\"",
-   "kb_entries": 4,
-   "kb_validated": 2,
-   "experiments_open": 1,
+   "kb_entries": 5,
+   "kb_validated": 3,
+   "experiments_open": 2,
    "experiments_done": 1,
    "improvements_implemented": 0
   },
@@ -51,12 +51,12 @@
    "name": "Renderer",
    "th": "ช่างเรนเดอร์",
    "covers": "Graphic Designer / Visual + Video Editor / Production",
-   "status": "idle",
-   "days_since": 2,
-   "last_learned": "2026-12-17",
+   "status": "learning_today",
+   "days_since": 1,
+   "last_learned": "2026-12-19",
    "current_topic": "Pacing: more visual change per second (step captions every ~3 s, K-2026-12-12-02) after E-2026-12-08-01 ends",
-   "kb_entries": 6,
-   "kb_validated": 5,
+   "kb_entries": 8,
+   "kb_validated": 6,
    "experiments_open": 0,
    "experiments_done": 0,
    "improvements_implemented": 1
@@ -67,7 +67,7 @@
    "th": "คนโพสต์คลิป",
    "covers": "Publishing / Growth (incl. Mailer and Approval steps)",
    "status": "idle",
-   "days_since": 2,
+   "days_since": 3,
    "last_learned": "2026-12-17",
    "current_topic": "Posting time for our audience (K-2026-12-13-01 is a hypothesis) and Facebook caption hygiene",
    "kb_entries": 6,
@@ -78,9 +78,33 @@
   }
  ],
  "knowledge": {
-  "total": 36,
-  "validated": 33,
+  "total": 39,
+  "validated": 35,
   "recent": [
+   {
+    "date": "2026-12-19",
+    "agent": "idea",
+    "topic": "What drives enjoyment of an impossible-looking effect: perceived impossibility at the first surprising moment (relevance to the explain-how step)",
+    "credibility": "medium",
+    "status": "hypothesis",
+    "source_url": "https://www.ncbi.nlm.nih.gov/pmc/articles/PMC9829883/"
+   },
+   {
+    "date": "2026-12-19",
+    "agent": "render",
+    "topic": "Zoom-in vs zoom-out camera motion in short videos: the better direction depends on the content",
+    "credibility": "low",
+    "status": "new",
+    "source_url": "https://ro.ecu.edu.au/ecuworks2022-2026/7450"
+   },
+   {
+    "date": "2026-12-19",
+    "agent": "render",
+    "topic": "Our like rate by render.ending (push, orbit, sweep, pullout), 13-19 Dec",
+    "credibility": "high",
+    "status": "hypothesis",
+    "source_url": "repo: stats/latest.json"
+   },
    {
     "date": "2026-12-18",
     "agent": "ana",
@@ -104,30 +128,6 @@
     "credibility": "medium",
     "status": "validated",
     "source_url": "https://productionadvice.co.uk/youtube-music/ ; https://www.forasoft.com/learn/audio-for-video/articles-audio/lufs-targets-per-platform-2026"
-   },
-   {
-    "date": "2026-12-17",
-    "agent": "orch",
-    "topic": "QA root cause: the 'caption-free stretch after the last step' and 'reveal/CTA overlap' flagged 14-16 Dec came from reading spec times, which the renderer ignores",
-    "credibility": "high",
-    "status": "validated",
-    "source_url": "repo: pipeline/compose.py"
-   },
-   {
-    "date": "2026-12-17",
-    "agent": "pub",
-    "topic": "Facebook Reels ranking: Meta's public description is generic; the Reels system card page is not readable from the cloud",
-    "credibility": "high",
-    "status": "new",
-    "source_url": "https://about.fb.com/news/2023/06/how-ai-ranks-content-on-facebook-and-instagram/ ; https://transparency.meta.com/features/explaining-ranking/fb-reels/"
-   },
-   {
-    "date": "2026-12-16",
-    "agent": "orch",
-    "topic": "QA: YouTube auto-labels realistic AI video; animated or clearly unrealistic content keeps the disclosure only in the description",
-    "credibility": "medium",
-    "status": "validated",
-    "source_url": "https://www.musicbusinessworldwide.com/youtube-will-now-automatically-detect-and-label-ai-videos/"
    }
   ]
  },
@@ -138,7 +138,15 @@
    "title": "Number-led title vs statement title",
    "status": "running",
    "metric": "like rate and comment rate (Wilson + Newcombe) at ~24 h; views/h as context only",
-   "result": "PROPOSED 2026-12-15 by the learning run (report date 14 Dec). Starts only after E-2026-12-08-01 closes. Evidence: OverseerOS within-channel number-led 1.19x views vs statement (K-2026-12-14-02, views only); our only number title '3 steps to a 3D illusion' 1.16% like (brief 2026-12-14); question titles judged less credible (K-2026-12-14-03). | RUNNING since the 17 Dec 19:40 evening run (status set by the learning run 2026-12-18 00:53, report date 17 Dec; the evening run did not commit this file). Test 1/4: 2026-12-18-a bulge '0 curves drawn. 1 dome you can't unsee.' (candidate, fire:radial). Control: 2026-12-17-a 'Only squares drawn. Your eye adds the dome.' at 6.1 h 10/937 = 1.07% [Wilson 0.58-1.95], comments 2/937 = 0.21% (brief 2026-12-17). Note: 18-a also adds the explain-how step 'Wider reads as closer' (optional since E-2026-12-08-01), a second variable vs the control. | 2026-12-19 00:53 BKK (learning run, report date 18 Dec): test 1/4 2026-12-18-a posted 11:42 BKK; stats 17:45 18 Dec, age 6.1 h: 23/767 = 3.00% [Wilson 2.01-4.46], comments 1/767 = 0.13% vs control 17-a at the same age 10/937 = 1.07%, Newcombe +1.93 pp [+0.60 to +3.47]. Interim look only (K-2026-12-18-02): judge once at 4/4, ~24 h each. Test 2/4 = 2026-12-19-a bulge '0 bends drawn. 1 bump in the middle.' (candidate, no explain-how step), which separates the title from the extra step of test 1. Stringfan control for a later test: 2026-12-18-b (statement title) 8/726 = 1.10% [0.56-2.16] at 4.1 h."
+   "result": "PROPOSED 2026-12-15 by the learning run (report date 14 Dec). Starts only after E-2026-12-08-01 closes. Evidence: OverseerOS within-channel number-led 1.19x views vs statement (K-2026-12-14-02, views only); our only number title '3 steps to a 3D illusion' 1.16% like (brief 2026-12-14); question titles judged less credible (K-2026-12-14-03). | RUNNING since the 17 Dec 19:40 evening run (status set by the learning run 2026-12-18 00:53, report date 17 Dec; the evening run did not commit this file). Test 1/4: 2026-12-18-a bulge '0 curves drawn. 1 dome you can't unsee.' (candidate, fire:radial). Control: 2026-12-17-a 'Only squares drawn. Your eye adds the dome.' at 6.1 h 10/937 = 1.07% [Wilson 0.58-1.95], comments 2/937 = 0.21% (brief 2026-12-17). Note: 18-a also adds the explain-how step 'Wider reads as closer' (optional since E-2026-12-08-01), a second variable vs the control. | 2026-12-19 00:53 BKK (learning run, report date 18 Dec): test 1/4 2026-12-18-a posted 11:42 BKK; stats 17:45 18 Dec, age 6.1 h: 23/767 = 3.00% [Wilson 2.01-4.46], comments 1/767 = 0.13% vs control 17-a at the same age 10/937 = 1.07%, Newcombe +1.93 pp [+0.60 to +3.47]. Interim look only (K-2026-12-18-02): judge once at 4/4, ~24 h each. Test 2/4 = 2026-12-19-a bulge '0 bends drawn. 1 bump in the middle.' (candidate, no explain-how step), which separates the title from the extra step of test 1. Stringfan control for a later test: 2026-12-18-b (statement title) 8/726 = 1.10% [0.56-2.16] at 4.1 h. | 2026-12-20 00:53 BKK (learning run, report date 19 Dec), stats 19 Dec 17:35: test 2/4 2026-12-19-a bulge '0 bends drawn. 1 bump in the middle.' (no explain-how step, sweep ending) at 5.9 h 3/1,034 = 0.29% [Wilson 0.10-0.85], 0 comments vs control 17-a at the same age 10/937 = 1.07%. Test 1 now at 29.9 h 21/967 = 2.17% [1.42-3.30], 1 comment. Interim only, judge at 4/4. Test 3/4 = 2026-12-20-a bulge '1 flat grid. 0 lenses. Middle still zooms.' (candidate, descriptive captions, pullout ending). Stringfan statement-title reference: 2026-12-19-b 13/870 = 1.49% [0.88-2.54] at 3.9 h."
+  },
+  {
+   "id": "E-2026-12-19-01",
+   "agent": "idea",
+   "title": "Explain-how step on vs off (bulge)",
+   "status": "proposed",
+   "metric": "like rate and comment rate (Wilson + Newcombe) at ~24 h, judged once at min_n; views/h as context only",
+   "result": "PROPOSED 2026-12-20 by the learning run (report date 19 Dec), also suggested by the analyst brief 19 Dec. Starts only after E-2026-12-14-01 closes. Evidence: interim looks 18-a (number title + step) 3.00% vs 19-a (number title, no step) 0.29% at ~6 h; 19-b stringfan with 'Wide gaps look brighter' 1.49% at 3.9 h. Counter-evidence: E-2026-12-08-01 (explain-why on stringfan) was inconclusive, -0.15 pp; enjoyment of impossible effects tracks felt impossibility (K-2026-12-19-02), which an explanation could lower. Bulge only, so it does not repeat E-2026-12-08-01."
   }
  ],
  "experiments_closed": 2,
@@ -461,6 +469,20 @@
     "score": 9,
     "of": 9,
     "failed": []
+   },
+   {
+    "idea_id": "2026-12-19-a",
+    "posted": "2026-12-19",
+    "score": 9,
+    "of": 9,
+    "failed": []
+   },
+   {
+    "idea_id": "2026-12-19-b",
+    "posted": "2026-12-19",
+    "score": 9,
+    "of": 9,
+    "failed": []
    }
   ],
   "trend": [
@@ -533,6 +555,11 @@
     "date": "2026-12-18",
     "value": 100.0,
     "n": 2
+   },
+   {
+    "date": "2026-12-19",
+    "value": 100.0,
+    "n": 2
    }
   ]
  },
@@ -540,16 +567,42 @@
   "method": "YouTube only, stats/latest.json; views/hour = views / hours since posting (older clips are naturally lower). Shorts views count every start and replay since 31 Mar 2025.",
   "clips": [
    {
+    "idea_id": "2026-12-19-b",
+    "title": "No light drawn. Some faces still glow.",
+    "type": "stringfan",
+    "posted": "2026-12-19",
+    "views": 870,
+    "likes": 13,
+    "comments": 0,
+    "age_h": 3.9,
+    "views_per_h": 223.3,
+    "like_rate_pct": 1.49,
+    "comment_rate_pct": 0.0
+   },
+   {
+    "idea_id": "2026-12-19-a",
+    "title": "0 bends drawn. 1 bump in the middle.",
+    "type": "bulge",
+    "posted": "2026-12-19",
+    "views": 1034,
+    "likes": 3,
+    "comments": 0,
+    "age_h": 5.9,
+    "views_per_h": 175.4,
+    "like_rate_pct": 0.29,
+    "comment_rate_pct": 0.0
+   },
+   {
     "idea_id": "2026-12-18-b",
     "title": "Same straight lines. Your eye picks up or down.",
     "type": "stringfan",
     "posted": "2026-12-18",
-    "views": 726,
-    "likes": 8,
+    "views": 875,
+    "likes": 5,
     "comments": 0,
-    "age_h": 4.1,
-    "views_per_h": 178.7,
-    "like_rate_pct": 1.1,
+    "age_h": 27.9,
+    "views_per_h": 31.4,
+    "like_rate_pct": 0.57,
     "comment_rate_pct": 0.0
    },
    {
@@ -557,24 +610,24 @@
     "title": "0 curves drawn. 1 dome you can't unsee.",
     "type": "bulge",
     "posted": "2026-12-18",
-    "views": 767,
-    "likes": 23,
+    "views": 967,
+    "likes": 21,
     "comments": 1,
-    "age_h": 6.1,
-    "views_per_h": 126.6,
-    "like_rate_pct": 3.0,
-    "comment_rate_pct": 0.13
+    "age_h": 29.9,
+    "views_per_h": 32.3,
+    "like_rate_pct": 2.17,
+    "comment_rate_pct": 0.1
    },
    {
     "idea_id": "2026-12-17-b",
     "title": "No column sticks out. It's flat paper.",
     "type": "stringfan",
     "posted": "2026-12-17",
-    "views": 858,
+    "views": 857,
     "likes": 5,
     "comments": 0,
-    "age_h": 28.1,
-    "views_per_h": 30.6,
+    "age_h": 51.9,
+    "views_per_h": 16.5,
     "like_rate_pct": 0.58,
     "comment_rate_pct": 0.0
    },
@@ -583,24 +636,24 @@
     "title": "Only squares drawn. Your eye adds the dome.",
     "type": "bulge",
     "posted": "2026-12-17",
-    "views": 1024,
+    "views": 1027,
     "likes": 12,
     "comments": 2,
-    "age_h": 30.1,
-    "views_per_h": 34.1,
+    "age_h": 53.9,
+    "views_per_h": 19.1,
     "like_rate_pct": 1.17,
-    "comment_rate_pct": 0.2
+    "comment_rate_pct": 0.19
    },
    {
     "idea_id": "2026-12-16-b",
     "title": "Find the flat square. There isn't one.",
     "type": "stringfan",
     "posted": "2026-12-16",
-    "views": 931,
+    "views": 932,
     "likes": 5,
     "comments": 0,
-    "age_h": 52.1,
-    "views_per_h": 17.9,
+    "age_h": 75.9,
+    "views_per_h": 12.3,
     "like_rate_pct": 0.54,
     "comment_rate_pct": 0.0
    },
@@ -609,12 +662,12 @@
     "title": "This page isn't curved. It's just pencil.",
     "type": "bulge",
     "posted": "2026-12-16",
-    "views": 1005,
+    "views": 1010,
     "likes": 9,
     "comments": 0,
-    "age_h": 54.1,
-    "views_per_h": 18.6,
-    "like_rate_pct": 0.9,
+    "age_h": 77.9,
+    "views_per_h": 13.0,
+    "like_rate_pct": 0.89,
     "comment_rate_pct": 0.0
    },
    {
@@ -622,11 +675,11 @@
     "title": "Same pen. Same pressure. Different depth.",
     "type": "stringfan",
     "posted": "2026-12-15",
-    "views": 976,
+    "views": 975,
     "likes": 11,
     "comments": 0,
-    "age_h": 70.7,
-    "views_per_h": 13.8,
+    "age_h": 94.5,
+    "views_per_h": 10.3,
     "like_rate_pct": 1.13,
     "comment_rate_pct": 0.0
    },
@@ -635,11 +688,11 @@
     "title": "Stare at the center for 5 seconds",
     "type": "tunnel",
     "posted": "2026-12-15",
-    "views": 988,
+    "views": 989,
     "likes": 8,
     "comments": 0,
-    "age_h": 76.1,
-    "views_per_h": 13.0,
+    "age_h": 99.9,
+    "views_per_h": 9.9,
     "like_rate_pct": 0.81,
     "comment_rate_pct": 0.0
    },
@@ -651,8 +704,8 @@
     "views": 1055,
     "likes": 11,
     "comments": 0,
-    "age_h": 100.1,
-    "views_per_h": 10.5,
+    "age_h": 123.9,
+    "views_per_h": 8.5,
     "like_rate_pct": 1.04,
     "comment_rate_pct": 0.0
    },
@@ -664,8 +717,8 @@
     "views": 1193,
     "likes": 10,
     "comments": 1,
-    "age_h": 102.1,
-    "views_per_h": 11.7,
+    "age_h": 125.9,
+    "views_per_h": 9.5,
     "like_rate_pct": 0.84,
     "comment_rate_pct": 0.08
    },
@@ -674,11 +727,11 @@
     "title": "Straight rainbow lines that fold into 3D",
     "type": "stringfan",
     "posted": "2026-12-13",
-    "views": 1044,
+    "views": 1045,
     "likes": 6,
     "comments": 0,
-    "age_h": 124.1,
-    "views_per_h": 8.4,
+    "age_h": 147.9,
+    "views_per_h": 7.1,
     "like_rate_pct": 0.57,
     "comment_rate_pct": 0.0
    },
@@ -690,8 +743,8 @@
     "views": 1116,
     "likes": 7,
     "comments": 1,
-    "age_h": 126.1,
-    "views_per_h": 8.9,
+    "age_h": 149.9,
+    "views_per_h": 7.4,
     "like_rate_pct": 0.63,
     "comment_rate_pct": 0.09
    },
@@ -703,8 +756,8 @@
     "views": 1005,
     "likes": 10,
     "comments": 0,
-    "age_h": 148.1,
-    "views_per_h": 6.8,
+    "age_h": 171.9,
+    "views_per_h": 5.8,
     "like_rate_pct": 1.0,
     "comment_rate_pct": 0.0
    },
@@ -716,8 +769,8 @@
     "views": 1158,
     "likes": 3,
     "comments": 1,
-    "age_h": 150.1,
-    "views_per_h": 7.7,
+    "age_h": 173.9,
+    "views_per_h": 6.7,
     "like_rate_pct": 0.26,
     "comment_rate_pct": 0.09
    },
@@ -729,8 +782,8 @@
     "views": 1016,
     "likes": 14,
     "comments": 0,
-    "age_h": 172.1,
-    "views_per_h": 5.9,
+    "age_h": 195.9,
+    "views_per_h": 5.2,
     "like_rate_pct": 1.38,
     "comment_rate_pct": 0.0
    },
@@ -739,11 +792,11 @@
     "title": "How to draw 3D tubes with only lines",
     "type": "tubes",
     "posted": "2026-12-11",
-    "views": 1064,
+    "views": 1065,
     "likes": 3,
     "comments": 0,
-    "age_h": 174.1,
-    "views_per_h": 6.1,
+    "age_h": 197.9,
+    "views_per_h": 5.4,
     "like_rate_pct": 0.28,
     "comment_rate_pct": 0.0
    },
@@ -755,8 +808,8 @@
     "views": 967,
     "likes": 7,
     "comments": 0,
-    "age_h": 196.1,
-    "views_per_h": 4.9,
+    "age_h": 219.9,
+    "views_per_h": 4.4,
     "like_rate_pct": 0.72,
     "comment_rate_pct": 0.0
    },
@@ -765,11 +818,11 @@
     "title": "How deep does it go?",
     "type": "tunnel",
     "posted": "2026-12-10",
-    "views": 1649,
+    "views": 1650,
     "likes": 15,
     "comments": 0,
-    "age_h": 198.1,
-    "views_per_h": 8.3,
+    "age_h": 221.9,
+    "views_per_h": 7.4,
     "like_rate_pct": 0.91,
     "comment_rate_pct": 0.0
    },
@@ -781,8 +834,8 @@
     "views": 1027,
     "likes": 13,
     "comments": 1,
-    "age_h": 220.1,
-    "views_per_h": 4.7,
+    "age_h": 243.9,
+    "views_per_h": 4.2,
     "like_rate_pct": 1.27,
     "comment_rate_pct": 0.1
    },
@@ -794,8 +847,8 @@
     "views": 1463,
     "likes": 12,
     "comments": 0,
-    "age_h": 222.1,
-    "views_per_h": 6.6,
+    "age_h": 245.9,
+    "views_per_h": 5.9,
     "like_rate_pct": 0.82,
     "comment_rate_pct": 0.0
    },
@@ -807,8 +860,8 @@
     "views": 1211,
     "likes": 9,
     "comments": 3,
-    "age_h": 244.1,
-    "views_per_h": 5.0,
+    "age_h": 267.9,
+    "views_per_h": 4.5,
     "like_rate_pct": 0.74,
     "comment_rate_pct": 0.25
    },
@@ -820,8 +873,8 @@
     "views": 1296,
     "likes": 22,
     "comments": 1,
-    "age_h": 246.1,
-    "views_per_h": 5.3,
+    "age_h": 269.9,
+    "views_per_h": 4.8,
     "like_rate_pct": 1.7,
     "comment_rate_pct": 0.08
    },
@@ -833,8 +886,8 @@
     "views": 1106,
     "likes": 9,
     "comments": 0,
-    "age_h": 270.1,
-    "views_per_h": 4.1,
+    "age_h": 293.9,
+    "views_per_h": 3.8,
     "like_rate_pct": 0.81,
     "comment_rate_pct": 0.0
    },
@@ -846,8 +899,8 @@
     "views": 599,
     "likes": 8,
     "comments": 0,
-    "age_h": 273.1,
-    "views_per_h": 2.2,
+    "age_h": 296.9,
+    "views_per_h": 2.0,
     "like_rate_pct": 1.34,
     "comment_rate_pct": 0.0
    },
@@ -859,8 +912,8 @@
     "views": 1495,
     "likes": 14,
     "comments": 2,
-    "age_h": 286.1,
-    "views_per_h": 5.2,
+    "age_h": 309.9,
+    "views_per_h": 4.8,
     "like_rate_pct": 0.94,
     "comment_rate_pct": 0.13
    },
@@ -872,8 +925,8 @@
     "views": 1152,
     "likes": 6,
     "comments": 3,
-    "age_h": 292.1,
-    "views_per_h": 3.9,
+    "age_h": 315.9,
+    "views_per_h": 3.6,
     "like_rate_pct": 0.52,
     "comment_rate_pct": 0.26
    },
@@ -882,11 +935,11 @@
     "title": "3 steps to a 3D illusion with just lines",
     "type": "tubes",
     "posted": "2026-12-06",
-    "views": 1556,
+    "views": 1557,
     "likes": 18,
     "comments": 0,
-    "age_h": 297.1,
-    "views_per_h": 5.2,
+    "age_h": 320.9,
+    "views_per_h": 4.9,
     "like_rate_pct": 1.16,
     "comment_rate_pct": 0.0
    },
@@ -895,12 +948,12 @@
     "title": "Illusion #4: Try to see them flip back",
     "type": "cubes",
     "posted": "2026-12-05",
-    "views": 1577,
+    "views": 1595,
     "likes": 12,
     "comments": 0,
-    "age_h": 310.1,
-    "views_per_h": 5.1,
-    "like_rate_pct": 0.76,
+    "age_h": 333.9,
+    "views_per_h": 4.8,
+    "like_rate_pct": 0.75,
     "comment_rate_pct": 0.0
    },
    {
@@ -911,8 +964,8 @@
     "views": 1335,
     "likes": 7,
     "comments": 1,
-    "age_h": 313.0,
-    "views_per_h": 4.3,
+    "age_h": 336.9,
+    "views_per_h": 4.0,
     "like_rate_pct": 0.52,
     "comment_rate_pct": 0.07
    },
@@ -924,8 +977,8 @@
     "views": 1377,
     "likes": 12,
     "comments": 1,
-    "age_h": 318.1,
-    "views_per_h": 4.3,
+    "age_h": 341.9,
+    "views_per_h": 4.0,
     "like_rate_pct": 0.87,
     "comment_rate_pct": 0.07
    },
@@ -937,8 +990,8 @@
     "views": 6382,
     "likes": 75,
     "comments": 2,
-    "age_h": 334.7,
-    "views_per_h": 19.1,
+    "age_h": 358.5,
+    "views_per_h": 17.8,
     "like_rate_pct": 1.18,
     "comment_rate_pct": 0.03
    }
@@ -946,77 +999,82 @@
   "vph_trend": [
    {
     "date": "2026-12-04",
-    "value": 19.1,
+    "value": 17.8,
     "n": 1
    },
    {
     "date": "2026-12-05",
-    "value": 4.57,
+    "value": 4.27,
     "n": 3
    },
    {
     "date": "2026-12-06",
-    "value": 4.77,
+    "value": 4.43,
     "n": 3
    },
    {
     "date": "2026-12-07",
-    "value": 3.15,
+    "value": 2.9,
     "n": 2
    },
    {
     "date": "2026-12-08",
-    "value": 5.15,
+    "value": 4.65,
     "n": 2
    },
    {
     "date": "2026-12-09",
-    "value": 5.65,
+    "value": 5.05,
     "n": 2
    },
    {
     "date": "2026-12-10",
-    "value": 6.6,
+    "value": 5.9,
     "n": 2
    },
    {
     "date": "2026-12-11",
-    "value": 6.0,
+    "value": 5.3,
     "n": 2
    },
    {
     "date": "2026-12-12",
-    "value": 7.25,
+    "value": 6.25,
     "n": 2
    },
    {
     "date": "2026-12-13",
-    "value": 8.65,
+    "value": 7.25,
     "n": 2
    },
    {
     "date": "2026-12-14",
-    "value": 11.1,
+    "value": 9.0,
     "n": 2
    },
    {
     "date": "2026-12-15",
-    "value": 13.4,
+    "value": 10.1,
     "n": 2
    },
    {
     "date": "2026-12-16",
-    "value": 18.25,
+    "value": 12.65,
     "n": 2
    },
    {
     "date": "2026-12-17",
-    "value": 32.35,
+    "value": 17.8,
     "n": 2
    },
    {
     "date": "2026-12-18",
-    "value": 152.65,
+    "value": 31.85,
+    "n": 2
+   },
+   {
+    "date": "2026-12-19",
+    "value": 199.35,
     "n": 2
    }
   ],
@@ -1028,7 +1086,7 @@
    },
    {
     "date": "2026-12-05",
-    "value": 0.72,
+    "value": 0.71,
     "n": 3
    },
    {
@@ -1093,13 +1151,18 @@
    },
    {
     "date": "2026-12-18",
-    "value": 2.05,
+    "value": 1.37,
+    "n": 2
+   },
+   {
+    "date": "2026-12-19",
+    "value": 0.89,
     "n": 2
    }
   ]
  },
  "reports": {
-  "latest_daily": "learning/reports/daily-2026-12-18.md",
+  "latest_daily": "learning/reports/daily-2026-12-19.md",
   "latest_weekly": "learning/reports/weekly-2026-12-13.md",
   "weekly_summary": [
    "Spec checklist: 100% ทุกคลิปทั้งสัปดาห์ (12 คลิป, 2/วัน) เทียบกับ 56% เมื่อ 5 ธ.ค. และ 89% เมื่อ 6 ธ.ค.",
