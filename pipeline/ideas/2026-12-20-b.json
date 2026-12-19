@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-20-b",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 257,
+  "illusion_type": "stringfan",
+  "cols": 4,
+  "lines": 15,
+  "variant": 2,
+  "style": "stopmotion",
+  "ending": "push",
+  "ink": "navy"
+ },
+ "title": "Lit from one side? Nothing was shaded.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Which side faces the sun?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Four columns of squares"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Fifteen navy lines per fan"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Spread lines read as light"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "No sun. Just line spacing.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Left or right? Tell me below"
+  }
+ ],
+ "description": "Four columns of squares, each filled with fifteen straight navy lines fanned between the corners. Nothing is shaded and no light is drawn. Where the lines spread apart more paper shows through, so those faces look sunlit and the crowded ones look like they are in shadow. Which side looks lit to you, left or right?",
+ "facebook_caption": "Straight navy lines, no shading at all, yet one side looks sunlit. Which side faces the light for you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "lineart",
+  "satisfying",
+  "illusion",
+  "shorts"
+ ],
+ "youtube_title": "Lit from one side? Nothing was shaded. #shorts",
+ "duration_sec": 30,
+ "note": "Stringfan of the day (user rule). Brief 2026-12-19 angle 1: light angle again (19-b and 'No shading' lead), statement title, so it also serves as the stringfan control for E-2026-12-14-01. New vs 19-b: 4 cols / 15 lines / variant 2, navy ink, sun hook, left-or-right CTA. Ending push (previous stringfan orbit). Music rotates by slot.",
+ "for_date": "2026-12-20"
+}

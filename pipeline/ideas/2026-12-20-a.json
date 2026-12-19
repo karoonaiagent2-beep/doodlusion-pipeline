@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-20-a",
+ "illusion_type": "bulge",
+ "render": {
+  "seed": 251,
+  "illusion_type": "bulge",
+  "cell": 30,
+  "radius": 340,
+  "style": "stopmotion",
+  "ending": "pullout",
+  "ink": "orange"
+ },
+ "title": "1 flat grid. 0 lenses. Middle still zooms.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Does the centre look magnified?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "One flat grid of squares"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Middle squares drawn larger"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Edge squares kept small"
+  },
+  {
+   "start": 20,
+   "end": 24,
+   "text": "No lens. Just bigger squares.",
+   "style": "hook"
+  },
+  {
+   "start": 22,
+   "end": 27,
+   "text": "Magnified or not? Tell me below"
+  }
+ ],
+ "description": "There is no lens and no curved line on this page, only one flat grid of squares in orange ink. The squares in the middle are drawn larger and the ones near the edges stay small, so the centre looks as if it sits under a magnifying glass. Does the middle look magnified to you, or flat?",
+ "facebook_caption": "One flat grid of orange squares, no lens anywhere. Does the middle still look magnified to you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "grid",
+  "geometricart",
+  "satisfying",
+  "shorts"
+ ],
+ "youtube_title": "1 flat grid. 0 lenses. Middle still zooms. #shorts",
+ "duration_sec": 27,
+ "experiment": "E-2026-12-14-01",
+ "note": "E-2026-12-14-01 test 3/4 (number-led title on bulge), captions descriptive like control 2026-12-17-a (no explain-how step), per brief 2026-12-19 item 4. New angle vs last 2 bulges (dome count, flatten-it): magnifying-lens. Ink orange (warm family as control). Ending pullout (previous bulge sweep, other clip push). Music rotates by slot.",
+ "for_date": "2026-12-20"
+}
