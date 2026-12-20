@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-21-a",
+ "illusion_type": "bulge",
+ "render": {
+  "seed": 263,
+  "illusion_type": "bulge",
+  "cell": 38,
+  "radius": 290,
+  "style": "stopmotion",
+  "ending": "orbit",
+  "ink": "candy:radial"
+ },
+ "title": "0 curved lines. 1 balloon in the grid.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Can you pop this balloon?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Straight rows, ruler only"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Centre squares drawn larger"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Rows bunch up at edges"
+  },
+  {
+   "start": 20,
+   "end": 24,
+   "text": "No curves. Still inflated.",
+   "style": "hook"
+  },
+  {
+   "start": 22,
+   "end": 27,
+   "text": "Balloon or flat page? Tell me below"
+  }
+ ],
+ "description": "Every line on this page is straight and drawn with a ruler, in pink candy-coloured ink. The squares in the middle are drawn larger and the rows bunch up toward the edges, so the grid looks like a balloon pushing up through the paper. Not one curved line was drawn. Do you see a balloon or a flat page?",
+ "facebook_caption": "Only straight ruler lines, yet the grid puffs up like a balloon. Balloon or flat page for you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "grid",
+  "geometricart",
+  "satisfying",
+  "shorts"
+ ],
+ "youtube_title": "0 curved lines. 1 balloon in the grid. #shorts",
+ "duration_sec": 27,
+ "experiment": "E-2026-12-14-01",
+ "note": "E-2026-12-14-01 test 4/4 (number-led title on bulge), descriptive captions like tests 2-3 and control 17-a (no explain-how step, so the title stays the variable; explain-how is the next experiment E-2026-12-19-01), per brief 2026-12-20 item 4. New angle vs last bulges (flatten, dome count, closer, lens): balloon. Ink candy:radial (warm family as control). Ending orbit (previous bulge pullout, other clip sweep). Music rotates by slot.",
+ "for_date": "2026-12-21"
+}

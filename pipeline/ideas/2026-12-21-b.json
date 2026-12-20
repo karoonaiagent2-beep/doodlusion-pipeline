@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-21-b",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 269,
+  "illusion_type": "stringfan",
+  "cols": 5,
+  "lines": 14,
+  "variant": 0,
+  "style": "stopmotion",
+  "ending": "sweep",
+  "ink": "brown"
+ },
+ "title": "Ruler lines only. The wood looks carved.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Is this wood carved?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Five columns of squares"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Lines fan from each corner"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Crowded lines read as shadow"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "Flat paper. Nothing carved.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Carved in or flat? Tell me below"
+  }
+ ],
+ "description": "Five columns of squares, each filled with fourteen straight brown lines fanned out from the corners. Nothing is cut or shaded. Where the lines crowd together the paper reads as shadow, and where they spread it reads as a lit face, so the page looks like a carved wooden panel. Does it look carved in to you, or flat?",
+ "facebook_caption": "Straight brown lines on flat paper, yet it looks like carved wood. Carved in or flat for you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "lineart",
+  "satisfying",
+  "illusion",
+  "shorts"
+ ],
+ "youtube_title": "Ruler lines only. The wood looks carved. #shorts",
+ "duration_sec": 30,
+ "note": "Stringfan of the day (user rule). Brief 2026-12-20 angle 2: explain step in a stringfan ('Crowded lines read as shadow'), statement title. New angle: carved wood panel, brown ink, 5 cols / 14 lines / variant 0. Ending sweep (previous stringfan push). Tunnel angle 3 not used: only 2 slots and 1 must be stringfan, the other carries test 4/4. Music rotates by slot.",
+ "for_date": "2026-12-21"
+}
