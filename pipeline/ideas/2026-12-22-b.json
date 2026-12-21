@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-22-b",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 277,
+  "illusion_type": "stringfan",
+  "cols": 4,
+  "lines": 11,
+  "variant": 1,
+  "style": "stopmotion",
+  "ending": "pullout",
+  "ink": "fire:rows"
+ },
+ "title": "No lamp drawn. One side still glows.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Find the hidden lamp",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Four columns of squares"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Eleven lines in every fan"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Wide gaps look brighter"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "No lamp. Only straight lines.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Where is the light? Tell me below"
+  }
+ ],
+ "description": "Four columns of squares, each filled with eleven straight lines fanned from the corners in warm red-to-orange ink. Nothing is shaded. Where the lines spread apart the paper looks brighter, so one side of every block seems to catch light from a lamp that was never drawn. Where do you think the light comes from?",
+ "facebook_caption": "Straight lines in warm ink, no shading, yet one side seems lit by a hidden lamp. Where is the light for you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "lineart",
+  "satisfying",
+  "illusion",
+  "shorts"
+ ],
+ "youtube_title": "No lamp drawn. One side still glows. #shorts",
+ "duration_sec": 30,
+ "note": "Stringfan of the day (user rule). Brief 2026-12-21 angle 2: back to the light angle (like 19-b/20-b, same caption structure incl. 'gaps look brighter' step) in a warm ink (fire:rows), statement title, to see whether 21-b's 0 likes came from the brown wood look. 4 cols / 11 lines / variant 1. Ending pullout (previous stringfan sweep). Tunnel angle 3 not used: 2 slots, 1 must be stringfan. Pinned-comment experiment (angle 4) not started: E-2026-12-14-01 still running. Music rotates by slot.",
+ "for_date": "2026-12-22"
+}

@@ -1,0 +1,62 @@
+{
+ "id": "2026-12-22-a",
+ "illusion_type": "bulge",
+ "render": {
+  "seed": 271,
+  "illusion_type": "bulge",
+  "cell": 42,
+  "radius": 250,
+  "style": "stopmotion",
+  "ending": "push",
+  "ink": "berry:radial"
+ },
+ "title": "Just a flat grid. A ball hides underneath.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Is a ball under here?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "A flat grid of squares"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Middle squares drawn bigger"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Edge rows pinched tight"
+  },
+  {
+   "start": 20,
+   "end": 24,
+   "text": "No ball. Just bigger squares.",
+   "style": "hook"
+  },
+  {
+   "start": 22,
+   "end": 27,
+   "text": "Ball or flat paper? Tell me below"
+  }
+ ],
+ "description": "A plain grid of squares in berry-coloured ink. The squares in the middle are drawn bigger and the rows near the edges are pinched tight, so it looks like a ball is pushing up from under the paper. There is no ball and not one curved line. Do you see a ball or flat paper?",
+ "facebook_caption": "Only straight lines on flat paper, yet a ball seems to hide under the grid. Ball or flat paper for you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "grid",
+  "geometricart",
+  "satisfying",
+  "shorts"
+ ],
+ "youtube_title": "Just a flat grid. A ball hides underneath. #shorts",
+ "duration_sec": 27,
+ "note": "Brief 2026-12-21 angle 1: bulge with a new object angle (ball under the grid), statement title. No experiment: E-2026-12-14-01 is still running (4/4 posted, awaiting the ~24 h judgement), so nothing new starts per playbook; descriptive captions, no explain-how step. Ink berry:radial (new, warm-pink family). Ending push (previous bulge orbit, other clip pullout). Music rotates by slot.",
+ "for_date": "2026-12-22"
+}
