@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-23-b",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 281,
+  "illusion_type": "stringfan",
+  "cols": 5,
+  "lines": 15,
+  "variant": 1,
+  "style": "stopmotion",
+  "ending": "orbit",
+  "ink": "black"
+ },
+ "title": "These black stars were never drawn",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Find the black stars",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Five columns of squares"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Fans start at alternate corners"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Eight fans meet at one point"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "No stars drawn. Just crowded lines.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "How many stars? Tell me below"
+  }
+ ],
+ "description": "Five columns of squares, filled with nothing but straight black lines. Eight fans of lines meet at every other corner, and where they crowd together a dark star appears. No star was ever drawn on its own. How many full stars can you count?",
+ "facebook_caption": "Only straight black lines, yet dark stars appear wherever they crowd together. How many full stars can you count? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "lineart",
+  "satisfying",
+  "illusion",
+  "shorts"
+ ],
+ "youtube_title": "These black stars were never drawn #shorts",
+ "duration_sec": 30,
+ "note": "Stringfan of the day (user rule). Brief 2026-12-22 angle 1: black ink, find-the-shape angle (stars at the crowded corners), not light. Checked on a still of the finished drawing: 12 full stars. 5 cols / 15 lines / variant 1. Ending orbit (previous stringfan pullout, other clip sweep). Tunnel angle 3 not used: 2 slots. No experiment (E-2026-12-14-01 still running). Music rotates by slot.",
+ "for_date": "2026-12-23"
+}

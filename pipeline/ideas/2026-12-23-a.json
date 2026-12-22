@@ -1,0 +1,62 @@
+{
+ "id": "2026-12-23-a",
+ "illusion_type": "bulge",
+ "render": {
+  "seed": 283,
+  "illusion_type": "bulge",
+  "cell": 44,
+  "radius": 260,
+  "style": "stopmotion",
+  "ending": "sweep",
+  "ink": "red"
+ },
+ "title": "This checkered ball can't roll. It's flat.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Will this ball roll away?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "One red grid, line by line"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Lines bend inside one circle"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Darker checks shape one side"
+  },
+  {
+   "start": 20,
+   "end": 24,
+   "text": "It can't roll. It's flat.",
+   "style": "hook"
+  },
+  {
+   "start": 22,
+   "end": 27,
+   "text": "Roll left or right? Tell me below"
+  }
+ ],
+ "description": "A red checkered grid, like a picnic cloth, with a ball that looks ready to roll off the page. The grid lines bend inside one circle and the checks get darker on one side, and that is enough for your eye to see a solid ball. The page stays flat. If it could roll, would it go left or right?",
+ "facebook_caption": "A red checkered page with a ball that looks ready to roll away. It's completely flat. Would it roll left or right? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "checkered",
+  "geometricart",
+  "satisfying",
+  "shorts"
+ ],
+ "youtube_title": "This checkered ball can't roll. It's flat. #shorts",
+ "duration_sec": 27,
+ "note": "Brief 2026-12-22 angle 2: bulge, warm ink (red), new object angle (a ball that could roll, picnic-cloth checks), statement title. No experiment: E-2026-12-14-01 still running (closes at the 00:53 run), so the usual two-part CTA stays. Captions do not claim 'no curves' because the bulge pattern does draw bent lines and shading. Ending sweep (previous bulge push, other clip orbit). Music rotates by slot.",
+ "for_date": "2026-12-23"
+}
