@@ -17,6 +17,9 @@ Changes only via PR.
 
 ## Content (M)
 10. Facts are true: nothing claims a drawing is something it is not (no "real hole", no fake process).
+    Line claims match the drawing, checked against the renderer pattern or a preview frame, not only the text:
+    `bulge` draws bent lines, a circle outline and shading, so never "no curves", "0 bends", "only straight lines",
+    "no circle" or "ruler only" there. Straight-line claims are fine on `stringfan` (K-2026-12-22-04).
 11. Not a near-copy of an earlier clip: different type, or a different angle/question than the last 2 of that type
     (state.history).
 12. Something specific to this clip (playbook P4).
