@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-22T17:56:36Z",
+ "updated_at": "2026-12-23T02:13:58Z",
  "agents": [
   {
    "id": "orch",
@@ -14,7 +14,7 @@
    "kb_validated": 9,
    "experiments_open": 0,
    "experiments_done": 0,
-   "improvements_implemented": 4
+   "improvements_implemented": 5
   },
   {
    "id": "ana",
@@ -179,13 +179,6 @@
    "title": "Analyst brief labels interim experiment comparisons 'interim, not judged' and only calls an experiment result at min_n",
    "risk": "low",
    "pr": null
-  },
-  {
-   "id": "I-2026-12-22-01",
-   "agent": "orch",
-   "title": "QA item 10: line claims must match the drawing (no 'no curves / only straight lines' on bulge)",
-   "risk": "low",
-   "pr": "#22"
   }
  ],
  "improvements_implemented": [
@@ -251,6 +244,13 @@
    "title": "QA item 18 wording: music is the repo's own procedural synthwave/house/jazz (PR #13) or a user file in music/, not 'generated jazz'",
    "date": "2026-12-16",
    "pr": "#20"
+  },
+  {
+   "id": "I-2026-12-22-01",
+   "agent": "orch",
+   "title": "QA item 10: line claims must match the drawing (no 'no curves / only straight lines' on bulge)",
+   "date": "2026-12-22",
+   "pr": "#22"
   }
  ],
  "quality": {
