@@ -26,6 +26,11 @@ jobs:
           done
           which ffmpeg
           pip install -q -r requirements.txt
+      - name: No repeated picture (ledger/posted-art.json)
+        env: {SPEC: "${{ inputs.spec_json }}", ID: "${{ inputs.idea_id }}"}
+        run: |
+          mkdir -p out && printf '%s' "$SPEC" > "out/$ID.json"
+          python pipeline/image_guard.py check --spec "out/$ID.json" --id "$ID"
       - name: Render
         env: {SPEC: "${{ inputs.spec_json }}", ID: "${{ inputs.idea_id }}"}
         run: |

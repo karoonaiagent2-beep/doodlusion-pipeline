@@ -114,7 +114,8 @@ def _coeffs(src,dst):
         A.append([0,0,0,x,y,1,-v*x,-v*y]); B.append(v)
     return np.linalg.solve(np.array(A,float),np.array(B,float)).tolist()
 _src=[(0,0),(W,0),(W,H),(0,H)]; PCO=_coeffs(_src,[fwd(*p) for p in _src])
-proc=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{OW}x{OH}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium','-crf',str(RP.get('raw_crf',14)),'-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
+ART_ONLY=bool(os.environ.get('ART_ONLY'))   # pipeline/image_guard.py: only the finished line art, no video
+proc=None if ART_ONLY else subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{OW}x{OH}','-r',str(FPS),'-i','-','-c:v','libx264','-preset','medium','-crf',str(RP.get('raw_crf',14)),'-pix_fmt','yuv420p','-movflags','+faststart',out],stdin=subprocess.PIPE)
 grains=[rng.normal(0,2.6,(H,W,1)).astype(np.float32) for _ in range(4)]
 fno=[0]; GR=np.array([52,52,58],np.float32)
 STYLE=str(RP.get('style','stopmotion')); STOP=STYLE=='stopmotion'
@@ -357,7 +358,13 @@ def pat_stringfan(P):
     nc=int(P.get('cols',rng.choice([4,4,5]))); N=int(P.get('lines',rng.integers(11,16)))
     wg=float(P.get('grid_width',2.6)); wf=float(P.get('fan_width',1.35))
     gx=(PW-2*m)/nc; nr=max(2,int(round((PH-2*m)/gx))); gy=(PH-2*m)/nr; y0=m
-    variant=int(P.get('variant',rng.integers(0,3)))
+    # variant 0-2: the three original fixed patterns. Left out (or 'motif' given): a 2x2-cell motif of fan directions
+    # picked by the seed (16 bits -> 65,536 patterns; 0-2 are three of them), so a new seed draws a new picture.
+    v_old=rng.integers(0,3)   # drawn as before, so specs that set variant still render exactly as they did
+    variant=int(P['variant']) if 'variant' in P else -1
+    if variant<0:
+        mo=P.get('motif'); mo=int(mo) if mo is not None else int(rng.integers(0,1<<16))
+        MOTIF=[(mo>>b)&1 for b in range(16)]; print('stringfan motif',mo,flush=True)
     st=[]
     for i in range(1,nc):
         x=m+i*gx; pts=[(x,y) for y in np.linspace(m,PH-m,40)]
@@ -385,7 +392,8 @@ def pat_stringfan(P):
         for t,(A,B) in enumerate(tris):
             if variant==0: pick_a=(t%2==0)
             elif variant==1: pick_a=((i+j+t)%2==0)
-            else: pick_a=((i+t)%2==0)
+            elif variant==2: pick_a=((i+t)%2==0)
+            else: pick_a=bool(MOTIF[((j%2)*2+(i%2))*4+t])
             V,O=(A,B) if pick_a else (B,A)
             for k in range(1,N):
                 q=(O[0]+(C[0]-O[0])*k/N, O[1]+(C[1]-O[1])*k/N)
@@ -798,6 +806,11 @@ def plen(p): return sum(math.hypot(p[i+1][0]-p[i][0],p[i+1][1]-p[i][1]) for i in
 TOTAL=int(DUR*FPS); HOLD=int(FPS*(float(RP.get('end_sec',4.0)) if STOP else 3.5))
 border=[(m,m),(PW-m,m),(PW-m,PH-m),(m,PH-m),(m,m)]
 strokes=[(border,MW)]+strokes
+if ART_ONLY:   # the finished drawing, ink colour ignored: white lines + shading on black, paper size -> <out>.art.png
+    ART=Image.new('L',(PW*S,PH*S),0); adr=ImageDraw.Draw(ART)
+    for p,w in strokes: marker(adr,p,w)
+    a_=np.clip(np.asarray(ART,np.float32)/255+np.asarray(D,np.float32),0,1)
+    Image.fromarray((a_*255).astype(np.uint8)).resize((PW,PH),Image.BILINEAR).save(out+'.art.png'); sys.exit(0)
 STAGE_AT={k+1:n for n,k in STG}; STAGES=[{'name':'grid' if KIND=='stringfan' else 'outline','start':0.0}]
 Ls=[plen(p) for p,_ in strokes]; work=TOTAL-HOLD
 share=(float(RP.get('line_share',0.32)) if STOP else 0.42) if regions else 0.97

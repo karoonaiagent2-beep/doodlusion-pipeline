@@ -53,6 +53,11 @@ read everything from state.json and this repo. Keep light runs short. Never ment
    `learning/experiments.jsonl` as the playbook says (one clip test, one control), and commit that file.
    Write exactly 2 new ideas for TOMORROW
    (mix illusion types, 30 s (25-35), never repeat state.history) and dispatch render.yml for both right away
+   No repeated pictures (user rule 2026-12-20, "รูปห้ามซ้ำ"): before dispatching, run
+   `python3 pipeline/image_guard.py check --spec <idea.json>` for each idea (a few seconds, no video). It compares the
+   finished drawing with every posted one in `ledger/posted-art.json`, ignoring ink colour; exit 1 = same picture:
+   change the seed/geometry/type and check again. render.yml and publish.yml run the same check and refuse a repeat;
+   publish.yml records each posted picture in the ledger.
    Music: leave `music_genre` out of the spec (the renderer rotates synthwave / house / jazz by clip slot,
    see music/README.txt) unless the brief or the user asks for a genre; note the genre in the preview mail.
    (~8 min each, done overnight). Status `candidate`.
@@ -109,7 +114,10 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 Follow the user's reference reel: no pen/hand in every shot; lines appear by themselves, stop-motion
 style; end with a zoom-out reveal. renderer/render.py now supports `render.style = "stopmotion"` (since 2026-12-04):
 set it on every new candidate (and mention it in the morning mail).
-Illusion types: tubes, bulge, tunnel, ripple, cubes, stringfan (cols 4-5, lines 11-15, variant 0-2; ink only).
+Illusion types: tubes, bulge, tunnel, ripple, cubes, stringfan (cols 4-5, lines 11-15; ink only).
+stringfan: leave `variant` OUT (since 2026-12-20): the seed then picks one of 65,536 fan motifs, so a new seed is a new
+picture. `variant` 0-2 are three fixed pictures that were all posted several times already; the guard refuses them.
+Changing only the ink colour or `lines` does not make a new picture.
 The user likes stringfan best (matches their reference reel): include 1 stringfan per day (of the 2).
 New types (since 2026-12-10, user approved the samples in /mnt/project-files/illusion-styles/samples_contact_sheet.jpg):
 spiral (3D tubes twisting into a centre), sunburst (rays converging on an off-centre apex), zigzag (chevron vortex),

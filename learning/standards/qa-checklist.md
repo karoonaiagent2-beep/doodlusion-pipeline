@@ -25,6 +25,8 @@ Changes only via PR.
 12. Something specific to this clip (playbook P4).
 13. Facebook post text has no YouTube-only tags (#shorts): automatic once I-2026-12-08-04 is merged.
 13b. `render.ending` differs from the other clip of the day and from the previous clip of the same type.
+13c. The drawing is not a repeat of any posted clip: `pipeline/image_guard.py check` passes (another ink colour alone is
+    still the same picture; user rule 2026-12-20).
 
 ## Video and sound (M, when a preview was downloaded; at most 1 clip per day)
 14. First frame is the finished drawing; last frame matches the first (loop).
