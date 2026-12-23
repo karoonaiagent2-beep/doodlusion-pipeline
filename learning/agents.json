@@ -6,7 +6,7 @@
    "name": "Orchestrator",
    "th": "ผู้คุมทีม",
    "covers": "Head Agent / Creative Director + QA & Compliance",
-   "focus": "Get PR #15 (QA 9/19) and PR #20 (QA 18) decided so repeat wording errors stop; same CTA template across one day (QA 11 is per type only)",
+   "focus": "Open the PR for I-2026-12-18-01 (freezedetect in the render workflow) and find why stringfan got 0 comments in 7 clips (14-20 Dec)",
    "topics": [
     "creative direction",
     "content strategy",
@@ -29,7 +29,7 @@
    "name": "Analyst",
    "th": "นักวิเคราะห์",
    "covers": "Research Agent + Data Analyst",
-   "focus": "Wilson + Newcombe on the scoreboard (I-2026-12-09-01) and why like rate fell from 1.22% to 0.72% this week",
+   "focus": "Judge E-2026-12-14-01 once at 4/4 (no peeking, K-2026-12-18-02) and open the PR for I-2026-12-18-02 (interim label in the brief)",
    "topics": [
     "advanced research and source verification",
     "fact checking and primary sources",
@@ -48,7 +48,7 @@
    "name": "Idea",
    "th": "นักคิดไอเดีย",
    "covers": "Content Strategist / Scriptwriter",
-   "focus": "Hooks for the weak types (orbs, tubes) and informative statement or number titles instead of yes/no questions (K-2026-12-16-04); never \"just pencil\"",
+   "focus": "CTA questions that actually get comments (4 comments in 14 clips, 14-20 Dec); one variable per experiment; prepare E-2026-12-19-01",
    "topics": [
     "storytelling and structure",
     "hook design",
@@ -64,7 +64,7 @@
    "name": "Renderer",
    "th": "ช่างเรนเดอร์",
    "covers": "Graphic Designer / Visual + Video Editor / Production",
-   "focus": "Pacing: more visual change per second (step captions every ~3 s, K-2026-12-12-02) after E-2026-12-08-01 ends",
+   "focus": "Get one change into production: ending moves (sweep/pullout lower, K-2026-12-19-04, needs another week) or step-caption pacing (K-2026-12-12-02)",
    "topics": [
     "visual storytelling and composition",
     "color and typography (captions)",
@@ -82,7 +82,7 @@
    "name": "Publisher",
    "th": "คนโพสต์คลิป",
    "covers": "Publishing / Growth (incl. Mailer and Approval steps)",
-   "focus": "Posting time for our audience (K-2026-12-13-01 is a hypothesis) and Facebook caption hygiene",
+   "focus": "Posting time from our own data (views/h at equal age by publish hour; K-2026-12-13-01 is a hypothesis) and Facebook caption hygiene",
    "topics": [
     "YouTube recommendation system (official docs first)",
     "Facebook Reels distribution",
