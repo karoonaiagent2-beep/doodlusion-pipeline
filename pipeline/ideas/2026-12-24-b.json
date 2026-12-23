@@ -1,0 +1,62 @@
+{
+ "id": "2026-12-24-b",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 313,
+  "illusion_type": "stringfan",
+  "cols": 4,
+  "lines": 15,
+  "style": "stopmotion",
+  "ending": "sweep",
+  "ink": "black"
+ },
+ "title": "Look for squares. Then see the diamonds.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Spot the hidden diamonds",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "First, twenty-four upright squares"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "One X crosses every square"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Fourteen lines fill each fan"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "Squares tilt. Diamonds everywhere.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Squares or diamonds first?"
+  }
+ ],
+ "description": "Twenty-four upright squares, one X through each, then fans of straight black lines. Look at the grid and you see squares. Look at the diagonals and the same lines turn into diamonds. Squares or diamonds first?",
+ "facebook_caption": "Twenty-four squares, one X through each, and nothing but straight black lines. Look again and the page turns into diamonds. Squares or diamonds first?",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "lineart",
+  "satisfying",
+  "illusion",
+  "shorts"
+ ],
+ "youtube_title": "Look for squares. Then see the diamonds. #shorts",
+ "duration_sec": 30,
+ "note": "Stringfan of the day (user rule). Brief 2026-12-23 angle 1: black ink, new seed (new motif), find-the-shape hook. New angle vs last 2 stringfans (light, stars): squares vs diamonds. E-2026-12-21-01 test 1/4: CTA is one question only, also in description and Facebook caption. Line and square counts checked in the pattern and on a still. Ending sweep (previous stringfan orbit, other clip push). Music rotates by slot.",
+ "for_date": "2026-12-24"
+}

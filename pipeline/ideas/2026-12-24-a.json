@@ -1,0 +1,60 @@
+{
+ "id": "2026-12-24-a",
+ "illusion_type": "sunburst",
+ "render": {
+  "seed": 293,
+  "illusion_type": "sunburst",
+  "style": "stopmotion",
+  "ending": "push",
+  "ink": "sunset:radial"
+ },
+ "title": "Move one point and a circle becomes a cone",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Where do the rays meet?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "First, one plain circle"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Rays aim at one off-center point"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Colors swap at the circle's edge"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "One point. Not the center.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Cone or hole? Tell me below"
+  }
+ ],
+ "description": "One circle, and a set of straight rays. Outside the circle they line up with its center. Inside, they all run to a single point pushed off to one side, and that small shift is enough for a flat circle to look like a cone, or a hole. Which one do you see first?",
+ "facebook_caption": "Inside this circle every ray runs to one point, and it isn't the center. That small shift turns a flat circle into a cone, or a hole. Which do you see? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "sunburst",
+  "geometricart",
+  "satisfying",
+  "shorts"
+ ],
+ "youtube_title": "Move one point and a circle becomes a cone #shorts",
+ "duration_sec": 30,
+ "note": "Brief 2026-12-23 angle 2: first sunburst (slot 1 was bulge since 16 Dec), off-center apex, 'Where do the rays meet?' hook. Sunset radial ink. Two-part CTA kept: control clip for E-2026-12-21-01. Ending push (previous day sweep/orbit, other clip sweep). Checked on a still of the finished drawing. Music rotates by slot.",
+ "for_date": "2026-12-24"
+}
