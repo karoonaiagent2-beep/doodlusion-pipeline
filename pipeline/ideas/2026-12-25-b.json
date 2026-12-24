@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-25-b",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 349,
+  "illusion_type": "stringfan",
+  "cols": 5,
+  "lines": 13,
+  "style": "stopmotion",
+  "ending": "pullout",
+  "ink": "black"
+ },
+ "title": "One corner looks closer. None of them is.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Which corner is closest?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Five columns, seven rows"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "An X splits every square"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Twelve lines fill each fan"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "All flat. No corner is closer.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Dark corners: near or far?"
+  }
+ ],
+ "description": "Thirty-five squares, an X through each one, and fans of straight black lines. Where the lines crowd into a corner it turns dark, and your eye gives that corner a depth of its own. Every corner sits on the same flat page. Dark corners: near or far?",
+ "facebook_caption": "Thirty-five squares filled with straight black lines. Some corners seem to push out and some sink in, yet they all sit on the same flat page. Dark corners: near or far?",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "lineart",
+  "satisfying",
+  "illusion",
+  "shorts"
+ ],
+ "youtube_title": "One corner looks closer. None of them is. #shorts",
+ "duration_sec": 30,
+ "experiment": "E-2026-12-21-01",
+ "note": "Stringfan of the day (user rule). Brief 2026-12-24 angle 1: black ink, new seed, 'Which corner is closest?' hook. New angle vs last 2 stringfans (stars, diamonds): near/far corners. E-2026-12-21-01 test 2/4: CTA is one question only, also in description and Facebook caption. Counts (5x7 squares, 12 lines per fan) checked in the pattern and on a still. Ending pullout (previous stringfan sweep, other clip orbit). Music rotates by slot.",
+ "for_date": "2026-12-25"
+}

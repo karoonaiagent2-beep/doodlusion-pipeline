@@ -1,0 +1,60 @@
+{
+ "id": "2026-12-25-a",
+ "illusion_type": "well",
+ "render": {
+  "seed": 331,
+  "illusion_type": "well",
+  "style": "stopmotion",
+  "ending": "orbit",
+  "ink": "ocean:radial"
+ },
+ "title": "This grid is going down the drain. It's flat.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Is this grid draining?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Lines swerve around one point"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Cross lines twist the same way"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Squares darken near the hole"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "No drain. Just a bent grid.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Drain or flat page? Tell me below"
+  }
+ ],
+ "description": "A checkered grid in ocean colors that seems to swirl down a drain. Every line swerves around the same point, and the squares get darker the closer they sit to it. Your eye reads that as depth, but the page stays flat. Do you see a drain or a flat page?",
+ "facebook_caption": "A checkered grid that looks like it's swirling down a drain. The lines bend around one point, the squares get darker, and the page stays flat. Drain or flat page for you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "checkered",
+  "geometricart",
+  "satisfying",
+  "shorts"
+ ],
+ "youtube_title": "This grid is going down the drain. It's flat. #shorts",
+ "duration_sec": 30,
+ "note": "Brief 2026-12-24 angle 2: first well (never posted), statement title, new object angle (drain). Ink ocean:radial. Two-part CTA kept: same-day control for E-2026-12-21-01. No 'straight lines' claim: the grid is bent. Ending orbit (previous day push/sweep, other clip pullout). Pattern checked on a still. Music rotates by slot.",
+ "for_date": "2026-12-25"
+}
