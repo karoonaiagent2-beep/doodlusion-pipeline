@@ -1,0 +1,60 @@
+{
+ "id": "2026-12-26-a",
+ "illusion_type": "contour",
+ "render": {
+  "seed": 401,
+  "ending": "sweep",
+  "ink": "ocean",
+  "illusion_type": "contour",
+  "style": "stopmotion"
+ },
+ "title": "This map has no height. Your eye adds it.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Climb up or fall in?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Wavy rings circle one dark dot"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Dark and light bands take turns"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Each band fades across its width"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "No height. Just rings and shading.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Hill or hole? Tell me below"
+  }
+ ],
+ "description": "Wavy rings in ocean colors, spreading out from one dark dot like the height lines on a map. Dark and light bands take turns, and each one fades across its width, so your eye reads them as steps. The page itself has no height at all. Do you see a hill or a hole?",
+ "facebook_caption": "Wavy rings around one dark dot, like the height lines on a map. The shading makes them look like steps, but the page is completely flat. Hill or hole for you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "topography",
+  "lineart",
+  "satisfying",
+  "shorts"
+ ],
+ "youtube_title": "This map has no height. Your eye adds it. #shorts",
+ "duration_sec": 30,
+ "note": "Brief 2026-12-25 angle 2: first contour (never posted), 'Hill or hole?', new angle: a height map. Ink ocean. Two-part CTA kept: same-day control for E-2026-12-21-01. No 'straight lines' claim: rings are wavy and shaded. Ending sweep (previous day orbit/pullout, other clip push). Pattern checked on a still. Music rotates by slot.",
+ "for_date": "2026-12-26"
+}

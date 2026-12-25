@@ -1,0 +1,64 @@
+{
+ "id": "2026-12-26-b",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 367,
+  "cols": 4,
+  "lines": 13,
+  "motif": 61455,
+  "ending": "push",
+  "ink": "black",
+  "illusion_type": "stringfan",
+  "style": "stopmotion"
+ },
+ "title": "An hourglass hides in these straight lines",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Can you find the hourglass?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Twenty-four squares, an X in each"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Twelve straight lines fill each fan"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Four fans meet at every crossing"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "Turn it sideways: a bow tie.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Hourglass or bow tie?"
+  }
+ ],
+ "description": "Twenty-four squares, an X through each one, and fans of twelve straight black lines. Where four fans meet, they form an hourglass. At the next crossing the same shape lies on its side and becomes a bow tie. Hourglass or bow tie?",
+ "facebook_caption": "Only straight black lines, yet an hourglass hides where the fans meet. At the next crossing it lies on its side and turns into a bow tie. Hourglass or bow tie?",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "lineart",
+  "satisfying",
+  "illusion",
+  "shorts"
+ ],
+ "youtube_title": "An hourglass hides in these straight lines #shorts",
+ "duration_sec": 30,
+ "experiment": "E-2026-12-21-01",
+ "note": "Stringfan of the day (user rule). Brief 2026-12-25 angle 1: black ink, new hidden shape (hourglass / bow tie), not squares, diamonds, stars or corners. Motif 61455 set on purpose so the shape is clean: every inner crossing has 4 fans, alternating upright and sideways. E-2026-12-21-01 test 3/4: CTA is one question only, also in description and Facebook caption. Counts (4x6 squares, 12 lines per fan) checked in the pattern and on a still. Ending push (previous stringfan pullout, other clip sweep). Music rotates by slot.",
+ "for_date": "2026-12-26"
+}
