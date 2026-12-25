@@ -95,9 +95,13 @@ read everything from state.json and this repo. Keep light runs short. Never ment
    - Scoreboard: top 3 and bottom 3 clips with numbers: views, views/h, like rate %, comment rate %, age h.
      Never rank on views alone: Shorts views count every start and replay (learning/playbook.md P1).
      Show like rate % and comment rate % with their Wilson 95% range (e.g. 0.98 [0.53-1.79]). Call a difference
-     between two clips or groups real only when the Newcombe-Wilson 95% range of the difference excludes 0;
+     between two clips real only when the Newcombe-Wilson 95% range of the difference excludes 0;
      otherwise write "ranges overlap, no conclusion" (learning/knowledge.jsonl K-2026-12-08-07).
+     Newcombe is for two single clips. For groups of clips use a clip-level permutation test, because clips differ
+     from each other more than chance (K-2026-12-22-02), and say so when the grouping was chosen after seeing the data.
    - Update any `running` experiment in learning/experiments.jsonl with the numbers you see (result notes only).
+     Before `min_n` is reached, label the comparison "interim, not judged" and never call it real, a win or a loss
+     (K-2026-12-18-02); the learning run judges it once.
    - What to do more / less (illusion types, hooks, lengths, slots), each with the evidence.
    - 3 concrete idea angles for tonight + 1 experiment to test.
    - Sources.
