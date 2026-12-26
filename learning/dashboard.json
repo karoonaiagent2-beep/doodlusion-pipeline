@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-26T18:02:48Z",
+ "updated_at": "2026-12-26T18:03:11Z",
  "agents": [
   {
    "id": "orch",
@@ -170,7 +170,7 @@
    "title": "Statement hook vs question or command hook",
    "status": "proposed",
    "metric": "like rate per clip at ~28 h with a clip-level permutation test; comment rate as a guard; judged once",
-   "result": "PROPOSED 2026-12-27 by the learning run (report date 26 Dec). LAST in the queue, after E-2026-12-21-01. Evidence: none of our 44 posted clips has a statement hook; question vs command shows no difference (0.79% vs 0.73%, p = 0.74, K-2026-12-26-02); Vista Social reports statements above question openings on seven networks, without effect sizes (K-2026-12-26-03)."
+   "result": "PROPOSED 2026-12-27 by the learning run (report date 26 Dec). LAST in the queue, after E-2026-12-21-01. Evidence: none of our 44 posted clips has a plain statement hook; question vs command shows no difference (0.79% vs 0.73%, p = 0.74, K-2026-12-26-02); Vista Social reports statements above question openings on seven networks, without effect sizes (K-2026-12-26-03)."
   }
  ],
  "experiments_closed": 3,
