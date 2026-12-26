@@ -1,0 +1,60 @@
+{
+ "id": "2026-12-27-a",
+ "illusion_type": "coils",
+ "render": {
+  "seed": 419,
+  "illusion_type": "coils",
+  "style": "stopmotion",
+  "ending": "pullout",
+  "ink": "candy:radial"
+ },
+ "title": "One spring looks nearest. They are all the same.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Which spring is nearest?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Small rings start at the center"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Each ring outward is bigger"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Every ring holds a smaller ring"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "The same spring, thirteen times.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Toward you or away? Tell me below"
+  }
+ ],
+ "description": "Thirteen springs in candy colors, all running out of one center point. One of them may look nearer than the rest, but it is the same spring turned to a new angle thirteen times. The rings grow at a steady rate from the center out, and your eye reads that growth as distance. Do the springs come toward you or go away?",
+ "facebook_caption": "Thirteen springs run out of one point, and one of them may look nearer. It is the same spring every time, only turned. Bigger rings read as closer, and the page stays flat. Toward you or away? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "springs",
+  "geometricart",
+  "satisfying",
+  "shorts"
+ ],
+ "youtube_title": "One spring looks nearest. They are all the same. #shorts",
+ "duration_sec": 30,
+ "note": "Brief 2026-12-26 angle 2: first coils (never posted), 'Which spring is nearest?', new object angle (one spring copied thirteen times). Ink candy:radial. Two-part CTA kept: same-day control for E-2026-12-21-01. Spring count and ring layout checked in the pattern and on a still. Ending pullout (previous day sweep/push, other clip orbit). Music rotates by slot.",
+ "for_date": "2026-12-27"
+}

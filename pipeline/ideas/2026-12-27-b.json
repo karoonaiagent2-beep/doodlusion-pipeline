@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-27-b",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 379,
+  "illusion_type": "stringfan",
+  "cols": 4,
+  "lines": 14,
+  "style": "stopmotion",
+  "ending": "orbit",
+  "ink": "black"
+ },
+ "title": "Same number of lines. Some squares look deeper.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Which square sinks deepest?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Twenty-four squares, an X in each"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Four fans fill every square"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Thirteen straight lines per fan"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "None. Every square is flat.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Do the squares sink or rise?"
+  }
+ ],
+ "description": "Twenty-four squares, an X through each one, and four fans of thirteen straight black lines inside. Every square gets the same number of lines. Only the corners the fans start from change, and that is enough to make some squares look deeper than others. Do the squares sink or rise?",
+ "facebook_caption": "Every square here holds four fans of thirteen straight lines. Only the starting corners change, yet some squares look deeper than others. Do the squares sink or rise?",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "lineart",
+  "satisfying",
+  "illusion",
+  "shorts"
+ ],
+ "youtube_title": "Same number of lines. Some squares look deeper. #shorts",
+ "duration_sec": 30,
+ "experiment": "E-2026-12-21-01",
+ "note": "Stringfan of the day (user rule). Brief 2026-12-26 angle 1: black ink, new seed, depth hook 'Which square sinks deepest?'. New angle vs last 2 stringfans (closest corner, hourglass): same line count in every square, different depth. E-2026-12-21-01 test 4/4: CTA is one question only, also in description and Facebook caption. Counts (4x6 squares, 4 fans of 13 lines) checked in the pattern and on a still. Ending orbit (previous stringfan push, other clip pullout). Music rotates by slot.",
+ "for_date": "2026-12-27"
+}
