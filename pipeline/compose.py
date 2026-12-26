@@ -18,6 +18,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BRAND_DIR = os.path.join(ROOT, "brand")
 FPS = 30
 HOOK_P, REVEAL_P, END_P = 4, 8, 4
+MIN_STEP_SEC = 2.5   # shortest time between two step captions
 # output size, scale of the 1080x1920 source inside it (wider frames crop some desk above/below the page)
 RATIOS = {"9:16": ((1080, 1920), 1.0), "16:9": ((1920, 1080), 0.65), "4:5": ((1080, 1350), 0.80)}
 TAGLINE_FALLBACK = "Doodle Your Mind."
@@ -200,12 +201,21 @@ class Clip:
 
         def snap(t):
             return self.t_draw + round((t - self.t_draw) / (2 * P)) * 2 * P
-        starts = sorted(snap(self.t_draw + s["start"] / rev_src * (self.t_rev - self.t_draw)) for s in draw_st[:len(steps)])
-        # follow the renderer's stages only when they spread over the drawing; otherwise space the steps evenly
-        if not (steps and len(starts) == len(steps) and (len(steps) == 1 or starts[-1] - self.t_draw >= 0.5 * (self.t_rev - self.t_draw))):
-            w = (self.t_rev - self.t_draw) / max(1, len(steps))
-            starts = [snap(self.t_draw + i * w) for i in range(len(steps))]
-        starts = [max(s, self.t_draw + 2 * P) if i == 0 else s for i, s in enumerate(starts)] + [self.t_rev]
+        # follow the renderer's stages, however early they come: step 1 on the first stage, the last step on the last
+        # stage, the others on their own stage or spread evenly between when there are more steps than stages
+        at = sorted(self.t_draw + s["start"] / rev_src * (self.t_rev - self.t_draw) for s in draw_st)
+        n = len(steps)
+        if n > 1 and len(at) >= 2:
+            starts = at[:n] if len(at) >= n else [at[0] + (at[-1] - at[0]) * i / (n - 1) for i in range(n)]
+        else:                                          # no usable stages: space the steps evenly
+            w = (self.t_rev - self.t_draw) / max(1, n)
+            starts = [self.t_draw + i * w for i in range(n)]
+        # on a cut, and each step stays long enough to read: a later step waits, but always fits before the reveal
+        gap = math.ceil(MIN_STEP_SEC / (2 * P)) * 2 * P
+        for i in range(n):
+            lo = self.t_draw + 2 * P if i == 0 else starts[i - 1] + gap
+            starts[i] = min(max(snap(starts[i]), lo), self.t_rev - (n - i) * gap)
+        starts.append(self.t_rev)
         self.subs = []
         for i, text in enumerate(steps):
             a, b = starts[i], min(starts[i + 1], starts[i] + max(12 * P, 5.5)) - 0.12
