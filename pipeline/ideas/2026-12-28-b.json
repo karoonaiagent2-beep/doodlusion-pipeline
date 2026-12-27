@@ -1,0 +1,62 @@
+{
+ "id": "2026-12-28-b",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 389,
+  "cols": 4,
+  "lines": 12,
+  "ending": "sweep",
+  "ink": "black",
+  "illusion_type": "stringfan",
+  "style": "stopmotion"
+ },
+ "title": "Looks like origami. Not one fold in it.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Which way does it fold?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Diagonal lines cross every square"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Each square splits into four triangles"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Eleven straight lines fan each triangle"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "No folds. The page is flat.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Mountain or valley? Tell me below"
+  }
+ ],
+ "description": "It looks like a sheet of folded origami, but there is not one crease in it. Every square is split into four triangles, and each triangle holds a fan of eleven straight black lines. Where the lines crowd together the page seems to fold away from you. In origami a fold that points up is a mountain and a fold that points down is a valley. Which do you see?",
+ "facebook_caption": "It looks like folded origami, but it is only straight black lines on a flat page. Where the lines crowd together, your eye adds a fold. Mountain fold or valley fold? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "origami",
+  "lineart",
+  "satisfying",
+  "shorts"
+ ],
+ "youtube_title": "Looks like origami. Not one fold in it. #shorts",
+ "duration_sec": 30,
+ "note": "Stringfan of the day (user rule). Brief 2026-12-27 angle 1: black ink, new seed, 'Which way does it fold?'. New angle vs last 2 stringfans (hourglass, depth): origami folds. 4 columns: with 5 the drawing was close to 2026-12-23-b (0.926). Two-part CTA: same-period control for E-2026-12-21-01, no new experiment. Counts (4 triangles per square, 11 lines per fan) checked in the pattern and on a still. Ending sweep (previous stringfan orbit, other clip push). Music rotates by slot.",
+ "for_date": "2026-12-28"
+}

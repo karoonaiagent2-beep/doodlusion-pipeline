@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-28-a",
+ "illusion_type": "spiral",
+ "render": {
+  "seed": 439,
+  "arms": 12,
+  "ending": "push",
+  "ink": "sunset",
+  "illusion_type": "spiral",
+  "style": "stopmotion"
+ },
+ "title": "Twelve ropes twist into one dot. Or out of it?",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Twisting in or out?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Twelve curved lines leave one dot"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Ribs grow from the center outward"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Shading turns them into ropes"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "Nothing turns. The page is flat.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "In or out? Tell me below"
+  }
+ ],
+ "description": "Twelve ropes in sunset colors, all meeting at one dark dot. Each one is only two curved lines, a row of short ribs and some shading. The ribs crowd together near the dot and spread apart at the edges, so your eye reads distance and even a twist. Do the ropes twist in or come out?",
+ "facebook_caption": "Twelve ropes meet at one dark dot. The ribs get tighter toward the middle, so your eye adds depth and a twist, but nothing on the page turns. In or out for you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "spiral",
+  "geometricart",
+  "satisfying",
+  "shorts"
+ ],
+ "youtube_title": "Twelve ropes twist into one dot. Or out of it? #shorts",
+ "duration_sec": 30,
+ "note": "Brief 2026-12-27 angle 2: first spiral (never posted), 'Twisting in or out?', new object angle (twelve ropes, one dot). Ink sunset. Two-part CTA: same-period control for E-2026-12-21-01, no new experiment. No 'straight lines' claim: lines are curved and shaded. Arm count fixed at 12; pattern checked on a still. Ending push (previous day pullout/orbit, other clip sweep). Music rotates by slot.",
+ "for_date": "2026-12-28"
+}
