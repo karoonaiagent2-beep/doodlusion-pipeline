@@ -6,7 +6,7 @@
    "name": "Orchestrator",
    "th": "ผู้คุมทีม",
    "covers": "Head Agent / Creative Director + QA & Compliance",
-   "focus": "Open the PR for I-2026-12-18-01 (freezedetect in the render workflow) and find why stringfan got 0 comments in 7 clips (14-20 Dec)",
+   "focus": "Follow up PR #23, #24, #25 (no new QA PR until they are decided) and check hook, title and captions against the finished drawing on every clip (K-2026-12-23-06)",
    "topics": [
     "creative direction",
     "content strategy",
@@ -29,7 +29,7 @@
    "name": "Analyst",
    "th": "นักวิเคราะห์",
    "covers": "Research Agent + Data Analyst",
-   "focus": "Judge E-2026-12-14-01 once at 4/4 (no peeking, K-2026-12-18-02) and open the PR for I-2026-12-18-02 (interim label in the brief)",
+   "focus": "Judge E-2026-12-21-01 once (report date 29 Dec, no peeking) and find what differs behind the like-rate drop of 21-27 Dec at equal age (K-2026-12-27-04)",
    "topics": [
     "advanced research and source verification",
     "fact checking and primary sources",
@@ -48,7 +48,7 @@
    "name": "Idea",
    "th": "นักคิดไอเดีย",
    "covers": "Content Strategist / Scriptwriter",
-   "focus": "CTA questions that actually get comments (4 comments in 14 clips, 14-20 Dec); one variable per experiment; prepare E-2026-12-19-01",
+   "focus": "Get comments and likes back: name what is visible in the drawing, then start the next queued experiment after E-2026-12-21-01 closes, one variable only",
    "topics": [
     "storytelling and structure",
     "hook design",
@@ -64,7 +64,7 @@
    "name": "Renderer",
    "th": "ช่างเรนเดอร์",
    "covers": "Graphic Designer / Visual + Video Editor / Production",
-   "focus": "Get one change into production: ending moves (sweep/pullout lower, K-2026-12-19-04, needs another week) or step-caption pacing (K-2026-12-12-02)",
+   "focus": "Get PR #25 (step captions follow the drawing) into production and check it on the first clip rendered after the merge; prepare the optional 3 s CTA setting (I-2026-12-24-01)",
    "topics": [
     "visual storytelling and composition",
     "color and typography (captions)",
@@ -82,7 +82,7 @@
    "name": "Publisher",
    "th": "คนโพสต์คลิป",
    "covers": "Publishing / Growth (incl. Mailer and Approval steps)",
-   "focus": "Posting time from our own data (views/h at equal age by publish hour; K-2026-12-13-01 is a hypothesis) and Facebook caption hygiene",
+   "focus": "Facebook caption hygiene (the two-part CTA lines differ per platform during the test) and what a pinned first comment would take, for the user to decide (K-2026-12-24-06)",
    "topics": [
     "YouTube recommendation system (official docs first)",
     "Facebook Reels distribution",
