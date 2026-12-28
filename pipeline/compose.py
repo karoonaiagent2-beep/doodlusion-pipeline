@@ -73,6 +73,16 @@ def wrap(text, fnt, max_w):
     return lines + ([cur] if cur else [])
 
 
+def wrap_balanced(text, fnt, max_w):
+    """Subtitle lines: as few as wrap(), but break at a sentence end if there is one, else even out the two lines."""
+    lines, words = wrap(text, fnt, max_w), text.split()
+    if len(lines) != 2:
+        return lines
+    cuts = [(" ".join(words[:i]), " ".join(words[i:])) for i in range(1, len(words))]
+    cuts = [c for c in cuts if max(map(fnt.getlength, c)) <= max_w]
+    return list(min(cuts, key=lambda c: (c[0][-1] not in ".?!", max(map(fnt.getlength, c)))))
+
+
 class Raw:
     """forward-only reader of the raw clip (the timeline only ever moves forward through it)"""
     def __init__(self, path, w, h):
@@ -294,7 +304,7 @@ class View:
         self.sub_y = H * (0.74 if tall else 0.90)
         self.hook_y = H * (0.19 if tall else 0.16)
         # the subtitles' wrapped lines, once
-        self.subs = [(wrap(text, self.sub_f, W * 0.84), a, z) for text, a, z in clip.subs]
+        self.subs = [(wrap_balanced(text, self.sub_f, W * 0.84), a, z) for text, a, z in clip.subs]
 
     def _fit_hook(self, text, path):
         W = self.W
