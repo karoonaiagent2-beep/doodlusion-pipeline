@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-29-a",
+ "illusion_type": "zigzag",
+ "render": {
+  "seed": 443,
+  "spokes": 24,
+  "ending": "orbit",
+  "ink": "rainbow",
+  "illusion_type": "zigzag",
+  "style": "stopmotion"
+ },
+ "title": "Zigzags this flat shouldn't look this bumpy",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Peaks or valleys?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Zigzag lines leave one center point"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Zigzags grow wider toward the edge"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Color fills every other stripe"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "No bumps. Just zigzags and color.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Peaks or valleys? Tell me below"
+  }
+ ],
+ "description": "Twenty-four zigzag lines run out from one point, and color fills every other stripe between them. The zigzags are tiny in the middle and wide at the edge, so your eye reads them as ridges coming toward you. The page has no bumps at all. Do you see peaks or valleys?",
+ "facebook_caption": "Twenty-four zigzag lines, one center point, and color in every other stripe. The zigzags grow toward the edge, so a flat page starts to look bumpy. Peaks or valleys for you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "zigzag",
+  "rainbow",
+  "satisfying",
+  "shorts"
+ ],
+ "note": "Brief 2026-12-28 angle 2: first zigzag (never posted), 'Peaks or valleys?', new object angle (ridges on a flat page). Ink rainbow. Two-part CTA kept, no new experiment (E-2026-12-21-01 still running). Line count fixed at 24; pattern checked on a still. No 'straight lines' claim. Ending orbit (29 Dec posts use push and sweep, other clip pullout). Music rotates by slot.",
+ "youtube_title": "Zigzags this flat shouldn't look this bumpy #shorts",
+ "duration_sec": 30,
+ "for_date": "2026-12-29"
+}

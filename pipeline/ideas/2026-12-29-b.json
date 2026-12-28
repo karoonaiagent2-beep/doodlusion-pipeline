@@ -1,0 +1,62 @@
+{
+ "id": "2026-12-29-b",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 397,
+  "cols": 4,
+  "lines": 13,
+  "ending": "pullout",
+  "ink": "black",
+  "illusion_type": "stringfan",
+  "style": "stopmotion"
+ },
+ "title": "Two lines cross. Which one is on top?",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Which lines cross in front?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Two diagonals cross in every square"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "They split it into four triangles"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Twelve straight lines fan each triangle"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "Neither. They share one flat page.",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Over or under? Tell me below"
+  }
+ ],
+ "description": "Two diagonals cross in every square, and each of the four triangles they make holds a fan of twelve straight black lines. Where the fans crowd into a corner, one diagonal can seem to pass over the other, like a woven strip. Nothing is in front: every line lies on the same flat page. Which diagonal looks on top to you?",
+ "facebook_caption": "Two diagonals cross in every square, and fans of straight black lines fill the gaps. One diagonal can seem to pass over the other, but every line lies on the same flat page. Over or under? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "lineart",
+  "satisfying",
+  "illusion",
+  "shorts"
+ ],
+ "note": "Stringfan of the day (user rule). Brief 2026-12-28 angle 1: black ink, new seed, 'Which lines cross in front?'. New angle vs last 2 stringfans (depth, origami folds): over/under crossings. Two-part CTA kept, no new experiment (E-2026-12-21-01 still running). Counts (4x6 squares, 4 triangles each, 12 lines per fan) checked in the pattern and on a still. Ending pullout (previous stringfan sweep, other clip orbit). Music rotates by slot.",
+ "youtube_title": "Two lines cross. Which one is on top? #shorts",
+ "duration_sec": 30,
+ "for_date": "2026-12-29"
+}
