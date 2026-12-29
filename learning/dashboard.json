@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T03:06:25Z",
+ "updated_at": "2026-12-29T03:06:45Z",
  "agents": [
   {
    "id": "orch",
@@ -59,7 +59,7 @@
    "kb_validated": 15,
    "experiments_open": 1,
    "experiments_done": 0,
-   "improvements_implemented": 1
+   "improvements_implemented": 2
   },
   {
    "id": "pub",
@@ -204,13 +204,6 @@
    "pr": null
   },
   {
-   "id": "I-2026-12-25-02",
-   "agent": "render",
-   "title": "compose.py: step captions follow the drawing stages also when the stages come early",
-   "risk": "medium",
-   "pr": "#25"
-  },
-  {
    "id": "I-2026-12-28-01",
    "agent": "render",
    "title": "compose.py: two-line subtitles break at a sentence end or into even lines, no single word left alone",
@@ -295,6 +288,13 @@
    "title": "QA item 10: line claims must match the drawing (no 'no curves / only straight lines' on bulge)",
    "date": "2026-12-22",
    "pr": "#22"
+  },
+  {
+   "id": "I-2026-12-25-02",
+   "agent": "render",
+   "title": "compose.py: step captions follow the drawing stages also when the stages come early",
+   "date": "2026-12-25",
+   "pr": "#25"
   }
  ],
  "quality": {
