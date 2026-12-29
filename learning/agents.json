@@ -6,7 +6,7 @@
    "name": "Orchestrator",
    "th": "ผู้คุมทีม",
    "covers": "Head Agent / Creative Director + QA & Compliance",
-   "focus": "Follow up PR #23, #24, #25 (no new QA PR until they are decided) and check hook, title and captions against the finished drawing on every clip (K-2026-12-23-06)",
+   "focus": "Check hook, title and captions against the finished drawing on every clip (K-2026-12-23-06) and keep importing KB lines from session branches (I-2026-12-25-01)",
    "topics": [
     "creative direction",
     "content strategy",
@@ -29,7 +29,7 @@
    "name": "Analyst",
    "th": "นักวิเคราะห์",
    "covers": "Research Agent + Data Analyst",
-   "focus": "Judge E-2026-12-21-01 once (report date 29 Dec, no peeking) and find what differs behind the like-rate drop of 21-27 Dec at equal age (K-2026-12-27-04)",
+   "focus": "Explain why stringfan likes fell since 21 Dec (K-2026-12-29-02); recheck 28-b (0 views at 4 h); compare like with like: same type, same slot (K-2026-12-29-03)",
    "topics": [
     "advanced research and source verification",
     "fact checking and primary sources",
@@ -48,7 +48,7 @@
    "name": "Idea",
    "th": "นักคิดไอเดีย",
    "covers": "Content Strategist / Scriptwriter",
-   "focus": "Get comments and likes back: name what is visible in the drawing, then start the next queued experiment after E-2026-12-21-01 closes, one variable only",
+   "focus": "Name what is visible in the drawing, then start the next queued experiment now that E-2026-12-21-01 is closed, one variable only",
    "topics": [
     "storytelling and structure",
     "hook design",
@@ -64,7 +64,7 @@
    "name": "Renderer",
    "th": "ช่างเรนเดอร์",
    "covers": "Graphic Designer / Visual + Video Editor / Production",
-   "focus": "Get PR #25 (step captions follow the drawing) into production and check it on the first clip rendered after the merge; prepare the optional 3 s CTA setting (I-2026-12-24-01)",
+   "focus": "PR #25 and #26 confirmed on 30-a and 30-b; next: optional 3 s CTA setting (I-2026-12-24-01) and the text-free stretch before the reveal (I-2026-12-29-02)",
    "topics": [
     "visual storytelling and composition",
     "color and typography (captions)",
@@ -82,7 +82,7 @@
    "name": "Publisher",
    "th": "คนโพสต์คลิป",
    "covers": "Publishing / Growth (incl. Mailer and Approval steps)",
-   "focus": "Facebook caption hygiene (the two-part CTA lines differ per platform during the test) and what a pinned first comment would take, for the user to decide (K-2026-12-24-06)",
+   "focus": "Slot vs type (E-2026-12-29-01); pinned comment is manual only and unproven, so not now (K-2026-12-29-04, 05)",
    "topics": [
     "YouTube recommendation system (official docs first)",
     "Facebook Reels distribution",

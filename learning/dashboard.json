@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T03:07:53Z",
+ "updated_at": "2026-12-29T17:56:57Z",
  "agents": [
   {
    "id": "orch",
@@ -7,9 +7,9 @@
    "th": "ผู้คุมทีม",
    "covers": "Head Agent / Creative Director + QA & Compliance",
    "status": "idle",
-   "days_since": 4,
+   "days_since": 5,
    "last_learned": "2026-12-25",
-   "current_topic": "Follow up PR #23, #24, #25 (no new QA PR until they are decided) and check hook, title and captions against the finished drawing on every clip (K-2026-12-23-06)",
+   "current_topic": "Check hook, title and captions against the finished drawing on every clip (K-2026-12-23-06) and keep importing KB lines from session branches (I-2026-12-25-01)",
    "kb_entries": 14,
    "kb_validated": 14,
    "experiments_open": 0,
@@ -23,11 +23,11 @@
    "covers": "Research Agent + Data Analyst",
    "status": "learning_today",
    "days_since": 1,
-   "last_learned": "2026-12-28",
-   "current_topic": "Judge E-2026-12-21-01 once (report date 29 Dec, no peeking) and find what differs behind the like-rate drop of 21-27 Dec at equal age (K-2026-12-27-04)",
-   "kb_entries": 36,
-   "kb_validated": 33,
-   "experiments_open": 0,
+   "last_learned": "2026-12-29",
+   "current_topic": "Explain why stringfan likes fell since 21 Dec (K-2026-12-29-02); recheck 28-b (0 views at 4 h); compare like with like: same type, same slot (K-2026-12-29-03)",
+   "kb_entries": 39,
+   "kb_validated": 36,
+   "experiments_open": 1,
    "experiments_done": 1,
    "improvements_implemented": 3
   },
@@ -36,14 +36,14 @@
    "name": "Idea",
    "th": "นักคิดไอเดีย",
    "covers": "Content Strategist / Scriptwriter",
-   "status": "learning_today",
-   "days_since": 1,
+   "status": "idle",
+   "days_since": 2,
    "last_learned": "2026-12-28",
-   "current_topic": "Get comments and likes back: name what is visible in the drawing, then start the next queued experiment after E-2026-12-21-01 closes, one variable only",
+   "current_topic": "Name what is visible in the drawing, then start the next queued experiment now that E-2026-12-21-01 is closed, one variable only",
    "kb_entries": 13,
    "kb_validated": 11,
-   "experiments_open": 4,
-   "experiments_done": 2,
+   "experiments_open": 3,
+   "experiments_done": 3,
    "improvements_implemented": 0
   },
   {
@@ -53,10 +53,10 @@
    "covers": "Graphic Designer / Visual + Video Editor / Production",
    "status": "learning_today",
    "days_since": 1,
-   "last_learned": "2026-12-28",
-   "current_topic": "Get PR #25 (step captions follow the drawing) into production and check it on the first clip rendered after the merge; prepare the optional 3 s CTA setting (I-2026-12-24-01)",
-   "kb_entries": 17,
-   "kb_validated": 15,
+   "last_learned": "2026-12-29",
+   "current_topic": "PR #25 and #26 confirmed on 30-a and 30-b; next: optional 3 s CTA setting (I-2026-12-24-01) and the text-free stretch before the reveal (I-2026-12-29-02)",
+   "kb_entries": 18,
+   "kb_validated": 16,
    "experiments_open": 1,
    "experiments_done": 0,
    "improvements_implemented": 3
@@ -66,68 +66,68 @@
    "name": "Publisher",
    "th": "คนโพสต์คลิป",
    "covers": "Publishing / Growth (incl. Mailer and Approval steps)",
-   "status": "idle",
-   "days_since": 5,
-   "last_learned": "2026-12-24",
-   "current_topic": "Facebook caption hygiene (the two-part CTA lines differ per platform during the test) and what a pinned first comment would take, for the user to decide (K-2026-12-24-06)",
-   "kb_entries": 8,
-   "kb_validated": 8,
+   "status": "learning_today",
+   "days_since": 1,
+   "last_learned": "2026-12-29",
+   "current_topic": "Slot vs type (E-2026-12-29-01); pinned comment is manual only and unproven, so not now (K-2026-12-29-04, 05)",
+   "kb_entries": 11,
+   "kb_validated": 10,
    "experiments_open": 0,
    "experiments_done": 0,
    "improvements_implemented": 2
   }
  ],
  "knowledge": {
-  "total": 88,
-  "validated": 81,
+  "total": 95,
+  "validated": 87,
   "recent": [
    {
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "agent": "ana",
-    "topic": "Stringfan black vs colour ink, updated with 26-b (follow-up to K-2026-12-27-03)",
+    "topic": "YouTube fault: Shorts showing 0 views or sudden drops in views and impressions (acknowledged 21 Dec, marked fixed by 23 Dec)",
+    "credibility": "medium",
+    "status": "hypothesis",
+    "source_url": "https://www.buzzincontent.com/news/youtube-shorts-showing-0-views-youtube-confirms-glitch-and-says-a-fix-is-coming-12932544 ; https://support.google.com/youtube/thread/482113939 ; https://slicecut.io/blog/youtube-shorts-0-views-youtube-calls-the-bug-fixed-but-judge-those/"
+   },
+   {
+    "date": "2026-12-29",
+    "agent": "ana",
+    "topic": "The like-rate drop since 21 Dec sits in the daily stringfan clips, black ink included; other types did not move",
     "credibility": "medium",
     "status": "hypothesis",
     "source_url": "repo: stats/2026-12-*.json"
    },
    {
-    "date": "2026-12-28",
-    "agent": "render",
-    "topic": "Subtitles: 48 of our 52 two-line captions leave one word alone on line 2; cause is the greedy line wrap",
+    "date": "2026-12-29",
+    "agent": "ana",
+    "topic": "Design flaw: clip type and posting slot are fully tied together, so our comparisons of the two daily clips mix both",
     "credibility": "high",
     "status": "validated",
-    "source_url": "repo: pipeline/compose.py (PR #26)"
+    "source_url": "repo: stats/2026-12-*.json"
    },
    {
-    "date": "2026-12-28",
-    "agent": "render",
-    "topic": "Subtitle line breaks: viewers prefer whole phrases and sentences on a line",
-    "credibility": "high",
-    "status": "validated",
-    "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7733619/"
-   },
-   {
-    "date": "2026-12-28",
-    "agent": "render",
-    "topic": "Our like rate by music genre and tempo: no clear difference",
-    "credibility": "medium",
+    "date": "2026-12-29",
+    "agent": "pub",
+    "topic": "Pinned first comment: a vendor reports more replies, but gives no proof and no Shorts data",
+    "credibility": "low",
     "status": "hypothesis",
-    "source_url": "repo: stats/2026-12-*.json ; GitHub Actions render logs"
+    "source_url": "https://air.io/en/youtube-hacks/what-to-write-in-your-youtube-pinned-comment-to-get-a-reaction-from-your-audience"
    },
    {
-    "date": "2026-12-28",
-    "agent": "idea",
-    "topic": "Short videos: moderate stimulation goes with the most engagement (inverted U)",
-    "credibility": "medium",
-    "status": "new",
-    "source_url": "https://arxiv.org/html/2604.19995"
-   },
-   {
-    "date": "2026-12-28",
-    "agent": "idea",
-    "topic": "Repeated reveal line: 24 of our last 30 reveals deny something or say the page is flat",
+    "date": "2026-12-29",
+    "agent": "pub",
+    "topic": "The YouTube Data API documents no way to pin a comment, so a pin is manual work",
     "credibility": "high",
     "status": "validated",
-    "source_url": "repo: pipeline/ideas"
+    "source_url": "https://developers.google.com/youtube/v3/docs/comments?authuser=1"
+   },
+   {
+    "date": "2026-12-29",
+    "agent": "pub",
+    "topic": "Facebook Reels system card is readable now, and gives no comment or caption signal",
+    "credibility": "high",
+    "status": "validated",
+    "source_url": "https://transparency.meta.com/features/explaining-ranking/fb-reels/?referrer=1"
    }
   ]
  },
@@ -139,14 +139,6 @@
    "status": "proposed",
    "metric": "like rate and comment rate (Wilson + Newcombe) at ~24 h, judged once at min_n; views/h as context only",
    "result": "PROPOSED 2026-12-20 by the learning run (report date 19 Dec), also suggested by the analyst brief 19 Dec. Starts only after E-2026-12-14-01 closes. Evidence: interim looks 18-a (number title + step) 3.00% vs 19-a (number title, no step) 0.29% at ~6 h; 19-b stringfan with 'Wide gaps look brighter' 1.49% at 3.9 h. Counter-evidence: E-2026-12-08-01 (explain-why on stringfan) was inconclusive, -0.15 pp; enjoyment of impossible effects tracks felt impossibility (K-2026-12-19-02), which an explanation could lower. Bulge only, so it does not repeat E-2026-12-08-01. | 2026-12-23 (learning run, report date 22 Dec): queued AFTER E-2026-12-21-01. Bulge clips differ from each other more than chance (K-2026-12-22-02), so 4 tests vs 1 control clip will probably not settle it; use at least 4 control clips."
-  },
-  {
-   "id": "E-2026-12-21-01",
-   "agent": "idea",
-   "title": "One-question CTA (no 'Tell me below')",
-   "status": "running",
-   "metric": "comment rate (Wilson + Newcombe) at ~24 h, judged once at min_n; like rate as a guard",
-   "result": "PROPOSED 2026-12-22 by the learning run (report date 21 Dec). Evidence: Teevan et al. one sentence vs two 88.2% vs 75.2% got replies (K-2026-12-21-03). Queue: E-2026-12-19-01 (explain-how) is already proposed; given 0 comments on the last 8 clips, the evening run may pick either after E-2026-12-14-01 closes, one at a time. Alternative from brief 2026-12-21: pinned first comment (Publisher change, not costed). | 2026-12-23 (learning run, report date 22 Dec): FIRST in the queue now that E-2026-12-14-01 is closed (also the analyst brief of 22 Dec). Judging rule set before the start: the 4 control clips have 0 comments in 3,492 views at ~28-30 h, so with ~3,800 test views at least 6 comments are needed for the Newcombe range to exclude 0; 1-5 comments = inconclusive. | RUNNING since the 23 Dec 19:40 evening run. Test 1/4: 2026-12-24-b stringfan 'Look for squares. Then see the diamonds.' (black, CTA 'Squares or diamonds first?', same line in description and Facebook caption). Same-day control: 2026-12-24-a sunburst (two-part CTA 'Cone or hole? Tell me below'). Both are candidates awaiting approval. | 2026-12-24 00:53 BKK (learning run, report date 23 Dec): line copied to main from the evening run's branch. Not posted yet: 23-a and 23-b (two-part CTA) take the 24 Dec slots, so 24-b goes live from 25 Dec if approved. Caution for the judgement: comments fell channel-wide around 10 Dec while the two-part CTA stayed the same (K-2026-12-23-02), so also compare with the two-part-CTA clips posted in the same days (23-a, 23-b, 24-a), not only with the 20-21 Dec controls. | 2026-12-24 19:40 evening run: 24-a and 24-b approved, posting 25 Dec. Test 2/4: 2026-12-25-b stringfan 'One corner looks closer. None of them is.' (black, CTA 'Dark corners: near or far?', same line in description and Facebook caption). Same-day control: 2026-12-25-a well (two-part CTA 'Drain or flat page? Tell me below'). Both are candidates awaiting approval. | 2026-12-25 00:53 BKK (learning run, report date 24 Dec): line copied to main from the evening run's branch. No test clip posted yet (24-b goes out 25 Dec). Confound to report at the judgement: time on screen of the CTA follows the music tempo and differs per clip (render logs: 24-b 1.96 s, 25-b 1.34 s; controls 24-a 2.15 s, 25-a 1.63 s; K-2026-12-24-03), so list CTA seconds next to each clip. No renderer change to CTA time while this runs. | 2026-12-25 19:40 evening run: 24-a and 24-b posted 25 Dec; 25-a and 25-b approved, posting 26 Dec. Test 3/4: 2026-12-26-b stringfan 'An hourglass hides in these straight lines' (black, CTA 'Hourglass or bow tie?', same line in description and Facebook caption). Same-day control: 2026-12-26-a contour (two-part CTA 'Hill or hole? Tell me below'). Both are candidates awaiting approval. | 2026-12-26 00:53 BKK (learning run, report date 25 Dec): line copied to main from the evening run's branch. Test 1/4 (24-b) at 4.1 h: 0 likes and 0 comments in 382 views; same-day control 24-a at 6.1 h: 3 likes, 0 comments in 654. Interim, not judged. CTA seconds on screen (render logs): 26-b 2.50, 26-a 1.95. Early views are falling channel-wide (K-2026-12-25-04), so read all clips at ~28 h. | 2026-12-26 18:15 BKK (analyst): test 1/4 (24-b) at 27.9 h 0 comments, 1 like in 822 views; same-day control 24-a at 29.9 h 0 comments, 4 likes in 958. Test 2/4 (25-b) at 3.9 h 0 comments, 7 likes in 592; same-day control 25-a at 5.9 h 0 comments, 4 likes in 861. Interim, not judged. Test 3/4 (26-b) still awaits approval. | 2026-12-26 19:40 evening run: 25-a and 25-b posted 26 Dec; 26-a and 26-b approved, posting 27 Dec. Test 4/4: 2026-12-27-b stringfan 'Same number of lines. Some squares look deeper.' (black, CTA 'Do the squares sink or rise?', same line in description and Facebook caption). Same-day control: 2026-12-27-a coils (two-part CTA 'Toward you or away? Tell me below'). Both are candidates awaiting approval. | 2026-12-27 00:53 BKK (learning run, report date 26 Dec): both lines above copied to main from the session branches. CTA seconds on screen (render logs): 25-b 1.34, 25-a 1.63, 27-b 1.96, 27-a 1.30. If 27-b is approved it posts 28 Dec, so the earliest judgement at ~28 h is the learning run with report date 29 Dec. PR #25 (step-caption timing) does not change the CTA time, but clips rendered after its merge should not be used as extra controls. | 2026-12-27 18:15 BKK (analyst): test 1/4 (24-b) at 51.9 h 0 comments, 4 likes in 948 views; test 2/4 (25-b) at 27.9 h 0 comments, 7 likes in 844; test 3/4 (26-b) at 3.9 h 0 comments, 2 likes in 467. Same-day controls: 24-a at 53.9 h 0 comments, 4 likes in 965; 25-a at 29.9 h 0 comments, 4 likes in 964; 26-a at 5.9 h 0 comments, 8 likes in 561. Interim, not judged. Test 4/4 (27-b) is approved and due 28 Dec. | 2026-12-27 19:40 evening run: 26-a and 26-b posted 27 Dec; 27-a and 27-b (test 4/4) approved, posting 28 Dec. No new experiment started. 2026-12-28-a spiral (CTA 'In or out? Tell me below') and 2026-12-28-b stringfan ('Mountain or valley? Tell me below') keep the two-part CTA as same-period controls; both are candidates awaiting approval. | 2026-12-28 00:53 BKK (weekly review, report date 27 Dec): both notes above copied to main from the session branches. Not judged. 27-b posts 28 Dec, so the judgement is the learning run with report date 29 Dec, once, at ~28 h per clip, with 24-a, 25-a, 26-a, 27-a as same-period controls. The controls have 0 comments too so far, so the test cannot show an effect unless test clips get comments (rule above: at least 6). | 2026-12-28 18:15 BKK (analyst): all 4 test clips live. Test 1/4 (24-b) at 76.2 h 0 comments, 4 likes in 946 views; 2/4 (25-b) at 52.2 h 0 comments, 8 likes in 985; 3/4 (26-b) at 28.2 h 0 comments, 2 likes in 792; 4/4 (27-b) at 4.2 h 0 comments, 2 likes in 291. Same-day controls: 24-a 78.2 h 0 comments, 5 likes in 978; 25-a 54.2 h 0 comments, 4 likes in 969; 26-a 30.2 h 1 comment, 10 likes in 934; 27-a 6.2 h 0 comments, 6 likes in 758. Interim, not judged; judge at ~28 h of 27-b (learning run, report date 29 Dec). | 2026-12-28 19:40 evening run: 27-a and 27-b (test 4/4) posted 28 Dec; 28-a and 28-b approved, posting 29 Dec. No new experiment started. 2026-12-29-a zigzag ('Peaks or valleys? Tell me below') and 2026-12-29-b stringfan ('Over or under? Tell me below') keep the two-part CTA; both are candidates awaiting approval. | 2026-12-29 00:53 BKK (learning run, report date 28 Dec): both notes above copied to main from the session branches. Not judged. CTA seconds on screen (render logs): 27-b 1.96, 27-a 1.30. All 4 test clips are live; judge ONCE at the next learning run (report date 29 Dec) with each clip at ~28 h."
   },
   {
    "id": "E-2026-12-22-01",
@@ -171,9 +163,17 @@
    "status": "proposed",
    "metric": "like rate per clip at ~28 h with a clip-level permutation test; comment rate as a guard; judged once",
    "result": "PROPOSED 2026-12-27 by the learning run (report date 26 Dec). LAST in the queue, after E-2026-12-21-01. Evidence: none of our 44 posted clips has a plain statement hook; question vs command shows no difference (0.79% vs 0.73%, p = 0.74, K-2026-12-26-02); Vista Social reports statements above question openings on seven networks, without effect sizes (K-2026-12-26-03)."
+  },
+  {
+   "id": "E-2026-12-29-01",
+   "agent": "ana",
+   "title": "Swap the two posting slots on alternate days",
+   "status": "proposed",
+   "metric": "like rate per clip at ~28 h, stringfan at 11:40 vs stringfan at 13:40, clip-level permutation test; the other type as a second look; comment rate as a guard; judged once",
+   "result": "PROPOSED 2026-12-30 by the learning run (report date 29 Dec). Evidence: stringfan fell from 0.87% to 0.33% while other types stayed at 0.77% (K-2026-12-29-02), and slot and type are fully tied together (K-2026-12-29-03). Counter-evidence: YouTube says posting time is not known to affect long-term performance (K-2026-12-22-05). LAST in the queue as proposed; by the playbook the oldest proposed one (E-2026-12-19-01) runs next. min_n = 4 test days + 4 control days, so only a large difference would show. The user's approval order still decides which clip posts first."
   }
  ],
- "experiments_closed": 3,
+ "experiments_closed": 4,
  "improvements_pending": [
   {
    "id": "I-2026-12-08-06",
@@ -193,6 +193,20 @@
    "id": "I-2026-12-25-01",
    "agent": "orch",
    "title": "Learning run imports KB entries that the Analyst left on session branches",
+   "risk": "low",
+   "pr": null
+  },
+  {
+   "id": "I-2026-12-29-01",
+   "agent": "ana",
+   "title": "Stats collector: read past 50 videos (second playlist page in the Make stats scenario)",
+   "risk": "low",
+   "pr": null
+  },
+  {
+   "id": "I-2026-12-29-02",
+   "agent": "render",
+   "title": "compose.py: the last step caption stays until the reveal while its stage is still being drawn",
    "risk": "low",
    "pr": null
   }
@@ -654,6 +668,20 @@
     "score": 9,
     "of": 9,
     "failed": []
+   },
+   {
+    "idea_id": "2026-12-28-a",
+    "posted": "2026-12-29",
+    "score": 9,
+    "of": 9,
+    "failed": []
+   },
+   {
+    "idea_id": "2026-12-28-b",
+    "posted": "2026-12-29",
+    "score": 9,
+    "of": 9,
+    "failed": []
    }
   ],
   "trend": [
@@ -771,6 +799,11 @@
     "date": "2026-12-28",
     "value": 100.0,
     "n": 2
+   },
+   {
+    "date": "2026-12-29",
+    "value": 100.0,
+    "n": 2
    }
   ]
  },
@@ -778,16 +811,42 @@
   "method": "YouTube only, stats/latest.json; views/hour = views / hours since posting (older clips are naturally lower). Shorts views count every start and replay since 31 Mar 2025.",
   "clips": [
    {
+    "idea_id": "2026-12-28-b",
+    "title": "Looks like origami. Not one fold in it.",
+    "type": "stringfan",
+    "posted": "2026-12-29",
+    "views": 0,
+    "likes": 0,
+    "comments": 0,
+    "age_h": 4.2,
+    "views_per_h": 0.0,
+    "like_rate_pct": null,
+    "comment_rate_pct": null
+   },
+   {
+    "idea_id": "2026-12-28-a",
+    "title": "Twelve ropes twist into one dot. Or out of it?",
+    "type": "spiral",
+    "posted": "2026-12-29",
+    "views": 526,
+    "likes": 5,
+    "comments": 0,
+    "age_h": 6.2,
+    "views_per_h": 85.0,
+    "like_rate_pct": 0.95,
+    "comment_rate_pct": 0.0
+   },
+   {
     "idea_id": "2026-12-27-b",
     "title": "Same number of lines. Some squares look deeper.",
     "type": "stringfan",
     "posted": "2026-12-28",
-    "views": 291,
-    "likes": 2,
+    "views": 784,
+    "likes": 4,
     "comments": 0,
-    "age_h": 4.2,
-    "views_per_h": 69.0,
-    "like_rate_pct": 0.69,
+    "age_h": 28.2,
+    "views_per_h": 27.8,
+    "like_rate_pct": 0.51,
     "comment_rate_pct": 0.0
    },
    {
@@ -795,12 +854,12 @@
     "title": "One spring looks nearest. They are all the same.",
     "type": "coils",
     "posted": "2026-12-28",
-    "views": 758,
-    "likes": 6,
+    "views": 915,
+    "likes": 9,
     "comments": 0,
-    "age_h": 6.2,
-    "views_per_h": 121.8,
-    "like_rate_pct": 0.79,
+    "age_h": 30.2,
+    "views_per_h": 30.3,
+    "like_rate_pct": 0.98,
     "comment_rate_pct": 0.0
    },
    {
@@ -808,11 +867,11 @@
     "title": "An hourglass hides in these straight lines",
     "type": "stringfan",
     "posted": "2026-12-27",
-    "views": 792,
+    "views": 800,
     "likes": 2,
     "comments": 0,
-    "age_h": 28.2,
-    "views_per_h": 28.1,
+    "age_h": 52.2,
+    "views_per_h": 15.3,
     "like_rate_pct": 0.25,
     "comment_rate_pct": 0.0
    },
@@ -824,8 +883,8 @@
     "views": 934,
     "likes": 10,
     "comments": 1,
-    "age_h": 30.2,
-    "views_per_h": 30.9,
+    "age_h": 54.2,
+    "views_per_h": 17.2,
     "like_rate_pct": 1.07,
     "comment_rate_pct": 0.11
    },
@@ -834,11 +893,11 @@
     "title": "One corner looks closer. None of them is.",
     "type": "stringfan",
     "posted": "2026-12-26",
-    "views": 985,
+    "views": 986,
     "likes": 8,
     "comments": 0,
-    "age_h": 52.2,
-    "views_per_h": 18.9,
+    "age_h": 76.2,
+    "views_per_h": 12.9,
     "like_rate_pct": 0.81,
     "comment_rate_pct": 0.0
    },
@@ -847,11 +906,11 @@
     "title": "This grid is going down the drain. It's flat.",
     "type": "well",
     "posted": "2026-12-26",
-    "views": 969,
+    "views": 970,
     "likes": 4,
     "comments": 0,
-    "age_h": 54.2,
-    "views_per_h": 17.9,
+    "age_h": 78.2,
+    "views_per_h": 12.4,
     "like_rate_pct": 0.41,
     "comment_rate_pct": 0.0
    },
@@ -860,11 +919,11 @@
     "title": "Look for squares. Then see the diamonds.",
     "type": "stringfan",
     "posted": "2026-12-25",
-    "views": 946,
+    "views": 947,
     "likes": 4,
     "comments": 0,
-    "age_h": 76.2,
-    "views_per_h": 12.4,
+    "age_h": 100.2,
+    "views_per_h": 9.5,
     "like_rate_pct": 0.42,
     "comment_rate_pct": 0.0
    },
@@ -873,11 +932,11 @@
     "title": "Move one point and a circle becomes a cone",
     "type": "sunburst",
     "posted": "2026-12-25",
-    "views": 978,
+    "views": 984,
     "likes": 5,
     "comments": 0,
-    "age_h": 78.2,
-    "views_per_h": 12.5,
+    "age_h": 102.2,
+    "views_per_h": 9.6,
     "like_rate_pct": 0.51,
     "comment_rate_pct": 0.0
    },
@@ -889,8 +948,8 @@
     "views": 849,
     "likes": 4,
     "comments": 0,
-    "age_h": 100.2,
-    "views_per_h": 8.5,
+    "age_h": 124.2,
+    "views_per_h": 6.8,
     "like_rate_pct": 0.47,
     "comment_rate_pct": 0.0
    },
@@ -902,8 +961,8 @@
     "views": 981,
     "likes": 6,
     "comments": 0,
-    "age_h": 102.2,
-    "views_per_h": 9.6,
+    "age_h": 126.2,
+    "views_per_h": 7.8,
     "like_rate_pct": 0.61,
     "comment_rate_pct": 0.0
    },
@@ -915,8 +974,8 @@
     "views": 836,
     "likes": 1,
     "comments": 0,
-    "age_h": 148.2,
-    "views_per_h": 5.6,
+    "age_h": 172.2,
+    "views_per_h": 4.9,
     "like_rate_pct": 0.12,
     "comment_rate_pct": 0.0
    },
@@ -928,8 +987,8 @@
     "views": 1012,
     "likes": 4,
     "comments": 0,
-    "age_h": 150.2,
-    "views_per_h": 6.7,
+    "age_h": 174.2,
+    "views_per_h": 5.8,
     "like_rate_pct": 0.4,
     "comment_rate_pct": 0.0
    },
@@ -941,8 +1000,8 @@
     "views": 930,
     "likes": 0,
     "comments": 0,
-    "age_h": 172.2,
-    "views_per_h": 5.4,
+    "age_h": 196.2,
+    "views_per_h": 4.7,
     "like_rate_pct": 0.0,
     "comment_rate_pct": 0.0
    },
@@ -954,8 +1013,8 @@
     "views": 966,
     "likes": 15,
     "comments": 0,
-    "age_h": 174.2,
-    "views_per_h": 5.5,
+    "age_h": 198.1,
+    "views_per_h": 4.9,
     "like_rate_pct": 1.55,
     "comment_rate_pct": 0.0
    },
@@ -967,8 +1026,8 @@
     "views": 906,
     "likes": 4,
     "comments": 0,
-    "age_h": 196.2,
-    "views_per_h": 4.6,
+    "age_h": 220.2,
+    "views_per_h": 4.1,
     "like_rate_pct": 0.44,
     "comment_rate_pct": 0.0
    },
@@ -980,8 +1039,8 @@
     "views": 986,
     "likes": 9,
     "comments": 0,
-    "age_h": 198.2,
-    "views_per_h": 5.0,
+    "age_h": 222.2,
+    "views_per_h": 4.4,
     "like_rate_pct": 0.91,
     "comment_rate_pct": 0.0
    },
@@ -993,8 +1052,8 @@
     "views": 1016,
     "likes": 12,
     "comments": 0,
-    "age_h": 220.2,
-    "views_per_h": 4.6,
+    "age_h": 244.2,
+    "views_per_h": 4.2,
     "like_rate_pct": 1.18,
     "comment_rate_pct": 0.0
    },
@@ -1006,8 +1065,8 @@
     "views": 1050,
     "likes": 3,
     "comments": 0,
-    "age_h": 222.2,
-    "views_per_h": 4.7,
+    "age_h": 246.2,
+    "views_per_h": 4.3,
     "like_rate_pct": 0.29,
     "comment_rate_pct": 0.0
    },
@@ -1019,8 +1078,8 @@
     "views": 1033,
     "likes": 7,
     "comments": 0,
-    "age_h": 244.2,
-    "views_per_h": 4.2,
+    "age_h": 268.2,
+    "views_per_h": 3.9,
     "like_rate_pct": 0.68,
     "comment_rate_pct": 0.0
    },
@@ -1032,8 +1091,8 @@
     "views": 1009,
     "likes": 23,
     "comments": 1,
-    "age_h": 246.2,
-    "views_per_h": 4.1,
+    "age_h": 270.2,
+    "views_per_h": 3.7,
     "like_rate_pct": 2.28,
     "comment_rate_pct": 0.1
    },
@@ -1042,11 +1101,11 @@
     "title": "No column sticks out. It's flat paper.",
     "type": "stringfan",
     "posted": "2026-12-17",
-    "views": 875,
+    "views": 877,
     "likes": 5,
     "comments": 0,
-    "age_h": 268.2,
-    "views_per_h": 3.3,
+    "age_h": 292.2,
+    "views_per_h": 3.0,
     "like_rate_pct": 0.57,
     "comment_rate_pct": 0.0
    },
@@ -1058,8 +1117,8 @@
     "views": 1028,
     "likes": 12,
     "comments": 2,
-    "age_h": 270.2,
-    "views_per_h": 3.8,
+    "age_h": 294.2,
+    "views_per_h": 3.5,
     "like_rate_pct": 1.17,
     "comment_rate_pct": 0.19
    },
@@ -1071,8 +1130,8 @@
     "views": 935,
     "likes": 5,
     "comments": 0,
-    "age_h": 292.2,
-    "views_per_h": 3.2,
+    "age_h": 316.2,
+    "views_per_h": 3.0,
     "like_rate_pct": 0.53,
     "comment_rate_pct": 0.0
    },
@@ -1084,8 +1143,8 @@
     "views": 1011,
     "likes": 9,
     "comments": 0,
-    "age_h": 294.2,
-    "views_per_h": 3.4,
+    "age_h": 318.2,
+    "views_per_h": 3.2,
     "like_rate_pct": 0.89,
     "comment_rate_pct": 0.0
    },
@@ -1097,8 +1156,8 @@
     "views": 977,
     "likes": 11,
     "comments": 0,
-    "age_h": 310.8,
-    "views_per_h": 3.1,
+    "age_h": 334.8,
+    "views_per_h": 2.9,
     "like_rate_pct": 1.13,
     "comment_rate_pct": 0.0
    },
@@ -1110,8 +1169,8 @@
     "views": 990,
     "likes": 8,
     "comments": 0,
-    "age_h": 316.2,
-    "views_per_h": 3.1,
+    "age_h": 340.2,
+    "views_per_h": 2.9,
     "like_rate_pct": 0.81,
     "comment_rate_pct": 0.0
    },
@@ -1123,8 +1182,8 @@
     "views": 1062,
     "likes": 11,
     "comments": 0,
-    "age_h": 340.2,
-    "views_per_h": 3.1,
+    "age_h": 364.2,
+    "views_per_h": 2.9,
     "like_rate_pct": 1.04,
     "comment_rate_pct": 0.0
    },
@@ -1136,8 +1195,8 @@
     "views": 1193,
     "likes": 10,
     "comments": 1,
-    "age_h": 342.2,
-    "views_per_h": 3.5,
+    "age_h": 366.2,
+    "views_per_h": 3.3,
     "like_rate_pct": 0.84,
     "comment_rate_pct": 0.08
    },
@@ -1149,8 +1208,8 @@
     "views": 1046,
     "likes": 6,
     "comments": 0,
-    "age_h": 364.2,
-    "views_per_h": 2.9,
+    "age_h": 388.2,
+    "views_per_h": 2.7,
     "like_rate_pct": 0.57,
     "comment_rate_pct": 0.0
    },
@@ -1162,8 +1221,8 @@
     "views": 1116,
     "likes": 7,
     "comments": 1,
-    "age_h": 366.2,
-    "views_per_h": 3.0,
+    "age_h": 390.2,
+    "views_per_h": 2.9,
     "like_rate_pct": 0.63,
     "comment_rate_pct": 0.09
    },
@@ -1175,8 +1234,8 @@
     "views": 1006,
     "likes": 10,
     "comments": 0,
-    "age_h": 388.2,
-    "views_per_h": 2.6,
+    "age_h": 412.2,
+    "views_per_h": 2.4,
     "like_rate_pct": 0.99,
     "comment_rate_pct": 0.0
    },
@@ -1188,8 +1247,8 @@
     "views": 1158,
     "likes": 3,
     "comments": 1,
-    "age_h": 390.2,
-    "views_per_h": 3.0,
+    "age_h": 414.2,
+    "views_per_h": 2.8,
     "like_rate_pct": 0.26,
     "comment_rate_pct": 0.09
    },
@@ -1201,8 +1260,8 @@
     "views": 1016,
     "likes": 14,
     "comments": 0,
-    "age_h": 412.2,
-    "views_per_h": 2.5,
+    "age_h": 436.2,
+    "views_per_h": 2.3,
     "like_rate_pct": 1.38,
     "comment_rate_pct": 0.0
    },
@@ -1214,8 +1273,8 @@
     "views": 1073,
     "likes": 3,
     "comments": 0,
-    "age_h": 414.2,
-    "views_per_h": 2.6,
+    "age_h": 438.2,
+    "views_per_h": 2.4,
     "like_rate_pct": 0.28,
     "comment_rate_pct": 0.0
    },
@@ -1227,8 +1286,8 @@
     "views": 967,
     "likes": 7,
     "comments": 0,
-    "age_h": 436.2,
-    "views_per_h": 2.2,
+    "age_h": 460.2,
+    "views_per_h": 2.1,
     "like_rate_pct": 0.72,
     "comment_rate_pct": 0.0
    },
@@ -1240,8 +1299,8 @@
     "views": 1651,
     "likes": 15,
     "comments": 0,
-    "age_h": 438.2,
-    "views_per_h": 3.8,
+    "age_h": 462.2,
+    "views_per_h": 3.6,
     "like_rate_pct": 0.91,
     "comment_rate_pct": 0.0
    },
@@ -1253,8 +1312,8 @@
     "views": 1027,
     "likes": 13,
     "comments": 1,
-    "age_h": 460.2,
-    "views_per_h": 2.2,
+    "age_h": 484.2,
+    "views_per_h": 2.1,
     "like_rate_pct": 1.27,
     "comment_rate_pct": 0.1
    },
@@ -1266,8 +1325,8 @@
     "views": 1464,
     "likes": 12,
     "comments": 0,
-    "age_h": 462.2,
-    "views_per_h": 3.2,
+    "age_h": 486.2,
+    "views_per_h": 3.0,
     "like_rate_pct": 0.82,
     "comment_rate_pct": 0.0
    },
@@ -1279,8 +1338,8 @@
     "views": 1212,
     "likes": 9,
     "comments": 3,
-    "age_h": 484.2,
-    "views_per_h": 2.5,
+    "age_h": 508.2,
+    "views_per_h": 2.4,
     "like_rate_pct": 0.74,
     "comment_rate_pct": 0.25
    },
@@ -1292,8 +1351,8 @@
     "views": 1297,
     "likes": 22,
     "comments": 1,
-    "age_h": 486.2,
-    "views_per_h": 2.7,
+    "age_h": 510.2,
+    "views_per_h": 2.5,
     "like_rate_pct": 1.7,
     "comment_rate_pct": 0.08
    },
@@ -1305,8 +1364,8 @@
     "views": 1115,
     "likes": 9,
     "comments": 0,
-    "age_h": 510.2,
-    "views_per_h": 2.2,
+    "age_h": 534.2,
+    "views_per_h": 2.1,
     "like_rate_pct": 0.81,
     "comment_rate_pct": 0.0
    },
@@ -1318,8 +1377,8 @@
     "views": 599,
     "likes": 8,
     "comments": 0,
-    "age_h": 513.2,
-    "views_per_h": 1.2,
+    "age_h": 537.2,
+    "views_per_h": 1.1,
     "like_rate_pct": 1.34,
     "comment_rate_pct": 0.0
    },
@@ -1331,8 +1390,8 @@
     "views": 1497,
     "likes": 14,
     "comments": 2,
-    "age_h": 526.2,
-    "views_per_h": 2.8,
+    "age_h": 550.2,
+    "views_per_h": 2.7,
     "like_rate_pct": 0.94,
     "comment_rate_pct": 0.13
    },
@@ -1344,8 +1403,8 @@
     "views": 1153,
     "likes": 6,
     "comments": 3,
-    "age_h": 532.2,
-    "views_per_h": 2.2,
+    "age_h": 556.2,
+    "views_per_h": 2.1,
     "like_rate_pct": 0.52,
     "comment_rate_pct": 0.26
    },
@@ -1357,8 +1416,8 @@
     "views": 1557,
     "likes": 18,
     "comments": 0,
-    "age_h": 537.2,
-    "views_per_h": 2.9,
+    "age_h": 561.2,
+    "views_per_h": 2.8,
     "like_rate_pct": 1.16,
     "comment_rate_pct": 0.0
    },
@@ -1370,8 +1429,8 @@
     "views": 1629,
     "likes": 12,
     "comments": 0,
-    "age_h": 550.2,
-    "views_per_h": 3.0,
+    "age_h": 574.2,
+    "views_per_h": 2.8,
     "like_rate_pct": 0.74,
     "comment_rate_pct": 0.0
    },
@@ -1383,8 +1442,8 @@
     "views": 1347,
     "likes": 7,
     "comments": 1,
-    "age_h": 553.2,
-    "views_per_h": 2.4,
+    "age_h": 577.1,
+    "views_per_h": 2.3,
     "like_rate_pct": 0.52,
     "comment_rate_pct": 0.07
    },
@@ -1396,153 +1455,135 @@
     "views": 1377,
     "likes": 11,
     "comments": 1,
-    "age_h": 558.2,
-    "views_per_h": 2.5,
+    "age_h": 582.2,
+    "views_per_h": 2.4,
     "like_rate_pct": 0.8,
     "comment_rate_pct": 0.07
-   },
-   {
-    "idea_id": "test-bulge",
-    "title": "These lines are flat. Your brain disagrees.",
-    "type": "bulge",
-    "posted": "2026-12-04",
-    "views": 6387,
-    "likes": 75,
-    "comments": 2,
-    "age_h": 574.8,
-    "views_per_h": 11.1,
-    "like_rate_pct": 1.17,
-    "comment_rate_pct": 0.03
    }
   ],
   "vph_trend": [
    {
-    "date": "2026-12-04",
-    "value": 11.1,
-    "n": 1
-   },
-   {
     "date": "2026-12-05",
-    "value": 2.63,
+    "value": 2.5,
     "n": 3
    },
    {
     "date": "2026-12-06",
-    "value": 2.63,
+    "value": 2.53,
     "n": 3
    },
    {
     "date": "2026-12-07",
-    "value": 1.7,
+    "value": 1.6,
     "n": 2
    },
    {
     "date": "2026-12-08",
-    "value": 2.6,
+    "value": 2.45,
     "n": 2
    },
    {
     "date": "2026-12-09",
-    "value": 2.7,
-    "n": 2
-   },
-   {
-    "date": "2026-12-10",
-    "value": 3.0,
-    "n": 2
-   },
-   {
-    "date": "2026-12-11",
     "value": 2.55,
     "n": 2
    },
    {
+    "date": "2026-12-10",
+    "value": 2.85,
+    "n": 2
+   },
+   {
+    "date": "2026-12-11",
+    "value": 2.35,
+    "n": 2
+   },
+   {
     "date": "2026-12-12",
-    "value": 2.8,
+    "value": 2.6,
     "n": 2
    },
    {
     "date": "2026-12-13",
-    "value": 2.95,
+    "value": 2.8,
     "n": 2
    },
    {
     "date": "2026-12-14",
-    "value": 3.3,
-    "n": 2
-   },
-   {
-    "date": "2026-12-15",
     "value": 3.1,
     "n": 2
    },
    {
+    "date": "2026-12-15",
+    "value": 2.9,
+    "n": 2
+   },
+   {
     "date": "2026-12-16",
-    "value": 3.3,
+    "value": 3.1,
     "n": 2
    },
    {
     "date": "2026-12-17",
-    "value": 3.55,
+    "value": 3.25,
     "n": 2
    },
    {
     "date": "2026-12-18",
-    "value": 4.15,
+    "value": 3.8,
     "n": 2
    },
    {
     "date": "2026-12-19",
-    "value": 4.65,
+    "value": 4.25,
     "n": 2
    },
    {
     "date": "2026-12-20",
-    "value": 4.8,
+    "value": 4.25,
     "n": 2
    },
    {
     "date": "2026-12-21",
-    "value": 5.45,
+    "value": 4.8,
     "n": 2
    },
    {
     "date": "2026-12-22",
-    "value": 6.15,
+    "value": 5.35,
     "n": 2
    },
    {
     "date": "2026-12-24",
-    "value": 9.05,
+    "value": 7.3,
     "n": 2
    },
    {
     "date": "2026-12-25",
-    "value": 12.45,
+    "value": 9.55,
     "n": 2
    },
    {
     "date": "2026-12-26",
-    "value": 18.4,
+    "value": 12.65,
     "n": 2
    },
    {
     "date": "2026-12-27",
-    "value": 29.5,
+    "value": 16.25,
     "n": 2
    },
    {
     "date": "2026-12-28",
-    "value": 95.4,
+    "value": 29.05,
+    "n": 2
+   },
+   {
+    "date": "2026-12-29",
+    "value": 42.5,
     "n": 2
    }
   ],
   "like_rate_trend": [
-   {
-    "date": "2026-12-04",
-    "value": 1.17,
-    "n": 1
-   },
    {
     "date": "2026-12-05",
     "value": 0.69,
@@ -1657,11 +1698,16 @@
     "date": "2026-12-28",
     "value": 0.74,
     "n": 2
+   },
+   {
+    "date": "2026-12-29",
+    "value": 0.95,
+    "n": 1
    }
   ]
  },
  "reports": {
-  "latest_daily": "learning/reports/daily-2026-12-28.md",
+  "latest_daily": "learning/reports/daily-2026-12-29.md",
   "latest_weekly": "learning/reports/weekly-2026-12-27.md",
   "weekly_summary": [
    "Spec checklist: 100% ทั้งสัปดาห์ (12 คลิป, 108/108 ข้อ) เท่ากับสัปดาห์ก่อน (14 คลิป 126/126)",
