@@ -36,6 +36,16 @@ jobs:
         run: |
           mkdir -p out && printf '%s' "$SPEC" > "out/$ID.json"
           python pipeline/render_clip.py --spec "out/$ID.json" --out "out/$ID.mp4"
+      - name: Frozen or blank frame check (warning only, QA item 16)
+        # Normal clips hold at most 1.6 s near the end card (8 clips, 20-24 Dec 2026), so 2.5 s means a stuck render.
+        continue-on-error: true
+        env: {ID: "${{ inputs.idea_id }}"}
+        run: |
+          log=$(ffmpeg -hide_banner -nostats -i "out/${ID}_preview.mp4" -an \
+            -vf "freezedetect=d=2.5,split[a][b];[a]blackdetect=d=0.3[a1];[b]negate,blackdetect=d=0.3[b1];[a1][b1]hstack" -f null - 2>&1) || { echo "::warning title=Frame check did not run for $ID::ffmpeg failed"; exit 0; }
+          bad=$(printf '%s\n' "$log" | grep -E 'freeze_(start|duration)|black_start' || true)
+          if [ -n "$bad" ]; then echo "::warning title=Frozen or blank frames in $ID::$(printf '%s' "$bad" | tr '\n' ' ')"
+          else echo "no frozen (>2.5 s) or blank (>0.3 s) stretch"; fi
       - name: Publish as a GitHub release (private storage)
         env: {GH_TOKEN: "${{ github.token }}", ID: "${{ inputs.idea_id }}"}
         run: |
