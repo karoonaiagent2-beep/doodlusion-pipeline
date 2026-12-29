@@ -1,5 +1,5 @@
 {
- "updated_at": "2026-12-29T03:06:45Z",
+ "updated_at": "2026-12-29T03:06:54Z",
  "agents": [
   {
    "id": "orch",
@@ -29,7 +29,7 @@
    "kb_validated": 33,
    "experiments_open": 0,
    "experiments_done": 1,
-   "improvements_implemented": 2
+   "improvements_implemented": 3
   },
   {
    "id": "idea",
@@ -183,13 +183,6 @@
    "pr": null
   },
   {
-   "id": "I-2026-12-18-02",
-   "agent": "ana",
-   "title": "Analyst brief labels interim experiment comparisons 'interim, not judged' and only calls an experiment result at min_n",
-   "risk": "low",
-   "pr": "#24"
-  },
-  {
    "id": "I-2026-12-24-01",
    "agent": "render",
    "title": "compose.py: minimum on-screen time for the CTA (3 s), taken from the drawing section, total length unchanged",
@@ -281,6 +274,13 @@
    "title": "Render workflow runs ffmpeg freezedetect + negate,blackdetect on each output and prints any frozen/blank stretch in the run log (QA item 16)",
    "date": "2026-12-18",
    "pr": "#23"
+  },
+  {
+   "id": "I-2026-12-18-02",
+   "agent": "ana",
+   "title": "Analyst brief labels interim experiment comparisons 'interim, not judged' and only calls an experiment result at min_n",
+   "date": "2026-12-18",
+   "pr": "#24"
   },
   {
    "id": "I-2026-12-22-01",
