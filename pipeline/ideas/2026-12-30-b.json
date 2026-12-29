@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-30-b",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 409,
+  "cols": 4,
+  "lines": 13,
+  "motif": 255,
+  "ending": "sweep",
+  "ink": "black",
+  "illusion_type": "stringfan",
+  "style": "stopmotion"
+ },
+ "title": "24 pinwheels that seem to turn in rows",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Which way do they spin?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Four columns, six rows of squares"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Two diagonals make four triangles"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Each fan starts at a corner"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "Every row turns the other way",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Left or right? Tell me below"
+  }
+ ],
+ "description": "Twenty-four squares, each split into four triangles, each triangle filled with a fan of twelve straight black lines. In every square the fans start at the corners in the same turning order, so it reads as a pinwheel. The next row uses the opposite order, so its pinwheels point the other way. Does the top row turn left or right for you?",
+ "facebook_caption": "Twenty-four pinwheels made of straight black lines. The fans in each square follow one turning order, and the next row follows the opposite one. Does the top row turn left or right? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "pinwheel",
+  "stringart",
+  "lineart",
+  "satisfying",
+  "shorts"
+ ],
+ "note": "Stringfan of the day (user rule). Brief 2026-12-29 angle 2: black, new picture, a shape visible in the still (pinwheels). New angle vs last 2 stringfans (origami, crossings): turning direction. motif 255 set on purpose: rows alternate the turning order. Two-part CTA kept, no new experiment. Counts (4x6 squares, 4 triangles, 12 lines per fan) checked in the pattern and on a still. Also compared with the approved, unposted 29-b. Ending sweep (previous stringfan pullout, other clip push). Music rotates by slot.",
+ "youtube_title": "24 pinwheels that seem to turn in rows #shorts",
+ "duration_sec": 30,
+ "for_date": "2026-12-30"
+}
