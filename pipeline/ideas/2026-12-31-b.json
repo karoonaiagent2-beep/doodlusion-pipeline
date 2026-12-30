@@ -1,0 +1,61 @@
+{
+ "id": "2026-12-31-b",
+ "illusion_type": "cubes",
+ "render": {
+  "seed": 457,
+  "size": 78,
+  "ending": "orbit",
+  "ink": "blue",
+  "illusion_type": "cubes",
+  "style": "stopmotion"
+ },
+ "title": "These blue blocks can flip into empty corners",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Which way do they face?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Hexagons line up row by row"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Three diamonds fill each hexagon"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Light, middle and dark blue tones"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "Same diamonds, two ways to see",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Blocks or corners? Tell me below"
+  }
+ ],
+ "description": "Every hexagon here is split into three diamonds: one light, one middle and one dark blue. Read the light diamond as a top and you see solid blocks. Read it as a floor and the same lines turn into empty corners. Which one do you see first, and can you make it flip?",
+ "facebook_caption": "Three diamonds in every hexagon: light, middle and dark blue. Read the light one as a top and you see blocks. Read it as a floor and they become empty corners. Blocks or corners for you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "cubes",
+  "geometry",
+  "satisfying",
+  "shorts"
+ ],
+ "note": "Brief 2026-12-30 angle 2: cubes, 'Which way do they face?', last posted 5 Dec. New angle vs 2026-12-05-c (count/flip): solid blocks or empty corners. Bigger cubes (size 78) and blue ink. E-2026-12-29-01 test day 1/4: other type in the 13:40 slot. Pattern checked on a still. Ending orbit (other clip pullout). Two-part CTA. Music rotates by slot.",
+ "youtube_title": "These blue blocks can flip into empty corners #shorts",
+ "duration_sec": 30,
+ "for_date": "2026-12-31"
+}

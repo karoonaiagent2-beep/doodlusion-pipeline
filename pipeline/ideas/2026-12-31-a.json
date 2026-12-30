@@ -1,0 +1,63 @@
+{
+ "id": "2026-12-31-a",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 421,
+  "cols": 5,
+  "lines": 14,
+  "motif": 51555,
+  "ending": "pullout",
+  "ink": "black",
+  "illusion_type": "stringfan",
+  "style": "stopmotion"
+ },
+ "title": "104 straight lines meet in every dark sun",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Count the dark suns",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Five columns, seven rows of squares"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Diagonals cut each square in four"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Thirteen straight lines fill every triangle"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "Eight fans meet in each sun",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Six suns or more? Tell me below"
+  }
+ ],
+ "description": "Thirty-five squares, each cut into four triangles, each triangle filled with a fan of thirteen straight black lines. Where eight fans share one corner, 104 thin lines crowd together and your eye reads a dark sun. Six of them are complete, and more are cut off by the edge. How many do you count?",
+ "facebook_caption": "Thirteen straight lines in every triangle. Where eight fans share one corner, 104 thin lines crowd into a dark sun. Six are complete, and the edge cuts through a few more. How many do you count? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "geometry",
+  "lineart",
+  "satisfying",
+  "shorts"
+ ],
+ "note": "Stringfan of the day (user rule). Brief 2026-12-30 angle 1: 5 columns, visibly different motif (dark suns, set as motif 51555), not folds, crossings, pinwheels or depth. E-2026-12-29-01 test day 1/4 (slot swap, moved ahead of the queue as the brief suggests): stringfan is clip 1 (11:40), cubes clip 2 (13:40). Counts (5x7 squares, 13 lines per fan, 8 fans per sun, 6 complete suns) checked in the pattern and on a still. Ending pullout (previous stringfan sweep, other clip orbit). Two-part CTA. Music rotates by slot.",
+ "youtube_title": "104 straight lines meet in every dark sun #shorts",
+ "duration_sec": 30,
+ "for_date": "2026-12-31"
+}
