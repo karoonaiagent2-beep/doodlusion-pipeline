@@ -27,7 +27,19 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 | 13:40 | DOODLUSION publisher | Sonnet | light: replies + post 1 clip |
 | 17:05 | GitHub Actions `collect-stats` (GitHub often starts it late, up to ~18:00) | no Claude | stats/latest.json |
 | 18:15 | DOODLUSION Analyst | Opus | analyst brief |
-| 19:40 | DOODLUSION evening run | Opus | heavy: 2 ideas + renders (no posting) |
+| 19:40 | DOODLUSION evening run | Opus | heavy: 2-4 ideas + renders to keep the clip bank full (no posting) |
+
+## Clip bank (คลังคลิป, user rule 2026-12-31: "บริหารเรื่องในคลังด้วยนะต้องมีให้เพียงพอ")
+- bank = approved clips not yet posted (state.post_queue). pending = candidates waiting for a reply.
+- Target: bank >= 6 (3 days of posts at 2 a day), so a late reply, a failed render or a blocked evening run never
+  leaves a posting slot empty.
+- Evening run writes 4 new ideas when bank + pending < 6, otherwise 2 (never more than 4 a night).
+- Candidates no longer expire at 19:40. They wait for a reply and expire only on `ไม่เอา` / `NO` or when they
+  are 3 days old without a reply (status `expired`, note why). Approved clips never expire.
+- Posting is unchanged: 2 a day at 11:40 and 13:40, oldest approved first, whatever day it was approved.
+- Every 08:40 mail starts with one bank line in Thai: `คลัง: พร้อมโพสต์ N คลิป (พอ X วัน), รออนุมัติ M คลิป`.
+  If bank < 2 (today cannot fill both slots) say so first and ask for a reply before 11:40.
+- state.json keeps `bank` = {"approved": N, "pending": M, "days": X, "at": <time>} updated by every run.
 
 ## Light runs (08:40, 11:40, 13:40)
 1. Verify any clip in status `publishing`: check its publish-clip run (gh api actions/runs) and the release
@@ -35,12 +47,14 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 2. Replies (only from karoonaiagent2@ or karoonaiagent@; text above the quote only; skip processed_replies):
    - `โพสต์ 1 2` / `POST 1 2` / `อนุมัติ 1 2` -> those clips become `approved` in that order (post_queue).
    - `แก้ 2: <change>` -> revise spec, re-render; the next run mails that single preview; it then needs `โพสต์ 2`.
-   - `ไม่เอา` / `NO` (or no reply by 19:40) -> unapproved candidates expire.
-3. 08:40 only: for each candidate with a finished release, download `<id>_preview.mp4` (~1.9 MB, 432x768)
+   - `ไม่เอา` / `NO` -> those candidates expire (no reply: they wait, see Clip bank; 3 days old -> expire).
+3. 08:40 only: for each candidate with a finished release and no preview_mailed_at, download `<id>_preview.mp4` (~1.9 MB, 432x768)
    to /home/user/previews/ and send ONE Thai email to karoonaiagent2@gmail.com,
-   `[DOODLUSION] คลิปประจำวัน <date>`, with the 2 previews attached (~3.8 MB; the Gmail connector takes at most
-   ~7.5 MB of files per call, so split only if needed), numbered 1-2 with title, illusion type and English
-   post text, plus 2-3 lines from the latest analyst brief. Reply before 11:40 -> posts at 11:40 and 13:40.
+   `[DOODLUSION] คลิปประจำวัน <date>`, starting with the bank line (see Clip bank), with up to 4 previews attached
+   (~1.9 MB each; the Gmail connector takes at most ~7.5 MB of files per call: 3 per mail, so 4 previews = 2 mails),
+   numbered 1-4 with title, illusion type and English
+   post text, plus 2-3 lines from the latest analyst brief. Approved clips join the end of the bank queue;
+   with an empty bank, a reply before 11:40 posts them at 11:40 and 13:40. Set preview_mailed_at on each.
    A candidate whose render failed is left out and mentioned in one line.
 4. Posting (11:40 and 13:40 only): publish at most ONE approved clip per run, oldest first, max 2 per Bangkok day: dispatch
    publish.yml with meta_json (youtube_title, description, facebook_caption, hashtags), set `publishing`,
@@ -51,7 +65,7 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 2. Read `analyst/brief-<today>.md` (git pull) and follow it, plus `learning/playbook.md` (validated rules) and the QA
    checklist `learning/standards/qa-checklist.md` items 1-13 and 18-20. Apply at most one experiment from
    `learning/experiments.jsonl` as the playbook says (one clip test, one control), and commit that file.
-   Write exactly 2 new ideas for TOMORROW
+   Write 2 new ideas, or 4 when bank + pending < 6 (see Clip bank),
    (mix illusion types, 30 s (25-35), never repeat state.history) and dispatch render.yml for both right away
    No repeated pictures (user rule 2026-12-20, "รูปห้ามซ้ำ"): before dispatching, run
    `python3 pipeline/image_guard.py check --spec <idea.json>` for each idea (a few seconds, no video). It compares the
@@ -61,7 +75,8 @@ read everything from state.json and this repo. Keep light runs short. Never ment
    Music: leave `music_genre` out of the spec (the renderer rotates synthwave / house / jazz by clip slot,
    see music/README.txt) unless the brief or the user asks for a genre; note the genre in the preview mail.
    (~8 min each, done overnight). Status `candidate`.
-- GitHub minutes: 2 renders/day ~ 500 min/month of the 2,000 free private-repo minutes.
+- GitHub minutes: about 8 min per render. 2 renders/day ~ 500 min/month; 4 a night only while the bank fills.
+  Free minutes are unlimited while the repo is public (2,000/month if it goes private again).
 
 ## Finish
 - Save state.json (`last_check`, ideas with status). Post in the project thread only when something needs
@@ -73,7 +88,7 @@ read everything from state.json and this repo. Keep light runs short. Never ment
 | Learning run (Claude scheduled task) | 00:53 | Learns, reviews yesterday's clips, keeps learning/ (KB, experiments, reports, dashboard). |
 | Stats collector (GitHub Actions `collect-stats`) | 17:05 | Calls the Make "DOODLUSION stats" webhook; saves `stats/<date>.json` + `stats/latest.json`. |
 | **Analyst** (Claude scheduled task) | 18:15 | See below. Writes `analyst/brief-<date>.md`. |
-| Idea + Producer (Claude scheduled task, 19:40 run) | 19:40 | Reads today's brief and learning/playbook.md first, then writes 2 candidates and dispatches renders. |
+| Idea + Producer (Claude scheduled task, 19:40 run) | 19:40 | Reads today's brief and learning/playbook.md first, then writes 2 candidates (4 when the bank is low) and dispatches renders. |
 | Publisher (Claude runs 08:40/11:40/13:40/19:40 + `publish-clip`) | | Reads replies, posts one approved clip per run. |
 
 ## Analyst duties (18:15)
