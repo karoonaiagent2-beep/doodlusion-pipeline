@@ -1,0 +1,62 @@
+{
+ "id": "2027-01-01-d",
+ "illusion_type": "orbs",
+ "render": {
+  "seed": 509,
+  "orbs": 5,
+  "gap": 12,
+  "ink": "purple",
+  "ending": "pullout",
+  "illusion_type": "orbs",
+  "style": "stopmotion"
+ },
+ "title": "Five balls on one flat page. One feels closer.",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Which ball looks closest?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Thin lines flow across the page"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "They bend around five circles"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Curved stripes make them round"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "Bigger looks nearer on flat paper",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Top, middle or bottom? Tell me below"
+  }
+ ],
+ "description": "Five striped balls sit in a field of thin purple lines. They are all on the same flat page, but the bigger ones feel nearer, and the lines bending around them make them look heavy. Which ball looks closest to you: top, middle or bottom?",
+ "facebook_caption": "Five purple balls, one flat page, and still one of them feels closer. Which one is it for you: top, middle or bottom? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "3dart",
+  "lineart",
+  "satisfying",
+  "shorts"
+ ],
+ "note": "Brief 2026-12-31 angle 2: orbs in a new ink (purple), 'Which ball looks closest?', not a count; last posted 12 Dec. New angle vs the red orbs (count): size read as distance. Ball count (5) checked on a still. Ending pullout (other clip orbit). Two-part CTA. No new experiment. Music rotates by slot.",
+ "youtube_title": "Five balls on one flat page. One feels closer. #shorts",
+ "duration_sec": 30,
+ "for_date": "2027-01-01"
+}

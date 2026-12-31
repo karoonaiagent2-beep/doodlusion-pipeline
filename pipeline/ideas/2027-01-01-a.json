@@ -1,0 +1,60 @@
+{
+ "id": "2027-01-01-a",
+ "illusion_type": "ripple",
+ "render": {
+  "seed": 479,
+  "ink": "ocean",
+  "ending": "sweep",
+  "illusion_type": "ripple",
+  "style": "stopmotion"
+ },
+ "title": "A wave that starts from almost nothing",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Where does the wave start?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Stripes begin almost level"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Each one lifts a little more"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "One side falls into shade"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "Bent stripes read as a hill",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Top or bottom? Tell me below"
+  }
+ ],
+ "description": "The stripes at the top and bottom edges are nearly level. Toward the middle each one lifts a little more, and the shading on one side turns the stack into a rising wave. There is no single line where it begins. Where does the wave start for you: at the top or at the bottom?",
+ "facebook_caption": "Nearly level stripes at both edges, one tall wave in the middle, and no single line where it begins. Where does it start for you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "illusion",
+  "waves",
+  "lineart",
+  "satisfying",
+  "shorts"
+ ],
+ "note": "Brief 2026-12-31 angle 1: ripple in colour, 'Where does the wave start?', last posted 5 Dec. New angle vs 2026-12-05-b (one bend): the start point of the wave. Ink ocean. No 'straight lines' claim. Pattern checked on a still. Ending sweep. Two-part CTA. No new experiment. Music rotates by slot.",
+ "youtube_title": "A wave that starts from almost nothing #shorts",
+ "duration_sec": 30,
+ "for_date": "2027-01-01"
+}

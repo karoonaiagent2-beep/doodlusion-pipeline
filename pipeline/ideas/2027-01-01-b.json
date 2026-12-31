@@ -1,0 +1,63 @@
+{
+ "id": "2027-01-01-b",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 433,
+  "cols": 4,
+  "lines": 13,
+  "motif": 51657,
+  "ink": "black",
+  "ending": "push",
+  "illusion_type": "stringfan",
+  "style": "stopmotion"
+ },
+ "title": "Peacock tails made of straight lines",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Spot the peacock tails",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Four columns, six rows of squares"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Diagonals cut each square in four"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Twelve straight lines fill every triangle"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "Six fans open into one tail",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Five tails or more? Tell me below"
+  }
+ ],
+ "description": "Twenty-four squares, each cut into four triangles, each triangle filled with a fan of twelve straight black lines. Down the middle, six fans share one corner and open like a peacock tail: 72 lines from a single point. Five of them are complete, and halves sit along both sides. How many do you count?",
+ "facebook_caption": "Twelve straight lines in every triangle. Down the middle, six fans share one corner and open like a peacock tail. Five are complete, and halves sit along the sides. How many do you count? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "geometry",
+  "lineart",
+  "satisfying",
+  "shorts"
+ ],
+ "note": "Stringfan (user rule). Brief 2026-12-31 angle 3: black, new layout, a shape visible in the still (peacock tails, set as motif 51657). New angle vs last 2 stringfans (pinwheels, dark suns). Counts (4x6 squares, 12 lines per fan, 6 fans per tail, 5 complete tails) checked in the pattern and on a still. Ending push (previous stringfan pullout, other clip sweep). Two-part CTA. No new experiment. Music rotates by slot.",
+ "youtube_title": "Peacock tails made of straight lines #shorts",
+ "duration_sec": 30,
+ "for_date": "2027-01-01"
+}

@@ -1,0 +1,63 @@
+{
+ "id": "2027-01-01-c",
+ "illusion_type": "stringfan",
+ "render": {
+  "seed": 461,
+  "cols": 5,
+  "lines": 13,
+  "motif": 52428,
+  "ink": "crimson",
+  "ending": "orbit",
+  "illusion_type": "stringfan",
+  "style": "stopmotion"
+ },
+ "title": "One red square, copied 35 times, starts to lean",
+ "captions": [
+  {
+   "start": 0,
+   "end": 2,
+   "text": "Which way does it lean?",
+   "style": "hook"
+  },
+  {
+   "start": 3,
+   "end": 7,
+   "text": "Five columns, seven rows of squares"
+  },
+  {
+   "start": 8,
+   "end": 12,
+   "text": "Every square is the same"
+  },
+  {
+   "start": 13,
+   "end": 18,
+   "text": "Twelve straight lines fill every triangle"
+  },
+  {
+   "start": 25,
+   "end": 30,
+   "text": "Fans open up and left",
+   "style": "hook"
+  },
+  {
+   "start": 27,
+   "end": 30,
+   "text": "Left or right? Tell me below"
+  }
+ ],
+ "description": "One square, copied 35 times. Each is cut into four triangles, and each triangle holds a fan of twelve straight red lines. In every copy the fans crowd toward the same corners, so the whole page seems to lean although the grid stands upright. Which way does it lean for you, left or right?",
+ "facebook_caption": "The same red square, copied 35 times. The grid stands upright, but the fans all open the same way, so the page seems to lean. Left or right for you? Tell me below.",
+ "hashtags": [
+  "opticalillusion",
+  "stringart",
+  "geometry",
+  "lineart",
+  "satisfying",
+  "shorts"
+ ],
+ "note": "Second stringfan of the night (1 in every 2, user rule). Brief 2026-12-31: more variety, fewer near-alike stringfans, so another layout (motif 52428, every square identical), 5 columns and crimson ink. New angle vs last 2 stringfans (dark suns, peacock tails): lean direction. Counts (5x7 squares, 12 lines per fan) checked in the pattern and on a still. Ending orbit (previous stringfan push, other clip pullout). Two-part CTA. No new experiment; stringfan listed before the orbs, as on a swap day of E-2026-12-29-01. Music rotates by slot.",
+ "youtube_title": "One red square, copied 35 times, starts to lean #shorts",
+ "duration_sec": 30,
+ "for_date": "2027-01-01"
+}
