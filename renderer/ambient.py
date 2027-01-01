@@ -9,7 +9,7 @@ from scipy.signal import butter, sosfiltfilt
 
 SR = 48000
 BPM = 86.3681
-SF2 = "/usr/share/sounds/sf2/FluidR3_GM.sf2"
+SF2 = next((p for p in (os.path.expanduser("~/sf2/FluidR3_GM.sf2"), "/usr/share/sounds/sf2/FluidR3_GM.sf2") if os.path.exists(p)), "FluidR3_GM.sf2")
 # voicings in D: low root, then four to five open notes; arp notes are played as soft eighths
 CHORDS = {"D": ([38, 50, 57, 64, 66, 69], [62, 69, 74, 76, 78, 76, 74, 69]), "Bm": ([35, 47, 54, 62, 64, 69], [59, 66, 74, 76, 78, 76, 74, 66]),
           "G": ([31, 43, 55, 59, 66, 69], [59, 67, 74, 78, 81, 78, 74, 67]), "A": ([33, 45, 57, 62, 64, 71], [57, 64, 74, 76, 81, 76, 74, 64]),

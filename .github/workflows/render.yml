@@ -17,13 +17,19 @@ jobs:
         with: {lfs: true}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
+      - name: Cache the soundfont (130 MB, slow on some apt mirrors)
+        uses: actions/cache@v4
+        with: {path: ~/sf2, key: fluidr3-gm-v1}
       - name: Install tools
-        timeout-minutes: 15
+        timeout-minutes: 20
         run: |
+          pk="ffmpeg fonts-dejavu-core fluidsynth"; [ -s ~/sf2/FluidR3_GM.sf2 ] || pk="$pk fluid-soundfont-gm"
           for i in 1 2 3; do
-            timeout 120 sudo apt-get update -qq && timeout 240 sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fluidsynth fluid-soundfont-gm >/dev/null && break
+            timeout 120 sudo apt-get update -qq && timeout 360 sudo apt-get install -y -qq --no-install-recommends $pk >/dev/null && break
             echo "apt retry $i"; sleep 10
           done
+          mkdir -p ~/sf2; [ -s ~/sf2/FluidR3_GM.sf2 ] || cp /usr/share/sounds/sf2/FluidR3_GM.sf2 ~/sf2/
+          fluidsynth --version | head -1
           which ffmpeg
           pip install -q -r requirements.txt
       - name: No repeated picture (ledger/posted-art.json)
