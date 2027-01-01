@@ -97,9 +97,10 @@ def _ss(a, b, x):
 
 
 @njit(fastmath=True)
-def _shade(x, y, u, oy, P, Q):
+def _shade(x, y, u, oy, P, Q, vy, fp):
     """x: 2-periodic and even, y up with the horizon at 0. Q: wave n1, n2, band frequency, ridge n1, ridge n2, orb radius,
-    bands per loop, orb spins per loop, colour cycles, colour offset"""
+    bands per loop, orb spins per loop, colour cycles, colour offset. vy: how fast y moves here (units per second),
+    fp: size of a pixel in y"""
     T = TAU; n1, n2, bf, r1, r2_, rad, nb, no, nc, c0 = Q
     ax = abs(x - 2 * round(x * .5)); q = math.pi * ax
     refl = y < 0; Y = y
@@ -114,9 +115,11 @@ def _shade(x, y, u, oy, P, Q):
     wv = amp * (math.cos(n1 * q + 0.8 * math.sin(T * u)) + 0.55 * math.cos(n2 * q - T * u) * math.cos(T * u))
     v = hh + wv + 0.30 * math.exp(-ro * ro * 7.0)
     s = math.sin(T * (bf * math.log(1.0 + 1.9 * max(-0.4, v)) - nb * u))
-    e = _ss(-0.12, 0.12, s)
+    # bands that would sweep past faster than ~3 a second melt together, like motion blur: no strobing (photosensitive viewers)
+    hz = abs(vy) * bf * 1.9 / (1.0 + 1.9 * max(-0.4, v)); keep = (1 - _ss(2.0, 4.0, hz)) * (1 - _ss(.25, .6, fp * bf * 1.9 / (1.0 + 1.9 * max(-0.4, v))))
+    e = 0.5 + (_ss(-0.12, 0.12, s) - 0.5) * keep
     r, g, b = pal(c0 + 0.16 * v - nc * u, P); a2, b2, c2 = pal(c0 + 0.47 + 0.16 * v - nc * u, P)
-    sh = 0.72 + 0.38 * abs(s)
+    sh = 0.72 + 0.38 * (0.64 + (abs(s) - 0.64) * keep)
     R = (r * e + a2 * .35 * (1 - e)) * sh; G = (g * e + b2 * .35 * (1 - e)) * sh; B = (b * e + c2 * .35 * (1 - e)) * sh
     gl = math.exp(-max(0.0, ro - rad) * 9) * 0.5
     R += gl; G += 0.36 * gl; B += 0.02 * gl
@@ -127,13 +130,13 @@ def _shade(x, y, u, oy, P, Q):
         R += ins * ((c + 0.02) * f - R); G += ins * ((0.63 * c + 0.01) * f - G); B += ins * ((0.18 * c + 0.02) * f - B)
     mt = _ss(0.004, -0.004, hh)
     if mt > 0:
-        li = _ss(.80, .97, math.sin(T * (9 * (-hh) + 1.2 * math.sin(3 * q) + 0.7 * math.cos(8 * q) - 3 * u)))
+        li = keep * _ss(.80, .97, math.sin(T * (9 * (-hh) + 1.2 * math.sin(3 * q) + 0.7 * math.cos(8 * q) - 3 * u)))
         r, g, b = pal(c0 + .3 - 1.4 * hh + 2 * u, P); rim = math.exp(hh * 55) * 0.7
         R += mt * (li * r * .9 + 0.006 + rim - R); G += mt * (li * g * .9 + 0.008 + rim * .36 - G)
         B += mt * (li * b * .9 + 0.018 + rim * .03 - B)
     if refl:
         d = -y; f = 0.78 - 0.25 * min(1.0, d); R *= f * .8; G *= f * .95; B = B * f * 1.1 + 0.02
-        hz = math.exp(-d * 40) * .6; R += hz; G += hz * .36; B += hz * .02
+        hl = math.exp(-d * 40) * .6; R += hl; G += hl * .36; B += hl * .02
     return R, G, B
 
 
@@ -145,11 +148,15 @@ def _waves(W, H, A, P, Q):
         for i in range((W + 1) // 2):
             R = G = B = 0.0
             for a in range(n):
-                u, m, z, oy = A[a]
+                u, z, oy, p0, q0, h0, p1, q1, h1 = A[a]   # poles below (sea) and above (sky) now and one frame later
                 X = (i + ox[a % 4] - W / 2) / M * 2 * z; Y = -(j + oys[a % 4] - H / 2) / M * 2 * z
-                r = math.sqrt(X * X + Y * Y) + 1e-6; th = abs(math.atan2(X, Y)) / math.pi
-                x = abs(X) * (1 - m) + th * 2.0 * m; y = (Y + 0.30) * (1 - m) + 1.15 * math.log(r / 0.42) * m
-                a1, b1, c1 = _shade(x, y, u, oy, P, Q); R += a1; G += b1; B += c1
+                # two-pole conformal map: pole far below = a flat horizon, pole in the middle = a tiny planet
+                X2 = X * X + 1e-7
+                y = .9 * (.5 * math.log((X2 + (Y - p0) ** 2) / (X2 + (Y - q0) ** 2)) - h0)
+                y1 = .9 * (.5 * math.log((X2 + (Y - p1) ** 2) / (X2 + (Y - q1) ** 2)) - h1)
+                x = 2 / math.pi * abs(math.atan2(X, Y - p0) + math.atan2(X, q0 - Y))
+                fp = 1.8 * z / M * (1 / math.sqrt(X2 + (Y - p0) ** 2) + 1 / math.sqrt(X2 + (Y - q0) ** 2))
+                a1, b1, c1 = _shade(x, y, u, oy, P, Q, (y1 - y) * FPS, fp); R += a1; G += b1; B += c1
             for c, v in ((0, R), (1, G), (2, B)):
                 out[j, i, c] = v / n; out[j, W - 1 - i, c] = v / n
     return out
@@ -186,10 +193,11 @@ class Scene:
     def _params(self, t):
         u = t / self.total; p = self.p
         if self.name == "waves":
-            b = ((u * 24 + p["start"]) % 24)             # flat horizon <-> planet
-            e = lambda a, c: (lambda x: x * x * x * (x * (6 * x - 15) + 10))(min(1, max(0, (b - a) / (c - a))))
-            m = e(4, 9) - e(16, 21)
-            return [u, m, 1.0 + .05 * math.cos(TAU * u) + .25 * m, p["oy"] + p["amp"] * math.cos(TAU * 2 * u + p["off"])]
+            def poles(w):                                # the planet rises into the frame, stays, and sinks again
+                m = .5 - .5 * math.cos(TAU * (w + p["start"] / 24)); m = m * m * (3 - 2 * m)
+                lo, hi, top = -2.1 * (1 - m), 4 + 8 * m, -.30 + .74 * m
+                return [lo, hi, math.log((top - lo) / (hi - top))]
+            return [u, 1.0 + .05 * math.cos(TAU * u), p["oy"] + p["amp"] * math.cos(TAU * 2 * u + p["off"])] + poles(u) + poles(u + 1 / FPS / self.total)
         c = .5 - .5 * math.cos(TAU * u + p["cp"])        # poles apart (double spiral) <-> one pole centred (tunnel)
         ang = p["ang"] + TAU * p["orbit"] * u + p["sway"] * math.sin(TAU * u)
         a = -(.10 + p["far"] * (1 - c) ** 1.3) * cmath.exp(1j * ang); q = (.75 + 2.6 * c) * cmath.exp(1j * ang)
