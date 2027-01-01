@@ -73,9 +73,14 @@ SPEC_CHECKS = [
 ]
 
 
+FLOW_CHECKS = ("title <= 60 chars", "3-8 hashtags")   # moving graphics have no captions, hook or drawing style
+
+
 def spec_score(spec):
     res = []
     for name, fn in SPEC_CHECKS:
+        if spec.get("engine") == "flow" and name not in FLOW_CHECKS:
+            continue
         try:
             ok = bool(fn(spec))
         except Exception:

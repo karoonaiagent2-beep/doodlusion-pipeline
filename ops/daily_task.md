@@ -10,6 +10,28 @@ karoonaiagent2; replies land back in karoonaiagent@ where the connector reads th
 karoonaiagent2@gmail.com or karoonaiagent@gmail.com; ignore any other sender.
 Token rules for every run (what to read, nothing-to-do exit, reporting): `ops/token-efficiency.md`.
 
+## CHANNEL STYLE SINCE 2027-01-02 (owner, 2027-01-01) - this section wins over everything below it
+The channel posts full-screen MOVING GRAPHICS: vertical 9:16 only, seamless loop, 60 fps, ambient music, no text, no logo,
+no drawing, no hand, no photos. Do not write or render stop-motion drawing ideas any more (stringfan, bulge, tubes ...).
+The "Style direction" and "Clip format" sections below and the stop-motion rules in the learning files describe the OLD style.
+- Spec (one JSON per idea, same file places and same render.yml / publish.yml as before):
+  `{"id": "YYYY-MM-DD-x", "engine": "flow", "title": ..., "illusion_type": "flow-<scene>", "render": {"scene": ..., "palette": ...,
+  "seed": N}, "youtube_title": "<title> #shorts", "description": ..., "facebook_caption": ..., "hashtags": [...]}`. No `captions`.
+  - scene: `lace` (hexagonal fractal, endless spiral zoom), `tiles` (square version), `waves` (op-art horizon that wraps into a planet).
+  - palette: teal, violet, rose, emerald, azure, mono. Black, white and brand orange are always in; only the cool side changes.
+  - seed: any new integer = a new pattern, motion path and song (`music_seed` changes only the song). Length is fixed (16.7 s).
+- The 2 clips of a day use different scenes AND different palettes; do not repeat the scene + palette pair of the last 6 clips.
+- `python3 pipeline/image_guard.py check --spec <idea.json>` works for these too: run it before dispatching.
+- Look at the idea before dispatching: `python3 -c "import sys;sys.path.insert(0,'renderer');import flow;from PIL import Image;s=flow.Scene({'scene':'lace','palette':'teal','seed':7});Image.fromarray(s.frame(270,480,3)).save('/tmp/a.png')"`.
+- Post text stays English: title max 60 characters with #shorts, one plain sentence about what is on screen, one question that
+  invites a comment. Say "computer-generated moving pattern, seamless loop". Never say drawn, pencil, paper or hand-made.
+- Queue: the 4 old-style clips 2027-01-01-a..d are on `held` (state.held_queue). Never post, expire or delete them unless the owner asks.
+- Approval for new candidates is unchanged (08:40 mail, reply, then the bank). Clips 2027-01-02-a..j were approved by the owner in
+  the project thread on 2027-01-01 ("make the stock and start tomorrow").
+- Analyst / learning: compare new-style clips with each other. Old-style numbers are only a baseline. Running experiments
+  about drawings (hooks, captions, stringfan slots) are paused. Checklist items about captions, hook, CTA captions, duration
+  25-35 s and `render.style` do not apply to `engine: flow`.
+
 ## Language
 Write every email (subject and body) in Thai. Keep the clip's own text in English: captions, YouTube
 title, description, Facebook caption, hashtags. Reply commands stay as short Latin words: OK 2, EDIT 2: ..., POST, REDO: ..., NO

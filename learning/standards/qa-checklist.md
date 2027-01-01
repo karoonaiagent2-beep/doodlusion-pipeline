@@ -4,6 +4,10 @@ Used in every post-production review. A = checked automatically by `pipeline/lea
 (SPEC_CHECKS, keep in step with this list); M = checked by the learning run by reading the spec / preview.
 Changes only via PR.
 
+`engine: flow` clips (moving graphics, the channel style since 2027-01-02): only items 8, 9, 10, 13, 13c, 16, 17, 18, 19 and 20
+apply, plus: the last frame runs into the first without a jump. Music there is the repo's ambient generator
+(recorded instruments from the MIT-licensed FluidR3 soundfont).
+
 ## Spec (A)
 1. Duration 25-35 s.
 2. Hook caption first, style hook, max 6 words, matches what is on screen at second 0.

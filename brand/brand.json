@@ -125,5 +125,14 @@
     "cuts": "framing change every 2 beats (half-beat pulse under 95 BPM), wide / ink-following close-up",
     "end_card": "logo, tagline with accent swoosh, follow line in accent; fades back to frame 0 for the loop",
     "code": "pipeline/compose.py"
+  },
+  "clip_design_flow": {
+    "approved": "2027-01-01",
+    "replaces": "clip_design for new channel clips",
+    "format": "9:16 only, 60 fps, seamless loop",
+    "text": "none, no logo on the clip",
+    "music": "ambient from recorded instruments, 86.37 BPM",
+    "palettes": "black, white, #FCA003 always; cool accent teal / violet / rose / emerald / azure / mono",
+    "code": "renderer/flow.py, renderer/ambient.py, pipeline/flow_clip.py"
   }
 }
