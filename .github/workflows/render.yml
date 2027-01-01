@@ -11,17 +11,17 @@ concurrency: {group: "render-${{ inputs.idea_id }}", cancel-in-progress: false}
 jobs:
   render:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
         with: {lfs: true}
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       - name: Install tools
-        timeout-minutes: 6
+        timeout-minutes: 15
         run: |
           for i in 1 2 3; do
-            timeout 120 sudo apt-get update -qq && timeout 150 sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null && break
+            timeout 120 sudo apt-get update -qq && timeout 240 sudo apt-get install -y -qq ffmpeg fonts-dejavu-core fluidsynth fluid-soundfont-gm >/dev/null && break
             echo "apt retry $i"; sleep 10
           done
           which ffmpeg
@@ -51,5 +51,5 @@ jobs:
         run: |
           TITLE=$(python -c "import json;print(json.load(open('out/$ID.json'))['title'])")
           gh release delete "clip-$ID" -y --cleanup-tag 2>/dev/null || true
-          gh release create "clip-$ID" "out/$ID.mp4" "out/${ID}_16x9.mp4" "out/${ID}_4x5.mp4" "out/${ID}_make.mp4" "out/${ID}_preview.mp4" "out/$ID.jpg" "out/$ID.json" \
+          gh release create "clip-$ID" out/"$ID"*.mp4 "out/$ID.jpg" "out/$ID.json" \
             --title "$TITLE" --notes "status: rendered, waiting for POST approval"

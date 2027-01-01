@@ -120,6 +120,9 @@ def main():
     ap.add_argument("--stills", help="comma-separated times: write PNG stills of every ratio and stop (for checks)")
     a = ap.parse_args()
     spec = json.load(open(a.spec, encoding="utf-8"))
+    if spec.get("engine") == "flow":      # the channel's style since 2027-01-02
+        import flow_clip
+        return flow_clip.main(spec, a.out)
     target = float(spec.get("duration_sec", DEFAULT_SEC))
     target = max(MIN_SEC, min(MAX_SEC, target))
 
