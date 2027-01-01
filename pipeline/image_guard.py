@@ -35,6 +35,10 @@ FP_SIZE = (30, 43)
 
 def art(spec):
     """Finished line art of a spec as a float array (PH x PW, 0..1)."""
+    if spec.get("engine") == "flow":      # moving graphics: three moments of the loop, without colour
+        sys.path.insert(0, os.path.join(ROOT, "renderer"))
+        import flow
+        return flow.art(spec.get("render", {}))
     tmp = tempfile.mkdtemp(prefix="art_")
     sp = os.path.join(tmp, "spec.json"); out = os.path.join(tmp, "art")
     s = dict(spec); s.setdefault("duration_sec", 30)
@@ -123,7 +127,7 @@ def main():
 
     # add
     r = spec.get("render", {})
-    row = {"id": cid, "fp": fp, "illusion_type": r.get("illusion_type") or spec.get("illusion_type"),
+    row = {"id": cid, "fp": fp, "illusion_type": r.get("scene") or r.get("illusion_type") or spec.get("illusion_type"),
            "seed": r.get("seed", spec.get("seed")),
            "posted_at": a.posted_at or datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
     rows = [x for x in rows if x["id"] != cid] + [row]

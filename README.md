@@ -2,6 +2,10 @@
 
 Daily 3D-illusion doodle clips, fully in the cloud (no computer needs to be on).
 
+**Since 2027-01-02 the channel posts moving graphics** (`"engine": "flow"`): vertical 60 fps seamless loops without text, scenes in
+`renderer/flow.py`, ambient music in `renderer/ambient.py`, orchestration in `pipeline/flow_clip.py`. See the top of
+`ops/daily_task.md`. The steps below describe the older stop-motion drawing clips where they mention hooks, captions or sizes.
+
 1. A Claude scheduled task writes 2 ideas a day and emails them for approval (2 posts a day: 11:40, 13:40).
 2. `render-clip` (GitHub Actions) renders the idea in the approved design (2026-12-14, `pipeline/compose.py`):
    stop-motion doodle, kinetic English hook over the finished drawing, cuts on the music's beat grid
